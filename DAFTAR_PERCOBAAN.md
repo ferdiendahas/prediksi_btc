@@ -82,7 +82,7 @@ Horizon lain (misal 10, 20, 45, 120) bisa ditambahkan di `HORIZONS`, asal kelipa
 |---|---|---|
 | XGBoost | `xgboost` | Gradient boosting, pertumbuhan pohon per level |
 | LightGBM | `lightgbm` | Gradient boosting, pertumbuhan pohon per daun (*leaf-wise*) |
-| CatBoost | `catboost` | Gradient boosting, *ordered boosting*, pohon simetris |
+| CatBoost | `catboost` | Gradient boosting, pohon simetris, mode Plain (`boosting_type="Plain"`) |
 | AdaBoost | `scikit-learn` (AdaBoost.R2) | Boosting klasik dengan pembobotan ulang sampel |
 | **Naive** (pembanding) | — | Harga h menit lagi = harga sekarang |
 

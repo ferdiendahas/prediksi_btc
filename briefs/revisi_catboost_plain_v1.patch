@@ -1,0 +1,47 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index ad77a47..c7efca2 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -30,10 +30,11 @@ Ruang pencarian, *seed* (42), jumlah *trial* (30; Grid 27), jumlah fold (5), mod
+ | 2026-11-15 | dok | `README.md`, `DAFTAR_PERCOBAAN.md` | Aturan Tahap 1 dan tiga keluarga uji berpasangan RM2 | — |
+ | 2026-11-16 | median | `ringkas.py`, `README.md` | Skor Tahap 1 dan Tahap 2 memakai **median** `cv_vs_naive_pct` 4 model (rata-rata dua nilai tengah), bukan rata-rata; kolom `rata2` di `tahap2_validasi.csv` tinggal informasi. Strategi Tahap 2 yang belum lengkap 4 model dibuang (sebelumnya hanya diberi peringatan). Kunci JSON Tahap 2 berganti dari `rata2_cv_vs_naive_pct` menjadi `skor_cv_vs_naive_pct`, sama seperti Tahap 1 | Median tidak tergeser oleh satu model pencilan (mis. AdaBoost yang jauh lebih buruk daripada tiga model lain) |
+ | 2026-11-17 | dok | `ringkas.py` | Docstring aturan Tahap 1–2 disamakan dengan kode (median). Logika tidak berubah | Docstring masih menulis "rata-rata" sesudah patch median |
++| 2026-11-27 | Review v5 | `btcpred/models.py`, `DAFTAR_PERCOBAAN.md` | `CatBoostRegressor` diberi `boosting_type="Plain"` secara eksplisit. Hasil prediksi identik dengan sebelumnya (catboost 1.2.10 memakai Plain sebagai nilai bawaan). `has_time` tidak dipasang karena tidak berpengaruh pada mode Plain tanpa fitur kategorikal | Pengaturan tertulis jelas dan tidak bergantung pada nilai bawaan versi pustaka; Bab III menulis mode Plain |
+ 
+ ## Yang sengaja belum dikerjakan (menunggu keputusan)
+ - QMC 30 atau 32 trial.
+-- `has_time=True` untuk CatBoost.
++- ~~`has_time=True` untuk CatBoost.~~ Ditutup 27-11-2026: tidak berpengaruh pada mode Plain tanpa fitur kategorikal.
+ - Beberapa seed untuk Tahap 2.
+ 
+ ## Catatan
+diff --git a/DAFTAR_PERCOBAAN.md b/DAFTAR_PERCOBAAN.md
+index f4a9a9f..2adffbb 100644
+--- a/DAFTAR_PERCOBAAN.md
++++ b/DAFTAR_PERCOBAAN.md
+@@ -82,7 +82,7 @@ Horizon lain (misal 10, 20, 45, 120) bisa ditambahkan di `HORIZONS`, asal kelipa
+ |---|---|---|
+ | XGBoost | `xgboost` | Gradient boosting, pertumbuhan pohon per level |
+ | LightGBM | `lightgbm` | Gradient boosting, pertumbuhan pohon per daun (*leaf-wise*) |
+-| CatBoost | `catboost` | Gradient boosting, *ordered boosting*, pohon simetris |
++| CatBoost | `catboost` | Gradient boosting, pohon simetris, mode Plain (`boosting_type="Plain"`) |
+ | AdaBoost | `scikit-learn` (AdaBoost.R2) | Boosting klasik dengan pembobotan ulang sampel |
+ | **Naive** (pembanding) | — | Harga h menit lagi = harga sekarang |
+ 
+diff --git a/btcpred/models.py b/btcpred/models.py
+index 0332a6a..856ea53 100644
+--- a/btcpred/models.py
++++ b/btcpred/models.py
+@@ -109,8 +109,10 @@ def make(name, params, loss="l2", seed=42, early_stop=False):
+     if name == "CatBoost":
+         if loss == "l1":
+             prm["loss_function"] = "MAE"
+-        return CatBoostRegressor(**prm, random_seed=seed, verbose=0, thread_count=-1,
+-                                 allow_writing_files=False)
++        # Mode Plain ditulis eksplisit (sama dengan nilai bawaan catboost 1.2.10).
++        # Mode Ordered paling berguna pada data kecil dan lebih lambat (Prokhorenkova dkk., 2018).
++        return CatBoostRegressor(**prm, boosting_type="Plain", random_seed=seed, verbose=0,
++                                 thread_count=-1, allow_writing_files=False)
+     if name == "AdaBoost":
+         # AdaBoost.R2 punya parameter 'loss' sendiri (linear/square/exponential);
+         # pengaturan LOSS l1/l2 tidak berlaku untuk AdaBoost.

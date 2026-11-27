@@ -30,10 +30,11 @@ Ruang pencarian, *seed* (42), jumlah *trial* (30; Grid 27), jumlah fold (5), mod
 | 2026-11-15 | dok | `README.md`, `DAFTAR_PERCOBAAN.md` | Aturan Tahap 1 dan tiga keluarga uji berpasangan RM2 | — |
 | 2026-11-16 | median | `ringkas.py`, `README.md` | Skor Tahap 1 dan Tahap 2 memakai **median** `cv_vs_naive_pct` 4 model (rata-rata dua nilai tengah), bukan rata-rata; kolom `rata2` di `tahap2_validasi.csv` tinggal informasi. Strategi Tahap 2 yang belum lengkap 4 model dibuang (sebelumnya hanya diberi peringatan). Kunci JSON Tahap 2 berganti dari `rata2_cv_vs_naive_pct` menjadi `skor_cv_vs_naive_pct`, sama seperti Tahap 1 | Median tidak tergeser oleh satu model pencilan (mis. AdaBoost yang jauh lebih buruk daripada tiga model lain) |
 | 2026-11-17 | dok | `ringkas.py` | Docstring aturan Tahap 1–2 disamakan dengan kode (median). Logika tidak berubah | Docstring masih menulis "rata-rata" sesudah patch median |
+| 2026-11-27 | Review v5 | `btcpred/models.py`, `DAFTAR_PERCOBAAN.md` | `CatBoostRegressor` diberi `boosting_type="Plain"` secara eksplisit. Hasil prediksi identik dengan sebelumnya (catboost 1.2.10 memakai Plain sebagai nilai bawaan). `has_time` tidak dipasang karena tidak berpengaruh pada mode Plain tanpa fitur kategorikal | Pengaturan tertulis jelas dan tidak bergantung pada nilai bawaan versi pustaka; Bab III menulis mode Plain |
 
 ## Yang sengaja belum dikerjakan (menunggu keputusan)
 - QMC 30 atau 32 trial.
-- `has_time=True` untuk CatBoost.
+- ~~`has_time=True` untuk CatBoost.~~ Ditutup 27-11-2026: tidak berpengaruh pada mode Plain tanpa fitur kategorikal.
 - Beberapa seed untuk Tahap 2.
 
 ## Catatan

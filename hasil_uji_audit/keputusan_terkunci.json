@@ -1,0 +1,18 @@
+{
+  "dibuat_utc": "2026-11-16T14:36:22+00:00",
+  "tag_tahap1": "tahap1",
+  "tag_tahap2": "tahap2",
+  "tahap1": {
+    "dataset": "candle_5m",
+    "horizon_menit": 5,
+    "skor_cv_vs_naive_pct": -0.08119227880117597
+  },
+  "tahap2": {
+    "optimasi": "tpe",
+    "rata2_cv_vs_naive_pct": -0.08119227880117597
+  },
+  "sha256_hasil_validasi": "82608bd2d9e617d3df38ce0e2422a27e435b5ba8235901c032ffa7ae6e629eb9",
+  "sha256_baris_tahap1_2": "935b8e43961b5a7aeb7043d3a1cb1f6209d6e98dda3932e394285f1827356231",
+  "n_baris_tahap1": 8,
+  "n_baris_tahap2": 8
+}

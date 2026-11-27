@@ -109,8 +109,10 @@ def make(name, params, loss="l2", seed=42, early_stop=False):
     if name == "CatBoost":
         if loss == "l1":
             prm["loss_function"] = "MAE"
-        return CatBoostRegressor(**prm, random_seed=seed, verbose=0, thread_count=-1,
-                                 allow_writing_files=False)
+        # Mode Plain ditulis eksplisit (sama dengan nilai bawaan catboost 1.2.10).
+        # Mode Ordered paling berguna pada data kecil dan lebih lambat (Prokhorenkova dkk., 2018).
+        return CatBoostRegressor(**prm, boosting_type="Plain", random_seed=seed, verbose=0,
+                                 thread_count=-1, allow_writing_files=False)
     if name == "AdaBoost":
         # AdaBoost.R2 punya parameter 'loss' sendiri (linear/square/exponential);
         # pengaturan LOSS l1/l2 tidak berlaku untuk AdaBoost.
