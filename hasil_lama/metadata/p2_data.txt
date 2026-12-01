@@ -1,0 +1,28 @@
+METADATA DATA — PERCOBAAN 2
+dibuat: 2026-11-11 02:30:10 WIB
+
+== SHA-256 ==
+e5699f10113548ec788ac24d1a03f10ddbe9c820d545d662eb168f911690a666  data/btcidr_candle_1menit_20261110_1642.csv
+71527e72cb0d3af3a209088423e405a8ad0536c35859ed3c8f4cdff23dcc8783  data/btcidr_ticker_5menit_20261110_1642.csv
+
+== Jumlah baris (termasuk header) ==
+   46694 data/btcidr_candle_1menit_20261110_1642.csv
+    9339 data/btcidr_ticker_5menit_20261110_1642.csv
+   56033 total
+
+== Rentang waktu (kolom waktu_utc) ==
+data/btcidr_candle_1menit_20261110_1642.csv
+  baris pertama : "2026-10-09 06:28:00"
+  baris terakhir: "2026-11-10 16:40:00"
+  jumlah data   : 46693 baris
+data/btcidr_ticker_5menit_20261110_1642.csv
+  baris pertama : "2026-10-09 06:35:01"
+  baris terakhir: "2026-11-10 16:40:01"
+  jumlah data   : 9338 baris
+
+== Keutuhan ==
+  tidak ada bar hilang: jumlah bar aktual = jumlah bar yang diharapkan,
+  tidak ada jeda > 2 bar pada kedua berkas (diperiksa 2026-11-11)
+
+== Rentang yang DIPAKAI di seluruh run p2_* ==
+  --start 2026-10-10 00:00  --end 2026-11-10 16:00 (UTC), +-31,7 hari

@@ -1,0 +1,10 @@
+MULAI SEMUA: 2026-10-28 07:42:32 WIB
+--- earlystop MULAI: 07:42:32
+--- earlystop SELESAI: 07:53:28 exit=0
+--- topk15 MULAI: 07:53:28
+--- topk15 SELESAI: 08:12:03 exit=0
+--- lossl1 MULAI: 08:12:03
+--- lossl1 SELESAI: 08:14:48 exit=0
+--- prunermedian MULAI: 08:14:48
+--- prunermedian SELESAI: 08:17:18 exit=0
+SELESAI SEMUA: 2026-10-28 08:17:18 WIB

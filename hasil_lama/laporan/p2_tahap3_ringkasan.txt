@@ -1,0 +1,83 @@
+
+=== horizon_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model                    AdaBoost  CatBoost  LightGBM  XGBoost
+dataset   horizon_menit                                       
+ticker_5m 60                1.703    -0.162    -0.101   -0.101
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model                    AdaBoost  CatBoost  LightGBM  XGBoost
+dataset   horizon_menit                                       
+ticker_5m 60                 0.38     0.994     0.757    0.975
+
+=== optimasi_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model     AdaBoost  CatBoost  LightGBM  XGBoost
+optimasi                                       
+cmaes        2.395    -0.147    -0.102   -0.108
+tpe          1.012    -0.177    -0.100   -0.094
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model     AdaBoost  CatBoost  LightGBM  XGBoost
+optimasi                                       
+cmaes        0.380     0.963     0.582    0.738
+tpe          0.352     0.994     0.757    0.975
+
+=== split_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model  AdaBoost  CatBoost  LightGBM  XGBoost
+split                                       
+60:40     4.170     0.005    -0.007   -0.006
+70:30     0.722    -0.184    -0.116   -0.030
+80:20     0.219    -0.307    -0.181   -0.267
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model  AdaBoost  CatBoost  LightGBM  XGBoost
+split                                       
+60:40     0.076     0.994     0.582    0.176
+70:30     0.321     0.430     0.757    0.975
+80:20     0.380     0.176     0.462    0.429
+
+=== sebaran_prediksi (uji model datar) ===
+  n_unik=1 berarti model mengeluarkan satu konstanta untuk SEMUA baris uji:
+  keunggulan atas Naive dari run seperti itu bukan kemampuan prediksi.
+  dataset  horizon split    model optimasi  MAE_vs_naive_pct  n_unik rasio_sebaran geser_rata2 status
+ticker_5m       60 60:40  XGBoost      tpe            -0.006       1      0.00e+00   -2.21e-06  DATAR
+ticker_5m       60 60:40  XGBoost    cmaes            -0.006       1      0.00e+00   -2.21e-06  DATAR
+ticker_5m       60 70:30  XGBoost    cmaes            -0.068       1      3.30e-18   -8.98e-05  DATAR
+ticker_5m       60 80:20 LightGBM    cmaes            -0.140       3      1.42e-14   -7.44e-05  DATAR
+ticker_5m       60 60:40 LightGBM      tpe            -0.008      23      6.53e-05   -2.67e-06  DATAR
+ticker_5m       60 60:40 LightGBM    cmaes            -0.006     138      1.06e-03   -4.02e-06  DATAR
+ticker_5m       60 80:20 LightGBM      tpe            -0.221     705      9.80e-03   -8.33e-05  DATAR
+ticker_5m       60 70:30 LightGBM    cmaes            -0.161    1139      9.96e-03   -8.93e-05  DATAR
+ticker_5m       60 70:30 CatBoost    cmaes            -0.167     765      1.10e-02   -8.47e-05     ok
+ticker_5m       60 70:30 LightGBM      tpe            -0.070    2521      1.37e-02   -8.65e-05     ok
+ticker_5m       60 80:20 CatBoost    cmaes            -0.284     442      1.50e-02   -6.30e-05     ok
+ticker_5m       60 70:30 CatBoost      tpe            -0.201     404      1.52e-02   -9.55e-05     ok
+ticker_5m       60 80:20 CatBoost      tpe            -0.330     414      1.69e-02   -6.43e-05     ok
+ticker_5m       60 70:30  XGBoost      tpe             0.008    1726      1.76e-02   -8.26e-05     ok
+ticker_5m       60 80:20  XGBoost    cmaes            -0.251    1085      1.97e-02   -9.02e-05     ok
+ticker_5m       60 60:40 CatBoost      tpe            -0.001    1807      1.97e-02    3.54e-06     ok
+ticker_5m       60 80:20  XGBoost      tpe            -0.284      10      2.26e-02   -9.31e-05     ok
+ticker_5m       60 60:40 CatBoost    cmaes             0.011    1436      3.28e-02    4.00e-06     ok
+ticker_5m       60 70:30 AdaBoost      tpe            -0.628      19      8.06e-02   -1.31e-04     ok
+ticker_5m       60 80:20 AdaBoost    cmaes            -0.749      42      1.03e-01   -9.23e-05     ok
+ticker_5m       60 80:20 AdaBoost      tpe             1.186      64      1.20e-01   -1.29e-04     ok
+ticker_5m       60 70:30 AdaBoost    cmaes             2.072      98      1.76e-01   -1.41e-04     ok
+ticker_5m       60 60:40 AdaBoost      tpe             2.476      22      2.19e-01    3.21e-04     ok
+ticker_5m       60 60:40 AdaBoost    cmaes             5.863      84      2.94e-01    4.08e-04     ok
+  -> 8 dari 24 run berstatus DATAR.
+
+=== 15 konfigurasi terbaik ===
+  dataset  horizon_menit split    model optimasi      MAE_Rp  MAE_vs_naive_pct  RMSE_vs_naive_pct  Akurasi_arah_pct  p_MAE  p_RMSE  std_pred_return
+ticker_5m             60 80:20 AdaBoost    cmaes 3519112.701            -0.749              0.539            57.688  0.380   0.526              0.0
+ticker_5m             60 70:30 AdaBoost      tpe 3355956.017            -0.628             -0.076            55.826  0.321   0.863              0.0
+ticker_5m             60 80:20 CatBoost      tpe 3533959.367            -0.330             -0.119            57.799  0.137   0.347              0.0
+ticker_5m             60 80:20  XGBoost      tpe 3535603.294            -0.284             -0.066            56.692  0.422   0.763              0.0
+ticker_5m             60 80:20 CatBoost    cmaes 3535613.268            -0.284             -0.027            57.190  0.176   0.821              0.0
+ticker_5m             60 80:20  XGBoost    cmaes 3536782.049            -0.251             -0.017            55.863  0.429   0.937              0.0
+ticker_5m             60 80:20 LightGBM      tpe 3537823.247            -0.221             -0.121            55.697  0.361   0.387              0.0
+ticker_5m             60 70:30 CatBoost      tpe 3370380.242            -0.201             -0.046            54.646  0.413   0.769              0.0
+ticker_5m             60 70:30 CatBoost    cmaes 3371535.511            -0.167             -0.087            55.052  0.430   0.501              0.0
+ticker_5m             60 70:30 LightGBM    cmaes 3371714.380            -0.161             -0.062            55.162  0.458   0.639              0.0
+ticker_5m             60 80:20 LightGBM    cmaes 3540692.654            -0.140             -0.126            55.088  0.462   0.333              0.0
+ticker_5m             60 70:30 LightGBM      tpe 3374796.458            -0.070              0.002            54.646  0.757   0.989              0.0
+ticker_5m             60 70:30  XGBoost    cmaes 3374878.910            -0.068             -0.103            53.466  0.738   0.472              0.0
+ticker_5m             60 60:40 LightGBM      tpe 3462636.286            -0.008             -0.006            53.995  0.133   0.118              0.0
+ticker_5m             60 60:40  XGBoost    cmaes 3462706.559            -0.006             -0.005            53.995  0.176   0.147              0.0
+
+Tabel disimpan di hasil/ringkasan/

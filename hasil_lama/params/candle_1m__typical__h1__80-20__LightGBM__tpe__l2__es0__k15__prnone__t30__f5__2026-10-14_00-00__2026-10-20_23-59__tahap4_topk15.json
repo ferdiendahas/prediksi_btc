@@ -1,0 +1,31 @@
+{
+  "params": {
+    "n_estimators": 20,
+    "num_leaves": 5,
+    "max_depth": 7,
+    "learning_rate": 0.0369165469632667,
+    "min_child_samples": 80,
+    "subsample": 0.5806216399190022,
+    "colsample_bytree": 0.9447501583278454,
+    "reg_lambda": 2.3244592092521805,
+    "reg_alpha": 0.009507434587292595,
+    "subsample_freq": 1
+  },
+  "fitur": [
+    "ret_lag1",
+    "range_rel",
+    "ret_sum_5m",
+    "ret_lag3",
+    "log_vol",
+    "ret_lag5",
+    "ret_lag2",
+    "ret_lag6",
+    "ret_lag11",
+    "ret_sum_30m",
+    "range_mean_5m",
+    "ret_sum_15m",
+    "ret_lag8",
+    "ret_lag7",
+    "ret_lag9"
+  ]
+}

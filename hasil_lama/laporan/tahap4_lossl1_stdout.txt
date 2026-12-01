@@ -1,0 +1,9 @@
+Maksimum 4 run (kombinasi tidak valid dilewati). Hasil: hasil/hasil_semua.csv
+
+=== candle_1m | harga=typical | bar hilang di file: 0
+  [1] candle_1m h1 80:20 XGBoost  tpe     | MAE Rp350,090 (+0.23% vs Naive) | RMSE +0.00% | arah 49.5% | 4s
+  [2] candle_1m h1 80:20 LightGBM tpe     | MAE Rp346,752 (-0.72% vs Naive) | RMSE -1.63% | arah 58.7% | 14s
+  [3] candle_1m h1 80:20 CatBoost tpe     | MAE Rp347,665 (-0.46% vs Naive) | RMSE -1.39% | arah 57.1% | 55s
+  [4] candle_1m h1 80:20 AdaBoost tpe     | MAE Rp349,047 (-0.07% vs Naive) | RMSE -2.06% | arah 54.4% | 90s
+
+Selesai dalam 2.7 menit.

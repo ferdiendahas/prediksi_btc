@@ -1,0 +1,59 @@
+
+=== horizon_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model                    AdaBoost  CatBoost  LightGBM  XGBoost
+dataset   horizon_menit                                       
+candle_1m 1                 2.231     1.306     0.778    0.555
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model                    AdaBoost  CatBoost  LightGBM  XGBoost
+dataset   horizon_menit                                       
+candle_1m 1                 0.897     0.395     0.804    0.919
+
+=== optimasi_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model     AdaBoost  CatBoost  LightGBM  XGBoost
+optimasi                                       
+cmaes        0.736    -0.341     0.048    0.255
+default     14.205    10.815     6.586    4.291
+ga          -0.066    -0.226     0.020   -0.140
+grid         0.420    -0.301    -0.041    0.059
+qmc          0.452    -0.230    -0.354   -0.358
+random      -0.066    -0.226    -0.489    0.069
+tpe         -0.066    -0.347    -0.321   -0.291
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model     AdaBoost  CatBoost  LightGBM  XGBoost
+optimasi                                       
+cmaes        0.000     0.350     0.372    0.754
+default      0.000     0.000     0.000    0.000
+ga           0.897     0.373     0.804    0.738
+grid         0.006     0.342     0.511    0.058
+qmc          0.000     0.365     0.315    0.085
+random       0.897     0.373     0.390    0.919
+tpe          0.897     0.395     0.296    0.585
+
+=== split_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model  AdaBoost  CatBoost  LightGBM  XGBoost
+split                                       
+80:20     2.231     1.306     0.778    0.555
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model  AdaBoost  CatBoost  LightGBM  XGBoost
+split                                       
+80:20     0.897     0.395     0.804    0.919
+
+=== 15 konfigurasi terbaik ===
+  dataset  horizon_menit split    model optimasi     MAE_Rp  MAE_vs_naive_pct  RMSE_vs_naive_pct  Akurasi_arah_pct  p_MAE  p_RMSE
+candle_1m              1 80:20 LightGBM   random 347570.337            -0.489             -2.779            57.117  0.390     0.0
+candle_1m              1 80:20  XGBoost      qmc 348028.700            -0.358             -1.256            57.237  0.085     0.0
+candle_1m              1 80:20 LightGBM      qmc 348040.583            -0.354             -1.849            56.280  0.315     0.0
+candle_1m              1 80:20 CatBoost      tpe 348066.371            -0.347             -2.151            56.818  0.395     0.0
+candle_1m              1 80:20 CatBoost    cmaes 348087.843            -0.341             -1.893            55.921  0.350     0.0
+candle_1m              1 80:20 LightGBM      tpe 348157.247            -0.321             -1.687            56.699  0.296     0.0
+candle_1m              1 80:20 CatBoost     grid 348228.434            -0.301             -1.744            56.400  0.342     0.0
+candle_1m              1 80:20  XGBoost      tpe 348261.539            -0.291             -2.765            57.476  0.585     0.0
+candle_1m              1 80:20 CatBoost      qmc 348475.916            -0.230             -1.477            58.313  0.365     0.0
+candle_1m              1 80:20 CatBoost   random 348489.309            -0.226             -1.390            55.383  0.373     0.0
+candle_1m              1 80:20 CatBoost       ga 348489.309            -0.226             -1.390            55.383  0.373     0.0
+candle_1m              1 80:20  XGBoost       ga 348787.633            -0.140             -2.254            57.715  0.738     0.0
+candle_1m              1 80:20 AdaBoost      tpe 349047.010            -0.066             -2.058            54.426  0.897     0.0
+candle_1m              1 80:20 AdaBoost       ga 349047.010            -0.066             -2.058            54.426  0.897     0.0
+candle_1m              1 80:20 AdaBoost   random 349047.010            -0.066             -2.058            54.426  0.897     0.0
+
+Tabel disimpan di hasil/ringkasan/

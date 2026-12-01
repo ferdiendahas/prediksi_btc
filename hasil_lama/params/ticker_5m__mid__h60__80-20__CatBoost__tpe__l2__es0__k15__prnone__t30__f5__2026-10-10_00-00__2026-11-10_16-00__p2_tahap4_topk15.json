@@ -1,0 +1,27 @@
+{
+  "params": {
+    "iterations": 41,
+    "depth": 7,
+    "learning_rate": 0.0016091421591661209,
+    "l2_leaf_reg": 2.697521671150817,
+    "random_strength": 0.0054994091727921905,
+    "bagging_temperature": 0.341913391486538
+  },
+  "fitur": [
+    "ret_std_240m",
+    "jam_cos",
+    "posisi_24h",
+    "jam_sin",
+    "nol_240m",
+    "ret_sum_240m",
+    "ret_std_60m",
+    "ret_sum_60m",
+    "spread_rel",
+    "nol_60m",
+    "ret_std_30m",
+    "ret_sum_30m",
+    "ret_std_15m",
+    "ret_sum_15m",
+    "ret_lag2"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "params": {
+    "n_estimators": 116,
+    "max_depth": 7,
+    "learning_rate": 0.06425486259587004,
+    "min_child_weight": 25,
+    "subsample": 0.9405635336773525,
+    "colsample_bytree": 0.634239666880227,
+    "reg_lambda": 0.1309884421135955,
+    "reg_alpha": 0.005380989056028557
+  },
+  "fitur": [
+    "ret_lag1",
+    "range_mean_30m",
+    "log_vol",
+    "posisi_bar",
+    "jam_cos",
+    "range_rel",
+    "ret_lag8",
+    "ret_sum_30m",
+    "ret_std_60m",
+    "ret_sum_15m",
+    "vol_rasio_15m",
+    "range_mean_5m",
+    "vol_rasio_30m",
+    "range_mean_60m",
+    "ret_lag2"
+  ]
+}

@@ -1,0 +1,4 @@
+METADATA PERANGKAT — PERCOBAAN 2
+dibuat: 2026-11-11 02:30:11 WIB
+Perangkat sama dengan Percobaan 1, lihat perangkat.txt (Apple M5, 10 core, 16 GB).
+Versi paket sama, lihat versi_paket.txt — tidak ada paket dipasang/diubah sejak 27 Okt 2026.

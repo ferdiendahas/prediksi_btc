@@ -1,0 +1,36 @@
+
+=== horizon_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model                    AdaBoost  CatBoost  LightGBM  XGBoost
+dataset   horizon_menit                                       
+candle_1m 1                -0.066     0.045     0.061   -0.103
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model                    AdaBoost  CatBoost  LightGBM  XGBoost
+dataset   horizon_menit                                       
+candle_1m 1                 0.897     0.952       0.0    0.883
+
+=== optimasi_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model     AdaBoost  CatBoost  LightGBM  XGBoost
+optimasi                                       
+tpe         -0.066     0.045     0.061   -0.103
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model     AdaBoost  CatBoost  LightGBM  XGBoost
+optimasi                                       
+tpe          0.897     0.952       0.0    0.883
+
+=== split_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model  AdaBoost  CatBoost  LightGBM  XGBoost
+split                                       
+80:20    -0.066     0.045     0.061   -0.103
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model  AdaBoost  CatBoost  LightGBM  XGBoost
+split                                       
+80:20     0.897     0.952       0.0    0.883
+
+=== 15 konfigurasi terbaik ===
+  dataset  horizon_menit split    model optimasi     MAE_Rp  MAE_vs_naive_pct  RMSE_vs_naive_pct  Akurasi_arah_pct  p_MAE  p_RMSE
+candle_1m              1 80:20  XGBoost      tpe 348918.266            -0.103             -3.179            56.998  0.883    0.00
+candle_1m              1 80:20 AdaBoost      tpe 349047.010            -0.066             -2.058            54.426  0.897    0.00
+candle_1m              1 80:20 CatBoost      tpe 349434.814             0.045             -3.264            57.057  0.952    0.00
+candle_1m              1 80:20 LightGBM      tpe 349492.213             0.061              0.001            49.522  0.000    0.74
+
+Tabel disimpan di hasil/ringkasan/

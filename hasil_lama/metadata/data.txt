@@ -1,0 +1,31 @@
+METADATA DATA
+dibuat: 2026-10-27 10:07:40 WIB
+
+== SHA-256 ==
+f1c9b82c1c29e0d594970a43dd8f73fe2ee803d74685732e98bff7cdfc70d8f6  data/btcidr_candle_1menit.csv
+5aa8d449f1af3702783a73715da0e358cf9af82799bbe3d99efe66697d405298  data/btcidr_ticker_5menit.csv
+
+== Jumlah baris (termasuk header) ==
+   17259 data/btcidr_candle_1menit.csv
+    3452 data/btcidr_ticker_5menit.csv
+   20711 total
+
+== Rentang waktu (kolom waktu_utc) ==
+data/btcidr_candle_1menit.csv
+  baris pertama : "2026-10-09 06:28:00"
+  baris terakhir: "2026-10-21 06:05:00"
+  jumlah data   : 17258 baris
+data/btcidr_ticker_5menit.csv
+  baris pertama : "2026-10-09 06:35:01"
+  baris terakhir: "2026-10-21 06:05:02"
+  jumlah data   : 3451 baris
+
+== Jumlah bar hilang di file (dari btcpred.data.load, sama dgn output run.py) ==
+  candle_1m  harga=typical  bar hilang = 0
+  ticker_5m  harga=mid      bar hilang = 0
+
+== Periode yang dipakai eksperimen (UTC) ==
+  START_UTC = 2026-10-14 00:00
+  END_UTC   = 2026-10-20 23:59
+  catatan: load() menarik buffer 300 menit sebelum START hanya untuk
+  pemanasan fitur (data masa lalu); baris sebelum START dibuang di build().

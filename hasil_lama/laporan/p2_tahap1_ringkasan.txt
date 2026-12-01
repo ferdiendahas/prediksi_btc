@@ -1,0 +1,105 @@
+
+=== horizon_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model                    AdaBoost  CatBoost  LightGBM  XGBoost
+dataset   horizon_menit                                       
+candle_1m 1                 0.621     0.632     0.095    0.837
+          5                 0.640     0.311     0.122    0.181
+          15                0.030     0.028     0.078    0.067
+          30                0.012     0.040     0.042    0.042
+          60               -0.166    -0.181    -0.137   -0.231
+ticker_5m 5                 0.551     0.238     0.240    0.241
+          15                0.272     0.090     0.099    0.133
+          30                2.578    -0.003     0.053    0.031
+          60                1.186    -0.330    -0.221   -0.284
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model                    AdaBoost  CatBoost  LightGBM  XGBoost
+dataset   horizon_menit                                       
+candle_1m 1                 0.007     0.001     0.000    0.001
+          5                 0.085     0.038     0.379    0.355
+          15                0.887     0.647     0.102    0.173
+          30                0.796     0.645     0.632    0.632
+          60                0.459     0.297     0.448    0.124
+ticker_5m 5                 0.000     0.000     0.000    0.000
+          15                0.062     0.119     0.142    0.063
+          30                0.138     0.978     0.771    0.742
+          60                0.352     0.137     0.361    0.422
+
+=== optimasi_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model     AdaBoost  CatBoost  LightGBM  XGBoost
+optimasi                                       
+tpe          0.636     0.092     0.041    0.113
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model     AdaBoost  CatBoost  LightGBM  XGBoost
+optimasi                                       
+tpe          0.887     0.978     0.771    0.742
+
+=== split_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model  AdaBoost  CatBoost  LightGBM  XGBoost
+split                                       
+80:20     0.636     0.092     0.041    0.113
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model  AdaBoost  CatBoost  LightGBM  XGBoost
+split                                       
+80:20     0.887     0.978     0.771    0.742
+
+=== sebaran_prediksi (uji model datar) ===
+  n_unik=1 berarti model mengeluarkan satu konstanta untuk SEMUA baris uji:
+  keunggulan atas Naive dari run seperti itu bukan kemampuan prediksi.
+  dataset  horizon split    model optimasi  MAE_vs_naive_pct  n_unik rasio_sebaran geser_rata2 status
+ticker_5m       30 80:20  XGBoost      tpe             0.031       1      0.00e+00   -3.51e-05  DATAR
+candle_1m       60 80:20 LightGBM      tpe            -0.137       3      1.49e-14   -7.47e-05  DATAR
+candle_1m       30 80:20 LightGBM      tpe             0.042       3      2.02e-14   -3.55e-05  DATAR
+candle_1m       30 80:20  XGBoost      tpe             0.042       3      2.28e-14   -3.55e-05  DATAR
+candle_1m       15 80:20 LightGBM      tpe             0.078       3      2.97e-14   -1.69e-05  DATAR
+ticker_5m        5 80:20 LightGBM      tpe             0.240       3      5.52e-14   -5.62e-06  DATAR
+candle_1m        1 80:20 LightGBM      tpe             0.095       3      1.23e-13   -1.17e-06  DATAR
+candle_1m       30 80:20 AdaBoost      tpe             0.012      26      3.27e-05   -1.83e-05  DATAR
+candle_1m       30 80:20 CatBoost      tpe             0.040       9      3.66e-04   -3.52e-05  DATAR
+ticker_5m        5 80:20 AdaBoost      tpe             0.551      24      5.38e-04   -1.20e-05  DATAR
+ticker_5m        5 80:20  XGBoost      tpe             0.241      91      6.36e-04   -5.65e-06  DATAR
+ticker_5m        5 80:20 CatBoost      tpe             0.238    1533      1.03e-03   -5.58e-06  DATAR
+ticker_5m       15 80:20 CatBoost      tpe             0.090    1783      3.88e-03   -1.72e-05  DATAR
+candle_1m       60 80:20 AdaBoost      tpe            -0.166      10      4.00e-03   -8.98e-05  DATAR
+candle_1m       15 80:20  XGBoost      tpe             0.067     939      4.84e-03   -1.64e-05  DATAR
+candle_1m       60 80:20 CatBoost      tpe            -0.181    7685      6.13e-03   -6.72e-05  DATAR
+candle_1m       60 80:20  XGBoost      tpe            -0.231      17      7.38e-03   -6.11e-05  DATAR
+ticker_5m       15 80:20 LightGBM      tpe             0.099    1382      8.77e-03   -1.41e-05  DATAR
+ticker_5m       15 80:20  XGBoost      tpe             0.133     866      9.31e-03   -1.60e-05  DATAR
+ticker_5m       60 80:20 LightGBM      tpe            -0.221     705      9.80e-03   -8.33e-05  DATAR
+ticker_5m       30 80:20 CatBoost      tpe            -0.003     163      9.86e-03   -3.22e-05  DATAR
+candle_1m       15 80:20 CatBoost      tpe             0.028    9118      1.19e-02   -1.34e-05     ok
+ticker_5m       60 80:20 CatBoost      tpe            -0.330     414      1.69e-02   -6.43e-05     ok
+ticker_5m       30 80:20 LightGBM      tpe             0.053     474      1.72e-02   -5.01e-05     ok
+ticker_5m       15 80:20 AdaBoost      tpe             0.272      24      2.04e-02   -2.60e-05     ok
+ticker_5m       60 80:20  XGBoost      tpe            -0.284      10      2.26e-02   -9.31e-05     ok
+candle_1m        5 80:20 LightGBM      tpe             0.122    5934      3.39e-02   -3.88e-06     ok
+candle_1m        5 80:20 CatBoost      tpe             0.311    7849      4.53e-02   -3.88e-06     ok
+candle_1m        5 80:20  XGBoost      tpe             0.181    1952      4.75e-02   -3.32e-06     ok
+candle_1m       15 80:20 AdaBoost      tpe             0.030     203      8.82e-02   -2.27e-05     ok
+candle_1m        1 80:20 CatBoost      tpe             0.632    9119      9.85e-02   -1.02e-06     ok
+candle_1m        1 80:20 AdaBoost      tpe             0.621     326      1.18e-01    3.40e-06     ok
+candle_1m        5 80:20 AdaBoost      tpe             0.640     125      1.18e-01   -6.83e-06     ok
+ticker_5m       60 80:20 AdaBoost      tpe             1.186      64      1.20e-01   -1.29e-04     ok
+candle_1m        1 80:20  XGBoost      tpe             0.837    2673      1.24e-01   -2.08e-06     ok
+ticker_5m       30 80:20 AdaBoost      tpe             2.578      14      1.87e-01    4.10e-05     ok
+  -> 21 dari 36 run berstatus DATAR.
+
+=== 15 konfigurasi terbaik ===
+  dataset  horizon_menit split    model optimasi      MAE_Rp  MAE_vs_naive_pct  RMSE_vs_naive_pct  Akurasi_arah_pct  p_MAE  p_RMSE  std_pred_return
+ticker_5m             60 80:20 CatBoost      tpe 3533959.367            -0.330             -0.119            57.799  0.137   0.347              0.0
+ticker_5m             60 80:20  XGBoost      tpe 3535603.294            -0.284             -0.066            56.692  0.422   0.763              0.0
+candle_1m             60 80:20  XGBoost      tpe 3572971.987            -0.231             -0.121            55.182  0.124   0.182              0.0
+ticker_5m             60 80:20 LightGBM      tpe 3537823.247            -0.221             -0.121            55.697  0.361   0.387              0.0
+candle_1m             60 80:20 CatBoost      tpe 3574778.353            -0.181             -0.095            55.601  0.297   0.346              0.0
+candle_1m             60 80:20 AdaBoost      tpe 3575310.005            -0.166             -0.135            55.215  0.459   0.362              0.0
+candle_1m             60 80:20 LightGBM      tpe 3576352.431            -0.137             -0.125            55.182  0.448   0.335              0.0
+ticker_5m             30 80:20 CatBoost      tpe 2545193.630            -0.003             -0.019            53.191  0.978   0.842              0.0
+candle_1m             30 80:20 AdaBoost      tpe 2606129.767             0.012             -0.035            52.452  0.796   0.282              0.0
+candle_1m             15 80:20 CatBoost      tpe 1751226.380             0.028              0.008            52.412  0.647   0.908              0.0
+candle_1m             15 80:20 AdaBoost      tpe 1751267.800             0.030              0.168            52.211  0.887   0.641              0.0
+ticker_5m             30 80:20  XGBoost      tpe 2546070.896             0.031             -0.067            52.352  0.742   0.298              0.0
+candle_1m             30 80:20 CatBoost      tpe 2606874.833             0.040             -0.066            52.452  0.645   0.303              0.0
+candle_1m             30 80:20 LightGBM      tpe 2606926.709             0.042             -0.066            52.452  0.632   0.303              0.0
+candle_1m             30 80:20  XGBoost      tpe 2606927.165             0.042             -0.066            52.452  0.632   0.303              0.0
+
+Tabel disimpan di hasil/ringkasan/

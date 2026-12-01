@@ -1,0 +1,25 @@
+{
+  "params": {
+    "n_estimators": 31,
+    "learning_rate": 0.09068929889934858,
+    "loss": "exponential",
+    "max_depth": 1
+  },
+  "fitur": [
+    "posisi_24h",
+    "jam_cos",
+    "ret_std_240m",
+    "ret_sum_240m",
+    "jam_sin",
+    "nol_240m",
+    "ret_std_60m",
+    "ret_sum_60m",
+    "ret_std_30m",
+    "spread_rel",
+    "ret_sum_15m",
+    "nol_60m",
+    "ret_lag5",
+    "ret_lag8",
+    "ret_lag2"
+  ]
+}

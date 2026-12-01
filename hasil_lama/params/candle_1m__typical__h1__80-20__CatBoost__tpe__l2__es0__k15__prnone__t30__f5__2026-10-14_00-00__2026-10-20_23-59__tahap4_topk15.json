@@ -1,0 +1,27 @@
+{
+  "params": {
+    "iterations": 163,
+    "depth": 5,
+    "learning_rate": 0.03416981343228471,
+    "l2_leaf_reg": 18.54205318756294,
+    "random_strength": 0.029613312270557315,
+    "bagging_temperature": 0.9193399884236456
+  },
+  "fitur": [
+    "ret_lag1",
+    "range_rel",
+    "ret_sum_5m",
+    "ret_lag2",
+    "range_mean_5m",
+    "ret_lag5",
+    "ret_lag3",
+    "vol_rasio_5m",
+    "ret_sum_30m",
+    "ret_lag7",
+    "ret_sum_15m",
+    "posisi_bar",
+    "ret_lag4",
+    "ret_lag10",
+    "ret_lag6"
+  ]
+}

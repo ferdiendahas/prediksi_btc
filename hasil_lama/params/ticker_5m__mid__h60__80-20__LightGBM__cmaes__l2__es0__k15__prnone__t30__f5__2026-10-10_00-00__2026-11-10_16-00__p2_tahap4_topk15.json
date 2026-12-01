@@ -1,0 +1,31 @@
+{
+  "params": {
+    "n_estimators": 71,
+    "num_leaves": 4,
+    "max_depth": 5,
+    "learning_rate": 0.0022158645374549917,
+    "min_child_samples": 15,
+    "subsample": 0.6831809216468459,
+    "colsample_bytree": 0.6192489889519252,
+    "reg_lambda": 8.431013932082463,
+    "reg_alpha": 0.006290644294586149,
+    "subsample_freq": 1
+  },
+  "fitur": [
+    "ret_std_240m",
+    "posisi_24h",
+    "jam_cos",
+    "jam_sin",
+    "nol_240m",
+    "ret_sum_240m",
+    "ret_std_60m",
+    "ret_sum_60m",
+    "spread_rel",
+    "ret_std_30m",
+    "ret_sum_30m",
+    "ret_sum_15m",
+    "ret_sum_10m",
+    "nol_60m",
+    "ret_std_15m"
+  ]
+}

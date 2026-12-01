@@ -1,0 +1,13 @@
+Maksimum 8 run (kombinasi tidak valid dilewati). Hasil: hasil/hasil_semua.csv
+
+=== ticker_5m | harga=mid | bar hilang di file: 0
+  [1] ticker_5m h60 80:20 XGBoost  cmaes   | MAE Rp3,541,540 (-0.12% vs Naive) | RMSE -0.10% | arah 55.1% | 10s
+  [2] ticker_5m h60 80:20 XGBoost  tpe     | MAE Rp3,541,540 (-0.12% vs Naive) | RMSE -0.10% | arah 55.1% | 8s
+  [3] ticker_5m h60 80:20 LightGBM cmaes   | MAE Rp3,541,748 (-0.11% vs Naive) | RMSE -0.00% | arah 56.9% | 31s
+  [4] ticker_5m h60 80:20 LightGBM tpe     | MAE Rp3,540,979 (-0.13% vs Naive) | RMSE +0.05% | arah 54.0% | 8s
+  [5] ticker_5m h60 80:20 CatBoost cmaes   | MAE Rp3,542,585 (-0.09% vs Naive) | RMSE -0.00% | arah 55.1% | 8s
+  [6] ticker_5m h60 80:20 CatBoost tpe     | MAE Rp3,541,964 (-0.10% vs Naive) | RMSE -0.01% | arah 55.1% | 7s
+  [7] ticker_5m h60 80:20 AdaBoost cmaes   | MAE Rp3,519,113 (-0.75% vs Naive) | RMSE +0.54% | arah 57.7% | 54s
+  [8] ticker_5m h60 80:20 AdaBoost tpe     | MAE Rp3,587,731 (+1.19% vs Naive) | RMSE +0.87% | arah 55.3% | 35s
+
+Selesai dalam 2.7 menit.

@@ -1,0 +1,56 @@
+
+=== horizon_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model                    AdaBoost  CatBoost  LightGBM  XGBoost
+dataset   horizon_menit                                       
+ticker_5m 60                0.892    -0.302    -0.292    -0.18
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model                    AdaBoost  CatBoost  LightGBM  XGBoost
+dataset   horizon_menit                                       
+ticker_5m 60                0.658     0.185     0.367    0.447
+
+=== optimasi_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model     AdaBoost  CatBoost  LightGBM  XGBoost
+optimasi                                       
+cmaes       -0.418    -0.333    -0.302   -0.151
+tpe          2.203    -0.271    -0.282   -0.210
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model     AdaBoost  CatBoost  LightGBM  XGBoost
+optimasi                                       
+cmaes        0.658     0.166     0.160    0.447
+tpe          0.338     0.185     0.367    0.442
+
+=== split_x_model (MAE_vs_naive_pct, rata-rata bila ada beberapa run) ===
+model  AdaBoost  CatBoost  LightGBM  XGBoost
+split                                       
+80:20     0.892    -0.302    -0.292    -0.18
+  p-value DM terbesar per sel (signifikan bila < 0,05):
+model  AdaBoost  CatBoost  LightGBM  XGBoost
+split                                       
+80:20     0.658     0.185     0.367    0.447
+
+=== sebaran_prediksi (uji model datar) ===
+  n_unik=1 berarti model mengeluarkan satu konstanta untuk SEMUA baris uji:
+  keunggulan atas Naive dari run seperti itu bukan kemampuan prediksi.
+  dataset  horizon split    model optimasi  MAE_vs_naive_pct  n_unik rasio_sebaran geser_rata2 status
+ticker_5m       60 80:20  XGBoost    cmaes            -0.151      72      1.40e-03   -7.69e-05  DATAR
+ticker_5m       60 80:20 CatBoost      tpe            -0.271     998      1.10e-02   -6.61e-05     ok
+ticker_5m       60 80:20 LightGBM    cmaes            -0.302     683      1.50e-02   -6.53e-05     ok
+ticker_5m       60 80:20  XGBoost      tpe            -0.210     779      1.55e-02   -8.29e-05     ok
+ticker_5m       60 80:20 LightGBM      tpe            -0.282     147      2.08e-02   -7.88e-05     ok
+ticker_5m       60 80:20 CatBoost    cmaes            -0.333     514      2.18e-02   -5.46e-05     ok
+ticker_5m       60 80:20 AdaBoost    cmaes            -0.418      28      1.10e-01   -7.91e-05     ok
+ticker_5m       60 80:20 AdaBoost      tpe             2.203      26      2.22e-01    5.55e-05     ok
+  -> 1 dari 8 run berstatus DATAR.
+
+=== 15 konfigurasi terbaik ===
+  dataset  horizon_menit split    model optimasi      MAE_Rp  MAE_vs_naive_pct  RMSE_vs_naive_pct  Akurasi_arah_pct  p_MAE  p_RMSE  std_pred_return
+ticker_5m             60 80:20 AdaBoost    cmaes 3530865.182            -0.418              0.517            57.135  0.658   0.492            0.000
+ticker_5m             60 80:20 CatBoost    cmaes 3533849.440            -0.333             -0.027            58.407  0.166   0.857            0.000
+ticker_5m             60 80:20 LightGBM    cmaes 3534976.642            -0.302             -0.023            57.909  0.160   0.852            0.000
+ticker_5m             60 80:20 LightGBM      tpe 3535675.689            -0.282             -0.110            55.973  0.367   0.529            0.000
+ticker_5m             60 80:20 CatBoost      tpe 3536063.734            -0.271             -0.121            56.250  0.185   0.266            0.000
+ticker_5m             60 80:20  XGBoost      tpe 3538240.733            -0.210             -0.063            56.084  0.442   0.737            0.000
+ticker_5m             60 80:20  XGBoost    cmaes 3540322.613            -0.151             -0.124            55.088  0.447   0.363            0.000
+ticker_5m             60 80:20 AdaBoost      tpe 3623770.205             2.203              3.938            55.365  0.338   0.179            0.001
+
+Tabel disimpan di hasil/ringkasan/

@@ -1,0 +1,33 @@
+Maksimum 28 run (kombinasi tidak valid dilewati). Hasil: hasil/hasil_semua.csv
+
+=== ticker_5m | harga=mid | bar hilang di file: 0
+  [1] ticker_5m h60 80:20 XGBoost  default | MAE Rp4,145,407 (+16.91% vs Naive) | RMSE +8.84% | arah 52.1% | 1s
+  [2] ticker_5m h60 80:20 XGBoost  grid    | MAE Rp3,541,536 (-0.12% vs Naive) | RMSE -0.01% | arah 54.7% | 32s
+  [3] ticker_5m h60 80:20 XGBoost  random  | MAE Rp3,540,358 (-0.15% vs Naive) | RMSE -0.12% | arah 55.1% | 17s
+  [4] ticker_5m h60 80:20 XGBoost  tpe     | MAE Rp3,535,603 (-0.28% vs Naive) | RMSE -0.07% | arah 56.7% | 5s
+  [5] ticker_5m h60 80:20 XGBoost  cmaes   | MAE Rp3,536,782 (-0.25% vs Naive) | RMSE -0.02% | arah 55.9% | 20s
+  [6] ticker_5m h60 80:20 XGBoost  ga      | MAE Rp3,535,413 (-0.29% vs Naive) | RMSE -0.05% | arah 56.7% | 9s
+  [7] ticker_5m h60 80:20 XGBoost  qmc     | MAE Rp3,537,329 (-0.24% vs Naive) | RMSE -0.06% | arah 56.0% | 18s
+  [8] ticker_5m h60 80:20 LightGBM default | MAE Rp3,928,738 (+10.80% vs Naive) | RMSE +8.48% | arah 51.6% | 2s
+  [9] ticker_5m h60 80:20 LightGBM grid    | MAE Rp3,536,784 (-0.25% vs Naive) | RMSE -0.06% | arah 55.5% | 77s
+  [10] ticker_5m h60 80:20 LightGBM random  | MAE Rp3,535,828 (-0.28% vs Naive) | RMSE -0.13% | arah 56.2% | 18s
+  [11] ticker_5m h60 80:20 LightGBM tpe     | MAE Rp3,537,823 (-0.22% vs Naive) | RMSE -0.12% | arah 55.7% | 7s
+  [12] ticker_5m h60 80:20 LightGBM cmaes   | MAE Rp3,540,693 (-0.14% vs Naive) | RMSE -0.13% | arah 55.1% | 21s
+  [13] ticker_5m h60 80:20 LightGBM ga      | MAE Rp3,540,693 (-0.14% vs Naive) | RMSE -0.13% | arah 55.1% | 6s
+  [14] ticker_5m h60 80:20 LightGBM qmc     | MAE Rp3,534,154 (-0.32% vs Naive) | RMSE +0.09% | arah 57.8% | 19s
+  [15] ticker_5m h60 80:20 CatBoost default | MAE Rp3,908,575 (+10.24% vs Naive) | RMSE +6.93% | arah 54.0% | 5s
+  [16] ticker_5m h60 80:20 CatBoost grid    | MAE Rp3,538,618 (-0.20% vs Naive) | RMSE -0.07% | arah 55.4% | 16s
+  [17] ticker_5m h60 80:20 CatBoost random  | MAE Rp3,535,377 (-0.29% vs Naive) | RMSE +0.09% | arah 57.7% | 16s
+  [18] ticker_5m h60 80:20 CatBoost tpe     | MAE Rp3,533,959 (-0.33% vs Naive) | RMSE -0.12% | arah 57.8% | 8s
+  [19] ticker_5m h60 80:20 CatBoost cmaes   | MAE Rp3,535,613 (-0.28% vs Naive) | RMSE -0.03% | arah 57.2% | 7s
+  [20] ticker_5m h60 80:20 CatBoost ga      | MAE Rp3,536,441 (-0.26% vs Naive) | RMSE -0.07% | arah 55.4% | 15s
+  [21] ticker_5m h60 80:20 CatBoost qmc     | MAE Rp3,536,496 (-0.26% vs Naive) | RMSE -0.13% | arah 56.6% | 19s
+  [22] ticker_5m h60 80:20 AdaBoost default | MAE Rp3,840,328 (+8.31% vs Naive) | RMSE +5.39% | arah 52.3% | 2s
+  [23] ticker_5m h60 80:20 AdaBoost grid    | MAE Rp3,651,844 (+2.99% vs Naive) | RMSE +1.65% | arah 54.7% | 76s
+  [24] ticker_5m h60 80:20 AdaBoost random  | MAE Rp3,725,775 (+5.08% vs Naive) | RMSE +2.49% | arah 54.8% | 48s
+  [25] ticker_5m h60 80:20 AdaBoost tpe     | MAE Rp3,587,731 (+1.19% vs Naive) | RMSE +0.87% | arah 55.3% | 34s
+  [26] ticker_5m h60 80:20 AdaBoost cmaes   | MAE Rp3,519,113 (-0.75% vs Naive) | RMSE +0.54% | arah 57.7% | 51s
+  [27] ticker_5m h60 80:20 AdaBoost ga      | MAE Rp3,607,858 (+1.75% vs Naive) | RMSE +3.28% | arah 55.4% | 56s
+  [28] ticker_5m h60 80:20 AdaBoost qmc     | MAE Rp3,588,758 (+1.22% vs Naive) | RMSE +1.45% | arah 56.1% | 71s
+
+Selesai dalam 11.3 menit.
