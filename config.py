@@ -25,9 +25,10 @@ DATA = {
 }
 
 # Rentang data yang dipakai (UTC). Seminggu penuh = 7 x 24 jam.
-# FINAL: ganti ke 2026-10-10 00:00 - 2027-02-10 23:59 dan path CSV ekspor terbaru sebelum Tahap 1
-START_UTC = "2026-10-14 00:00"
-END_UTC   = "2026-10-20 23:59"
+# PENELITIAN PENDAHULUAN (arahan dosen 1-12-2026): data 10 Okt - 9 Nov 2026 dari CSV di repo.
+# FINAL: ganti ke 2026-10-10 00:00 - 2027-02-10 23:59 dan path CSV ekspor terbaru.
+START_UTC = "2026-10-10 00:00"
+END_UTC   = "2026-11-09 23:59"
 
 # Definisi "harga" per jenis data
 #   candle: "typical" = (high+low+close)/3  | "close" | "ohlc4" = (open+high+low+close)/4
@@ -49,7 +50,9 @@ HORIZONS   = [1, 5, 15, 30, 60]
 #   Tahap 3 memvariasikan PANJANG data latih: porsi akhir data pengembangan yang dipakai.
 #   run.py memakai --train-fracs (default 1.0); daftar di bawah dipakai untuk Tahap 3.
 FINAL_TEST_FRAC = 0.2
-TRAIN_FRACS     = [1.0, 0.75, 0.5]
+# Tahap 3 (1-12-2026): data latih 80% / 70% / 60% dari seluruh data, blok uji tetap 20% terakhir.
+#   1.0 x 80% = 80%, 0.875 x 80% = 70%, 0.75 x 80% = 60%.
+TRAIN_FRACS     = [1.0, 0.875, 0.75]
 
 MODELS     = ["XGBoost", "LightGBM", "CatBoost", "AdaBoost"]
 
@@ -60,8 +63,8 @@ MODELS     = ["XGBoost", "LightGBM", "CatBoost", "AdaBoost"]
 #   tpe     : Bayesian Optimization (Tree-structured Parzen Estimator)
 #   cmaes   : CMA-ES (Evolution Strategy)
 #   ga      : Genetic Algorithm (NSGA-II)
-#   qmc     : Quasi-Monte Carlo (Sobol)
-OPTIMIZERS = ["default", "grid", "random", "tpe", "cmaes", "ga", "qmc"]
+#   (qmc dikeluarkan 1-12-2026; sampler-nya tetap ada di optim.py untuk mereproduksi hasil lama)
+OPTIMIZERS = ["default", "grid", "random", "tpe", "cmaes", "ga"]
 
 # ---------------------------------------------------------------------------
 # 3. PENGATURAN OPTIMASI TAMBAHAN (berlaku untuk semua run)

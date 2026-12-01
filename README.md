@@ -83,9 +83,9 @@ python run.py
 |---|---|---|
 | `--datasets` | `candle_1m`, `candle_5m` | `--datasets candle_1m` |
 | `--horizons` | horizon dalam menit | `--horizons 5 15 30 60` |
-| `--train-fracs` | porsi akhir data pengembangan untuk melatih (bawaan 1.0) | `--train-fracs 1.0 0.75 0.5` |
+| `--train-fracs` | porsi akhir data pengembangan untuk melatih (bawaan 1.0) | `--train-fracs 1.0 0.875 0.75` |
 | `--models` | `XGBoost LightGBM CatBoost AdaBoost` | `--models XGBoost CatBoost` |
-| `--optimizers` | `default grid random tpe cmaes ga qmc` | `--optimizers tpe ga` |
+| `--optimizers` | `default grid random tpe cmaes ga` (`qmc` hanya untuk hasil lama) | `--optimizers tpe ga` |
 | `--trials` | jumlah trial tuning | `--trials 50` |
 | `--folds` | jumlah fold CV | `--folds 5` |
 | `--pruner` | `median`, `hyperband`, `none` | `--pruner median` |
@@ -109,7 +109,27 @@ Hapus atau ganti nama folder `hasil/`. Selama `hasil/hasil_uji_final.csv` masih 
 
 ---
 
-## 4. Urutan percobaan (aturan v4)
+## 4. Penelitian pendahuluan (arahan dosen 1-12-2026)
+
+Tujuan: memilih dataset × horizon, metode optimasi, panjang data latih, dan **model terbaik** (beserta *hyperparameter*-nya) sebelum eksperimen final. Data: CSV di repo, 10 Okt – 9 Nov 2026 (`config.py`). QMC dan Tahap 4 tidak dipakai.
+
+```bash
+python run.py --optimizers tpe --tag tahap1                       # 36 run
+python ringkas.py --tahap 1                                       # -> DS, H
+python run.py --datasets <DS> --horizons <H> \
+  --optimizers default grid random tpe cmaes ga --tag tahap2      # 24 run
+python ringkas.py --tahap 2                                       # -> OPT, keputusan_terkunci.json
+python run.py --datasets <DS> --horizons <H> --optimizers <OPT> \
+  --train-fracs 1.0 0.875 0.75 --tag tahap3                       # 12 run (latih 80/70/60%)
+python ringkas.py --tahap 3                                       # -> panjang latih + model terbaik
+```
+
+- Tahap 1–2 dipilih dari validasi (aturan di bawah).
+- Tahap 3 dan model terbaik dipilih dari **blok uji pendahuluan** (20% terakhir data pendahuluan), karena blok ini sama untuk ketiga panjang data latih, sedangkan fold validasinya berbeda. Blok ini berada sebelum blok uji eksperimen final.
+- `ringkas.py --uji-final` tidak perlu dijalankan untuk penelitian pendahuluan.
+
+## 4a. Urutan percobaan (aturan v4, desain lama)
+
 
 ```bash
 python run.py --optimizers tpe --tag tahap1                       # 9 pasangan x 4 model

@@ -3,15 +3,15 @@ Menjalankan semua kombinasi percobaan dari config.py (bisa ditimpa lewat argumen
 
 Contoh:
     python run.py --optimizers tpe --tag tahap1
-    python run.py --datasets candle_1m --horizons 5 --optimizers default grid random tpe cmaes ga qmc --tag tahap2
-    python run.py --datasets candle_1m --horizons 5 --optimizers tpe --train-fracs 1.0 0.75 0.5 --tag tahap3
+    python run.py --datasets candle_1m --horizons 5 --optimizers default grid random tpe cmaes ga --tag tahap2
+    python run.py --datasets candle_1m --horizons 5 --optimizers tpe --train-fracs 1.0 0.875 0.75 --tag tahap3
     python run.py --datasets candle_1m --horizons 5 --optimizers tpe --top-k 15 --tag tahap4_topk15
 
 Pembagian data (berbasis waktu, revisi dosen 11-11-2026):
   - Blok uji final = 20% bar terakhir, mulai waktu t_u. Sama untuk semua run
     dengan (dataset, horizon) yang sama.
   - Data pengembangan = semua baris yang waktu targetnya (t + horizon) < t_u.
-  - --train-fracs 0.75 / 0.5 memakai hanya bagian akhir data pengembangan
+    - --train-fracs 0.875 / 0.75 memakai hanya bagian akhir data pengembangan
     (Tahap 3: panjang data latih). Blok uji tidak berubah.
 
 Keluaran:

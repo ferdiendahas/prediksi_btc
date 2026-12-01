@@ -6,6 +6,8 @@ Urutan pemakaian:
     python ringkas.py --tahap 1            # pilih (dataset, horizon) dari VALIDASI
     python ringkas.py --tahap 2            # pilih strategi optimasi dari VALIDASI,
                                            #   lalu tulis hasil/keputusan_terkunci.json
+        python ringkas.py --tahap 3            # penelitian pendahuluan: pilih panjang data latih
+                                           #   dan model terbaik (blok uji pendahuluan)
     python ringkas.py --uji-final          # baru membuka hasil_uji_final.csv (+ Holm)
 
 Aturan:
@@ -16,6 +18,13 @@ Aturan:
   Tahap 2 : strategi dengan median cv_vs_naive_pct 4 model terkecil; strategi yang
             belum lengkap 4 model dibuang. 'default' boleh terpilih. Seri -> total
             waktu tuning terpendek.
+    Tahap 3 : (penelitian pendahuluan, 1-12-2026) panjang data latih dengan median
+            MAE_vs_naive_pct 4 model terkecil pada BLOK UJI PENDAHULUAN (20% terakhir
+            data pendahuluan; sama untuk semua panjang data latih, sehingga adil).
+            Seri -> data latih lebih panjang. Lalu model terbaik = MAE_vs_naive_pct
+            terkecil pada panjang terpilih (seri -> RMSE_vs_naive_pct). Blok ini
+            berada sebelum blok uji eksperimen final, jadi tidak membocorkannya.
+            Hasil ditambahkan ke keputusan_terkunci.json.
   Uji final: RM3 -> satu keluarga Holm = semua baris model-vs-Naive dalam satu tahap
             (tag tahap4_* digabung jadi satu keluarga 'tahap4'). Konfigurasi duplikat
             (run_id tanpa tag) dihitung sekali.
@@ -398,6 +407,68 @@ def uji_berpasangan(u_semua, k):
     return r
 
 
+def pilih_tahap3(v, paksa):
+    k = cek_kunci(v)
+    if "tahap3" in k and not paksa:
+        print("\nTahap 3 sudah dikunci; tidak ditimpa (pakai --paksa bila memang perlu).")
+        print(json.dumps({x: k[x] for x in ("tahap3", "model_terbaik")}, indent=2))
+        return
+    ds, hz = k["tahap1"]["dataset"], k["tahap1"]["horizon_menit"]
+    opt = k["tahap2"]["optimasi"]
+    u = pd.read_csv(F_UJI).drop_duplicates("run_id", keep="last")
+    t = u[(u.tag.map(keluarga) == "tahap3") & (u.status == "ok") & (u.model != "Naive")]
+    if t.empty:
+        raise SystemExit("Tidak ada baris uji dengan tag 'tahap3'.")
+    cocok = (t.dataset == ds) & (t.horizon_menit == hz) & (t.optimasi == opt)
+    if not cocok.all():
+        print(f"PERINGATAN: {(~cocok).sum()} baris Tahap 3 tidak memakai pilihan Tahap 1-2 "
+              f"({ds}, h{hz}, {opt}) dan diabaikan.")
+    t = t[cocok]
+    n_model = t.groupby("frac_latih").model.nunique()
+    pv = t.pivot_table(index="frac_latih", columns="model", values="MAE_vs_naive_pct", aggfunc="mean")
+    s = t.groupby("frac_latih").MAE_vs_naive_pct.median().rename("skor").reset_index()
+    s["n_model"] = s.frac_latih.map(n_model)
+    if (s.n_model < 4).any():
+        print("PERINGATAN: panjang data latih berikut belum lengkap 4 model dan tidak dipilih:\n",
+              s[s.n_model < 4].frac_latih.to_string(index=False))
+    s = s[s.n_model == 4]
+    if s.empty:
+        raise SystemExit("Tidak ada panjang data latih yang lengkap 4 model.")
+    s["porsi_latih_pct"] = (s.frac_latih * (1 - C.FINAL_TEST_FRAC) * 100).round(1)
+    s = s.sort_values(["skor", "frac_latih"], ascending=[True, False])
+    print(f"\n=== Tahap 3 (blok uji pendahuluan; {ds}, h{hz}, {opt}): MAE_vs_naive_pct per model ===")
+    print(pv.round(3).to_string())
+    cv = v[v.run_id.isin(t.run_id)].pivot_table(index="frac_latih", columns="model",
+                                                  values="cv_vs_naive_pct", aggfunc="mean")
+    print("\nInformasi saja, cv_vs_naive_pct (fold validasi berbeda antarpanjang, tidak dipakai memilih):")
+    print(cv.round(3).to_string())
+    print("\nSkor = median MAE_vs_naive_pct 4 model (seri -> data latih lebih panjang):")
+    print(s.round(3).to_string(index=False))
+    b = s.iloc[0]
+    g = t[t.frac_latih == b.frac_latih].sort_values(["MAE_vs_naive_pct", "RMSE_vs_naive_pct"])
+    m = g.iloc[0]
+    print(f"\n-> Terpilih: data latih {b.porsi_latih_pct:.0f}% (frac_latih={b.frac_latih}), "
+          f"skor {b.skor:+.3f}%")
+    print("\nModel pada panjang terpilih (urut MAE_vs_naive_pct):")
+    print(g[["model", "MAE_Rp", "MAE_vs_naive_pct", "RMSE_vs_naive_pct", "MAPE_pct",
+             "p_MAE"]].round(4).to_string(index=False))
+    safe = str(m.run_id).replace("|", "__").replace(":", "-").replace(" ", "_")
+    print(f"\n-> Model terbaik: {m.model} ({opt}), MAE vs Naive {m.MAE_vs_naive_pct:+.3f}%, "
+          f"params: {OUT / 'params' / (safe + '.json')}")
+    k["tahap3"] = dict(frac_latih=float(b.frac_latih), porsi_latih_pct=float(b.porsi_latih_pct),
+                       skor_mae_vs_naive_pct=float(b.skor), dasar="blok uji pendahuluan")
+    k["model_terbaik"] = dict(model=m.model, optimasi=opt, dataset=ds, horizon_menit=int(hz),
+                              frac_latih=float(m.frac_latih), run_id=m.run_id,
+                              MAE_vs_naive_pct=float(m.MAE_vs_naive_pct),
+                              RMSE_vs_naive_pct=float(m.RMSE_vs_naive_pct),
+                              params=str(OUT / "params" / (safe + ".json")))
+    k["dikunci_tahap3_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    F_KUNCI.write_text(json.dumps(k, indent=2))
+    (OUT / "ringkasan").mkdir(exist_ok=True)
+    s.to_csv(OUT / "ringkasan" / "tahap3_blok_uji.csv", index=False)
+    print(f"\nDitambahkan ke {F_KUNCI}")
+
+
 def uji_final(v):
     k = cek_kunci(v)
     u = pd.read_csv(F_UJI).drop_duplicates("run_id", keep="last")
@@ -423,7 +494,7 @@ def uji_final(v):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("--tahap", type=int, choices=[1, 2])
+    a.add_argument("--tahap", type=int, choices=[1, 2, 3])
     a.add_argument("--uji-final", action="store_true")
     a.add_argument("--tag1", default="tahap1")
     a.add_argument("--tag2", default="tahap2")
@@ -435,7 +506,10 @@ def main():
     if a.tahap == 1:
         pilih_tahap1(v, a.tag1)
     elif a.tahap == 2:
-        kunci(v, a.tag1, a.tag2, a.paksa)
+                kunci(v, a.tag1, a.tag2, a.paksa)
+    elif a.tahap == 3:
+        pilih_tahap3(v, a.paksa)
+
     if a.uji_final:
         uji_final(v)
 

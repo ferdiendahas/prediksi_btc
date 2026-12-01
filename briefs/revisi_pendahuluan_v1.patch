@@ -1,0 +1,234 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index c7efca2..3078641 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -41,3 +41,4 @@ Ruang pencarian, *seed* (42), jumlah *trial* (30; Grid 27), jumlah fold (5), mod
+ - `START_UTC`/`END_UTC` di `config.py` masih 14–20 Okt 2026. Untuk eksperimen Februari, ubah di config atau beri `--start`/`--end`.
+ - Fitur untuk `candle_5m` memakai jendela bergulir minimal 2 bar, sehingga jendela 5 menit menjadi 10 menit (nama kolom `*_10m`), sama seperti perilaku lama untuk data 5 menit.
+ - Baris yang jendela fiturnya melewati celah data tetap dibuang (perilaku lama).
++| 2026-12-01 | Pendahuluan | `config.py`, `run.py`, `ringkas.py`, `README.md` | Penelitian pendahuluan (arahan dosen 1-12-2026): periode 10 Okt – 9 Nov 2026 dari CSV di repo; `qmc` dikeluarkan dari `OPTIMIZERS` (sampler tetap ada); `TRAIN_FRACS = [1.0, 0.875, 0.75]` (data latih 80/70/60% dari seluruh data, blok uji tetap); `ringkas.py --tahap 3` memilih panjang data latih (median `MAE_vs_naive_pct` 4 model pada blok uji pendahuluan) dan model terbaik, lalu menambahkannya ke `keputusan_terkunci.json`. Tahap 4 tidak dipakai | Fokus satu model + satu metode; perbandingan pembagian data yang adil |
+diff --git a/README.md b/README.md
+index 0f63bc8..87ade7d 100644
+--- a/README.md
++++ b/README.md
+@@ -83,9 +83,9 @@ python run.py
+ |---|---|---|
+ | `--datasets` | `candle_1m`, `candle_5m` | `--datasets candle_1m` |
+ | `--horizons` | horizon dalam menit | `--horizons 5 15 30 60` |
+-| `--train-fracs` | porsi akhir data pengembangan untuk melatih (bawaan 1.0) | `--train-fracs 1.0 0.75 0.5` |
++| `--train-fracs` | porsi akhir data pengembangan untuk melatih (bawaan 1.0) | `--train-fracs 1.0 0.875 0.75` |
+ | `--models` | `XGBoost LightGBM CatBoost AdaBoost` | `--models XGBoost CatBoost` |
+-| `--optimizers` | `default grid random tpe cmaes ga qmc` | `--optimizers tpe ga` |
++| `--optimizers` | `default grid random tpe cmaes ga` (`qmc` hanya untuk hasil lama) | `--optimizers tpe ga` |
+ | `--trials` | jumlah trial tuning | `--trials 50` |
+ | `--folds` | jumlah fold CV | `--folds 5` |
+ | `--pruner` | `median`, `hyperband`, `none` | `--pruner median` |
+@@ -109,7 +109,27 @@ Hapus atau ganti nama folder `hasil/`. Selama `hasil/hasil_uji_final.csv` masih
+ 
+ ---
+ 
+-## 4. Urutan percobaan (aturan v4)
++## 4. Penelitian pendahuluan (arahan dosen 1-12-2026)
++
++Tujuan: memilih dataset × horizon, metode optimasi, panjang data latih, dan **model terbaik** (beserta *hyperparameter*-nya) sebelum eksperimen final. Data: CSV di repo, 10 Okt – 9 Nov 2026 (`config.py`). QMC dan Tahap 4 tidak dipakai.
++
++```bash
++python run.py --optimizers tpe --tag tahap1                       # 36 run
++python ringkas.py --tahap 1                                       # -> DS, H
++python run.py --datasets <DS> --horizons <H> \
++  --optimizers default grid random tpe cmaes ga --tag tahap2      # 24 run
++python ringkas.py --tahap 2                                       # -> OPT, keputusan_terkunci.json
++python run.py --datasets <DS> --horizons <H> --optimizers <OPT> \
++  --train-fracs 1.0 0.875 0.75 --tag tahap3                       # 12 run (latih 80/70/60%)
++python ringkas.py --tahap 3                                       # -> panjang latih + model terbaik
++```
++
++- Tahap 1–2 dipilih dari validasi (aturan di bawah).
++- Tahap 3 dan model terbaik dipilih dari **blok uji pendahuluan** (20% terakhir data pendahuluan), karena blok ini sama untuk ketiga panjang data latih, sedangkan fold validasinya berbeda. Blok ini berada sebelum blok uji eksperimen final.
++- `ringkas.py --uji-final` tidak perlu dijalankan untuk penelitian pendahuluan.
++
++## 4a. Urutan percobaan (aturan v4, desain lama)
++
+ 
+ ```bash
+ python run.py --optimizers tpe --tag tahap1                       # 9 pasangan x 4 model
+diff --git a/config.py b/config.py
+index 625bcd7..e96d763 100644
+--- a/config.py
++++ b/config.py
+@@ -25,9 +25,10 @@ DATA = {
+ }
+ 
+ # Rentang data yang dipakai (UTC). Seminggu penuh = 7 x 24 jam.
+-# FINAL: ganti ke 2026-10-10 00:00 - 2027-02-10 23:59 dan path CSV ekspor terbaru sebelum Tahap 1
+-START_UTC = "2026-10-14 00:00"
+-END_UTC   = "2026-10-20 23:59"
++# PENELITIAN PENDAHULUAN (arahan dosen 1-12-2026): data 10 Okt - 9 Nov 2026 dari CSV di repo.
++# FINAL: ganti ke 2026-10-10 00:00 - 2027-02-10 23:59 dan path CSV ekspor terbaru.
++START_UTC = "2026-10-10 00:00"
++END_UTC   = "2026-11-09 23:59"
+ 
+ # Definisi "harga" per jenis data
+ #   candle: "typical" = (high+low+close)/3  | "close" | "ohlc4" = (open+high+low+close)/4
+@@ -49,7 +50,9 @@ HORIZONS   = [1, 5, 15, 30, 60]
+ #   Tahap 3 memvariasikan PANJANG data latih: porsi akhir data pengembangan yang dipakai.
+ #   run.py memakai --train-fracs (default 1.0); daftar di bawah dipakai untuk Tahap 3.
+ FINAL_TEST_FRAC = 0.2
+-TRAIN_FRACS     = [1.0, 0.75, 0.5]
++# Tahap 3 (1-12-2026): data latih 80% / 70% / 60% dari seluruh data, blok uji tetap 20% terakhir.
++#   1.0 x 80% = 80%, 0.875 x 80% = 70%, 0.75 x 80% = 60%.
++TRAIN_FRACS     = [1.0, 0.875, 0.75]
+ 
+ MODELS     = ["XGBoost", "LightGBM", "CatBoost", "AdaBoost"]
+ 
+@@ -60,8 +63,8 @@ MODELS     = ["XGBoost", "LightGBM", "CatBoost", "AdaBoost"]
+ #   tpe     : Bayesian Optimization (Tree-structured Parzen Estimator)
+ #   cmaes   : CMA-ES (Evolution Strategy)
+ #   ga      : Genetic Algorithm (NSGA-II)
+-#   qmc     : Quasi-Monte Carlo (Sobol)
+-OPTIMIZERS = ["default", "grid", "random", "tpe", "cmaes", "ga", "qmc"]
++#   (qmc dikeluarkan 1-12-2026; sampler-nya tetap ada di optim.py untuk mereproduksi hasil lama)
++OPTIMIZERS = ["default", "grid", "random", "tpe", "cmaes", "ga"]
+ 
+ # ---------------------------------------------------------------------------
+ # 3. PENGATURAN OPTIMASI TAMBAHAN (berlaku untuk semua run)
+diff --git a/ringkas.py b/ringkas.py
+index 5c7ff36..ae4fa79 100644
+--- a/ringkas.py
++++ b/ringkas.py
+@@ -6,6 +6,8 @@ Urutan pemakaian:
+     python ringkas.py --tahap 1            # pilih (dataset, horizon) dari VALIDASI
+     python ringkas.py --tahap 2            # pilih strategi optimasi dari VALIDASI,
+                                            #   lalu tulis hasil/keputusan_terkunci.json
++        python ringkas.py --tahap 3            # penelitian pendahuluan: pilih panjang data latih
++                                           #   dan model terbaik (blok uji pendahuluan)
+     python ringkas.py --uji-final          # baru membuka hasil_uji_final.csv (+ Holm)
+ 
+ Aturan:
+@@ -16,6 +18,13 @@ Aturan:
+   Tahap 2 : strategi dengan median cv_vs_naive_pct 4 model terkecil; strategi yang
+             belum lengkap 4 model dibuang. 'default' boleh terpilih. Seri -> total
+             waktu tuning terpendek.
++    Tahap 3 : (penelitian pendahuluan, 1-12-2026) panjang data latih dengan median
++            MAE_vs_naive_pct 4 model terkecil pada BLOK UJI PENDAHULUAN (20% terakhir
++            data pendahuluan; sama untuk semua panjang data latih, sehingga adil).
++            Seri -> data latih lebih panjang. Lalu model terbaik = MAE_vs_naive_pct
++            terkecil pada panjang terpilih (seri -> RMSE_vs_naive_pct). Blok ini
++            berada sebelum blok uji eksperimen final, jadi tidak membocorkannya.
++            Hasil ditambahkan ke keputusan_terkunci.json.
+   Uji final: RM3 -> satu keluarga Holm = semua baris model-vs-Naive dalam satu tahap
+             (tag tahap4_* digabung jadi satu keluarga 'tahap4'). Konfigurasi duplikat
+             (run_id tanpa tag) dihitung sekali.
+@@ -398,6 +407,68 @@ def uji_berpasangan(u_semua, k):
+     return r
+ 
+ 
++def pilih_tahap3(v, paksa):
++    k = cek_kunci(v)
++    if "tahap3" in k and not paksa:
++        print("\nTahap 3 sudah dikunci; tidak ditimpa (pakai --paksa bila memang perlu).")
++        print(json.dumps({x: k[x] for x in ("tahap3", "model_terbaik")}, indent=2))
++        return
++    ds, hz = k["tahap1"]["dataset"], k["tahap1"]["horizon_menit"]
++    opt = k["tahap2"]["optimasi"]
++    u = pd.read_csv(F_UJI).drop_duplicates("run_id", keep="last")
++    t = u[(u.tag.map(keluarga) == "tahap3") & (u.status == "ok") & (u.model != "Naive")]
++    if t.empty:
++        raise SystemExit("Tidak ada baris uji dengan tag 'tahap3'.")
++    cocok = (t.dataset == ds) & (t.horizon_menit == hz) & (t.optimasi == opt)
++    if not cocok.all():
++        print(f"PERINGATAN: {(~cocok).sum()} baris Tahap 3 tidak memakai pilihan Tahap 1-2 "
++              f"({ds}, h{hz}, {opt}) dan diabaikan.")
++    t = t[cocok]
++    n_model = t.groupby("frac_latih").model.nunique()
++    pv = t.pivot_table(index="frac_latih", columns="model", values="MAE_vs_naive_pct", aggfunc="mean")
++    s = t.groupby("frac_latih").MAE_vs_naive_pct.median().rename("skor").reset_index()
++    s["n_model"] = s.frac_latih.map(n_model)
++    if (s.n_model < 4).any():
++        print("PERINGATAN: panjang data latih berikut belum lengkap 4 model dan tidak dipilih:\n",
++              s[s.n_model < 4].frac_latih.to_string(index=False))
++    s = s[s.n_model == 4]
++    if s.empty:
++        raise SystemExit("Tidak ada panjang data latih yang lengkap 4 model.")
++    s["porsi_latih_pct"] = (s.frac_latih * (1 - C.FINAL_TEST_FRAC) * 100).round(1)
++    s = s.sort_values(["skor", "frac_latih"], ascending=[True, False])
++    print(f"\n=== Tahap 3 (blok uji pendahuluan; {ds}, h{hz}, {opt}): MAE_vs_naive_pct per model ===")
++    print(pv.round(3).to_string())
++    cv = v[v.run_id.isin(t.run_id)].pivot_table(index="frac_latih", columns="model",
++                                                  values="cv_vs_naive_pct", aggfunc="mean")
++    print("\nInformasi saja, cv_vs_naive_pct (fold validasi berbeda antarpanjang, tidak dipakai memilih):")
++    print(cv.round(3).to_string())
++    print("\nSkor = median MAE_vs_naive_pct 4 model (seri -> data latih lebih panjang):")
++    print(s.round(3).to_string(index=False))
++    b = s.iloc[0]
++    g = t[t.frac_latih == b.frac_latih].sort_values(["MAE_vs_naive_pct", "RMSE_vs_naive_pct"])
++    m = g.iloc[0]
++    print(f"\n-> Terpilih: data latih {b.porsi_latih_pct:.0f}% (frac_latih={b.frac_latih}), "
++          f"skor {b.skor:+.3f}%")
++    print("\nModel pada panjang terpilih (urut MAE_vs_naive_pct):")
++    print(g[["model", "MAE_Rp", "MAE_vs_naive_pct", "RMSE_vs_naive_pct", "MAPE_pct",
++             "p_MAE"]].round(4).to_string(index=False))
++    safe = str(m.run_id).replace("|", "__").replace(":", "-").replace(" ", "_")
++    print(f"\n-> Model terbaik: {m.model} ({opt}), MAE vs Naive {m.MAE_vs_naive_pct:+.3f}%, "
++          f"params: {OUT / 'params' / (safe + '.json')}")
++    k["tahap3"] = dict(frac_latih=float(b.frac_latih), porsi_latih_pct=float(b.porsi_latih_pct),
++                       skor_mae_vs_naive_pct=float(b.skor), dasar="blok uji pendahuluan")
++    k["model_terbaik"] = dict(model=m.model, optimasi=opt, dataset=ds, horizon_menit=int(hz),
++                              frac_latih=float(m.frac_latih), run_id=m.run_id,
++                              MAE_vs_naive_pct=float(m.MAE_vs_naive_pct),
++                              RMSE_vs_naive_pct=float(m.RMSE_vs_naive_pct),
++                              params=str(OUT / "params" / (safe + ".json")))
++    k["dikunci_tahap3_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
++    F_KUNCI.write_text(json.dumps(k, indent=2))
++    (OUT / "ringkasan").mkdir(exist_ok=True)
++    s.to_csv(OUT / "ringkasan" / "tahap3_blok_uji.csv", index=False)
++    print(f"\nDitambahkan ke {F_KUNCI}")
++
++
+ def uji_final(v):
+     k = cek_kunci(v)
+     u = pd.read_csv(F_UJI).drop_duplicates("run_id", keep="last")
+@@ -423,7 +494,7 @@ def uji_final(v):
+ 
+ def main():
+     a = argparse.ArgumentParser()
+-    a.add_argument("--tahap", type=int, choices=[1, 2])
++    a.add_argument("--tahap", type=int, choices=[1, 2, 3])
+     a.add_argument("--uji-final", action="store_true")
+     a.add_argument("--tag1", default="tahap1")
+     a.add_argument("--tag2", default="tahap2")
+@@ -435,7 +506,10 @@ def main():
+     if a.tahap == 1:
+         pilih_tahap1(v, a.tag1)
+     elif a.tahap == 2:
+-        kunci(v, a.tag1, a.tag2, a.paksa)
++                kunci(v, a.tag1, a.tag2, a.paksa)
++    elif a.tahap == 3:
++        pilih_tahap3(v, a.paksa)
++
+     if a.uji_final:
+         uji_final(v)
+ 
+diff --git a/run.py b/run.py
+index 1b19c98..c723982 100644
+--- a/run.py
++++ b/run.py
+@@ -3,15 +3,15 @@ Menjalankan semua kombinasi percobaan dari config.py (bisa ditimpa lewat argumen
+ 
+ Contoh:
+     python run.py --optimizers tpe --tag tahap1
+-    python run.py --datasets candle_1m --horizons 5 --optimizers default grid random tpe cmaes ga qmc --tag tahap2
+-    python run.py --datasets candle_1m --horizons 5 --optimizers tpe --train-fracs 1.0 0.75 0.5 --tag tahap3
++    python run.py --datasets candle_1m --horizons 5 --optimizers default grid random tpe cmaes ga --tag tahap2
++    python run.py --datasets candle_1m --horizons 5 --optimizers tpe --train-fracs 1.0 0.875 0.75 --tag tahap3
+     python run.py --datasets candle_1m --horizons 5 --optimizers tpe --top-k 15 --tag tahap4_topk15
+ 
+ Pembagian data (berbasis waktu, revisi dosen 11-11-2026):
+   - Blok uji final = 20% bar terakhir, mulai waktu t_u. Sama untuk semua run
+     dengan (dataset, horizon) yang sama.
+   - Data pengembangan = semua baris yang waktu targetnya (t + horizon) < t_u.
+-  - --train-fracs 0.75 / 0.5 memakai hanya bagian akhir data pengembangan
++    - --train-fracs 0.875 / 0.75 memakai hanya bagian akhir data pengembangan
+     (Tahap 3: panjang data latih). Blok uji tidak berubah.
+ 
+ Keluaran:
