@@ -85,7 +85,7 @@ python run.py
 | `--horizons` | horizon dalam menit | `--horizons 5 15 30 60` |
 | `--train-fracs` | porsi akhir data pengembangan untuk melatih (bawaan 1.0) | `--train-fracs 1.0 0.875 0.75` |
 | `--models` | `XGBoost LightGBM CatBoost AdaBoost` | `--models XGBoost CatBoost` |
-| `--optimizers` | `default grid random tpe cmaes ga` (`qmc` hanya untuk hasil lama) | `--optimizers tpe ga` |
+| `--optimizers` | `default grid random tpe cmaes ga hyperopt_tpe skopt_gp pso` (`qmc` hanya untuk hasil lama) | `--optimizers tpe ga` |
 | `--trials` | jumlah trial tuning | `--trials 50` |
 | `--folds` | jumlah fold CV | `--folds 5` |
 | `--pruner` | `median`, `hyperband`, `none` | `--pruner median` |
@@ -127,6 +127,16 @@ python ringkas.py --tahap 3                                       # -> panjang l
 - Tahap 1–2 dipilih dari validasi (aturan di bawah).
 - Tahap 3 dan model terbaik dipilih dari **blok uji pendahuluan** (20% terakhir data pendahuluan), karena blok ini sama untuk ketiga panjang data latih, sedangkan fold validasinya berbeda. Blok ini berada sebelum blok uji eksperimen final.
 - `ringkas.py --uji-final` tidak perlu dijalankan untuk penelitian pendahuluan.
+
+### Metode di luar Optuna (tambahan 1-12-2026)
+
+`hyperopt_tpe` (TPE dari Hyperopt), `skopt_gp` (*Bayesian Optimization* GP dari scikit-optimize), dan `pso` (*Particle Swarm Optimization* dari Nevergrad, 10 partikel) memakai ruang pencarian `models.space()`, objektif, fold, jumlah *trial*, dan *seed* yang sama dengan metode Optuna, sehingga bisa langsung dibandingkan di Tahap 2. Pasang dulu: `pip install hyperopt scikit-optimize nevergrad`. Ketiganya tidak mendukung `--pruner`.
+
+```bash
+python run.py --datasets <DS> --horizons <H> --optimizers hyperopt_tpe skopt_gp pso --tag tahap2
+python ringkas.py --tahap 2 --paksa      # kunci ulang dengan 9 metode
+python ringkas.py --tahap 3 --paksa      # bila metode terpilih tetap; bila berubah, jalankan Tahap 3 dulu
+```
 
 ## 4a. Urutan percobaan (aturan v4, desain lama)
 

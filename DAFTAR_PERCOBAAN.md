@@ -69,7 +69,7 @@ Horizon lain (misal 10, 20, 45, 120) bisa ditambahkan di `HORIZONS`, asal kelipa
 |---|---|
 | Blok uji final | 20% bar terakhir per (dataset, horizon), mulai waktu `t_u`. Tetap untuk semua run |
 | Data pengembangan | Baris dengan waktu target (t + horizon) < `t_u` |
-| Tahap 3 (`frac_latih`) | 1.0 / 0.75 / 0.5 = porsi **akhir** data pengembangan yang dipakai melatih. Blok uji tidak berubah |
+| Tahap 3 (`frac_latih`) | 1.0 / 0.875 / 0.75 = porsi **akhir** data pengembangan yang dipakai melatih, setara data latih 80/70/60% dari seluruh data. Blok uji tidak berubah (desain lama: 1.0 / 0.75 / 0.5) |
 
 - Pembagian berurutan waktu: data pengembangan selalu lebih awal dari blok uji.
 - *Purging* berbasis waktu, juga di tiap fold walk-forward CV.
@@ -100,9 +100,12 @@ Horizon lain (misal 10, 20, 45, 120) bisa ditambahkan di `HORIZONS`, asal kelipa
 | `tpe` | Bayesian Optimization (TPE) | Berbasis model probabilistik | Belajar dari trial sebelumnya untuk memilih kombinasi berikutnya | `N_TRIALS` |
 | `cmaes` | CMA-ES | Evolusioner (*evolution strategy*) | Menggeser dan menyesuaikan sebaran pencarian ke arah nilai yang lebih baik | `N_TRIALS` |
 | `ga` | Genetic Algorithm (NSGA-II) | Evolusioner (genetika) | Seleksi, *crossover*, dan mutasi antar generasi | `N_TRIALS` |
-| `qmc` | Quasi-Monte Carlo (Sobol) | Pencarian acak terstruktur | Titik pencarian disebar merata di seluruh rentang | `N_TRIALS` |
+| `qmc` | Quasi-Monte Carlo (Sobol) | Pencarian acak terstruktur | Titik pencarian disebar merata di seluruh rentang. **Dikeluarkan 1-12-2026** | `N_TRIALS` |
+| `hyperopt_tpe` | TPE dari pustaka **Hyperopt** (di luar Optuna) | Berbasis model probabilistik | Sama dengan `tpe`, tetapi implementasi Hyperopt (10 trial awal acak) | `N_TRIALS` |
+| `skopt_gp` | Bayesian Optimization *Gaussian Process* dari **scikit-optimize** (di luar Optuna) | Berbasis model probabilistik | Model GP memperkirakan galat tiap kombinasi, lalu memilih kombinasi berikutnya (10 trial awal acak) | `N_TRIALS` |
+| `pso` | Particle Swarm Optimization dari framework **Nevergrad** (di luar Optuna) | Metaheuristik (kawanan) | 10 partikel bergerak ke arah posisi terbaik masing-masing dan posisi terbaik kawanan; konstanta bawaan Nevergrad (`ConfiguredPSO`) | `N_TRIALS` |
 
-Semua metode (kecuali `default`) memakai fungsi tujuan yang sama: **rata-rata MAE return pada walk-forward CV di data latih**. Data uji tidak pernah dipakai saat tuning.
+Semua metode (kecuali `default`) memakai fungsi tujuan yang sama: **rata-rata MAE harga (rupiah) pada walk-forward CV di data pengembangan**. Data uji tidak pernah dipakai saat tuning.
 
 ### 5b. Teknik optimasi tambahan (bisa dikombinasikan dengan metode di atas)
 
@@ -163,7 +166,7 @@ Semua metode (kecuali `default`) memakai fungsi tujuan yang sama: **rata-rata MA
 | Horizon | 5 (candle_1m) + 4 (candle_5m) = 9 pasangan dataset-horizon |
 | Panjang data latih (Tahap 3) | 3 |
 | Model | 4 |
-| Metode optimasi | 6 (+1 opsional `qmc`) |
+| Metode optimasi | 6 di Optuna (`default`, `grid`, `random`, `tpe`, `cmaes`, `ga`) + 3 di luar Optuna (`hyperopt_tpe`, `skopt_gp`, `pso`) |
 | **Total run (full factorial)** | 9 × 3 × 4 × 6 = **648 run** |
 
 Ditambah variasi teknik tambahan (early stopping, pruning, seleksi fitur, loss L1), jumlahnya bisa berlipat. Karena itu percobaan disarankan bertahap (lihat README bagian "Urutan percobaan").

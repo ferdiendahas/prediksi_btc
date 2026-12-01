@@ -64,7 +64,11 @@ MODELS     = ["XGBoost", "LightGBM", "CatBoost", "AdaBoost"]
 #   cmaes   : CMA-ES (Evolution Strategy)
 #   ga      : Genetic Algorithm (NSGA-II)
 #   (qmc dikeluarkan 1-12-2026; sampler-nya tetap ada di optim.py untuk mereproduksi hasil lama)
-OPTIMIZERS = ["default", "grid", "random", "tpe", "cmaes", "ga"]
+# Di luar Optuna (1-12-2026), ruang pencarian, objektif, fold, trial, dan seed sama:
+#   hyperopt_tpe : TPE dari pustaka Hyperopt (Bergstra dkk.)
+#   skopt_gp     : Bayesian Optimization Gaussian Process dari scikit-optimize
+#   pso          : Particle Swarm Optimization dari Nevergrad (10 partikel, 30 trial)
+OPTIMIZERS = ["default", "grid", "random", "tpe", "cmaes", "ga", "hyperopt_tpe", "skopt_gp", "pso"]
 
 # ---------------------------------------------------------------------------
 # 3. PENGATURAN OPTIMASI TAMBAHAN (berlaku untuk semua run)

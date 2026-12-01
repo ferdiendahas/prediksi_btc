@@ -8,3 +8,6 @@ catboost>=1.2
 optuna>=3.6
 cmaes>=0.10
 statsmodels>=0.14
+hyperopt>=0.2.7
+scikit-optimize>=0.10
+nevergrad>=1.0

@@ -1,0 +1,246 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 3078641..50345c4 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -42,3 +42,4 @@ Ruang pencarian, *seed* (42), jumlah *trial* (30; Grid 27), jumlah fold (5), mod
+ - Fitur untuk `candle_5m` memakai jendela bergulir minimal 2 bar, sehingga jendela 5 menit menjadi 10 menit (nama kolom `*_10m`), sama seperti perilaku lama untuk data 5 menit.
+ - Baris yang jendela fiturnya melewati celah data tetap dibuang (perilaku lama).
+ | 2026-12-01 | Pendahuluan | `config.py`, `run.py`, `ringkas.py`, `README.md` | Penelitian pendahuluan (arahan dosen 1-12-2026): periode 10 Okt – 9 Nov 2026 dari CSV di repo; `qmc` dikeluarkan dari `OPTIMIZERS` (sampler tetap ada); `TRAIN_FRACS = [1.0, 0.875, 0.75]` (data latih 80/70/60% dari seluruh data, blok uji tetap); `ringkas.py --tahap 3` memilih panjang data latih (median `MAE_vs_naive_pct` 4 model pada blok uji pendahuluan) dan model terbaik, lalu menambahkannya ke `keputusan_terkunci.json`. Tahap 4 tidak dipakai | Fokus satu model + satu metode; perbandingan pembagian data yang adil |
++| 2026-12-01 | Pendahuluan | `btcpred/optim.py`, `config.py`, `requirements.txt`, `README.md`, `DAFTAR_PERCOBAAN.md` | Tiga metode **di luar Optuna**: `hyperopt_tpe` (Hyperopt, `tpe.suggest`, 10 trial awal acak), `skopt_gp` (scikit-optimize `gp_minimize`, 10 titik awal acak), dan `pso` (Nevergrad `ConfiguredPSO`, 10 partikel, konstanta bawaan Nevergrad; parameter log memakai `ng.p.Log`, integer memakai `set_integer_casting`). Ruang pencarian dibaca dari `models.space()` lewat perekam kecil, jadi rentang dan skala log sama; objektif, fold, trial, dan seed sama. `DAFTAR_PERCOBAAN.md` diperbarui (Tahap 3 80/70/60%, QMC dikeluarkan, 9 metode) | Pembanding metode optimasi di luar Optuna |
+diff --git a/DAFTAR_PERCOBAAN.md b/DAFTAR_PERCOBAAN.md
+index 2adffbb..0a2382d 100644
+--- a/DAFTAR_PERCOBAAN.md
++++ b/DAFTAR_PERCOBAAN.md
+@@ -69,7 +69,7 @@ Horizon lain (misal 10, 20, 45, 120) bisa ditambahkan di `HORIZONS`, asal kelipa
+ |---|---|
+ | Blok uji final | 20% bar terakhir per (dataset, horizon), mulai waktu `t_u`. Tetap untuk semua run |
+ | Data pengembangan | Baris dengan waktu target (t + horizon) < `t_u` |
+-| Tahap 3 (`frac_latih`) | 1.0 / 0.75 / 0.5 = porsi **akhir** data pengembangan yang dipakai melatih. Blok uji tidak berubah |
++| Tahap 3 (`frac_latih`) | 1.0 / 0.875 / 0.75 = porsi **akhir** data pengembangan yang dipakai melatih, setara data latih 80/70/60% dari seluruh data. Blok uji tidak berubah (desain lama: 1.0 / 0.75 / 0.5) |
+ 
+ - Pembagian berurutan waktu: data pengembangan selalu lebih awal dari blok uji.
+ - *Purging* berbasis waktu, juga di tiap fold walk-forward CV.
+@@ -100,9 +100,12 @@ Horizon lain (misal 10, 20, 45, 120) bisa ditambahkan di `HORIZONS`, asal kelipa
+ | `tpe` | Bayesian Optimization (TPE) | Berbasis model probabilistik | Belajar dari trial sebelumnya untuk memilih kombinasi berikutnya | `N_TRIALS` |
+ | `cmaes` | CMA-ES | Evolusioner (*evolution strategy*) | Menggeser dan menyesuaikan sebaran pencarian ke arah nilai yang lebih baik | `N_TRIALS` |
+ | `ga` | Genetic Algorithm (NSGA-II) | Evolusioner (genetika) | Seleksi, *crossover*, dan mutasi antar generasi | `N_TRIALS` |
+-| `qmc` | Quasi-Monte Carlo (Sobol) | Pencarian acak terstruktur | Titik pencarian disebar merata di seluruh rentang | `N_TRIALS` |
++| `qmc` | Quasi-Monte Carlo (Sobol) | Pencarian acak terstruktur | Titik pencarian disebar merata di seluruh rentang. **Dikeluarkan 1-12-2026** | `N_TRIALS` |
++| `hyperopt_tpe` | TPE dari pustaka **Hyperopt** (di luar Optuna) | Berbasis model probabilistik | Sama dengan `tpe`, tetapi implementasi Hyperopt (10 trial awal acak) | `N_TRIALS` |
++| `skopt_gp` | Bayesian Optimization *Gaussian Process* dari **scikit-optimize** (di luar Optuna) | Berbasis model probabilistik | Model GP memperkirakan galat tiap kombinasi, lalu memilih kombinasi berikutnya (10 trial awal acak) | `N_TRIALS` |
++| `pso` | Particle Swarm Optimization dari framework **Nevergrad** (di luar Optuna) | Metaheuristik (kawanan) | 10 partikel bergerak ke arah posisi terbaik masing-masing dan posisi terbaik kawanan; konstanta bawaan Nevergrad (`ConfiguredPSO`) | `N_TRIALS` |
+ 
+-Semua metode (kecuali `default`) memakai fungsi tujuan yang sama: **rata-rata MAE return pada walk-forward CV di data latih**. Data uji tidak pernah dipakai saat tuning.
++Semua metode (kecuali `default`) memakai fungsi tujuan yang sama: **rata-rata MAE harga (rupiah) pada walk-forward CV di data pengembangan**. Data uji tidak pernah dipakai saat tuning.
+ 
+ ### 5b. Teknik optimasi tambahan (bisa dikombinasikan dengan metode di atas)
+ 
+@@ -163,7 +166,7 @@ Semua metode (kecuali `default`) memakai fungsi tujuan yang sama: **rata-rata MA
+ | Horizon | 5 (candle_1m) + 4 (candle_5m) = 9 pasangan dataset-horizon |
+ | Panjang data latih (Tahap 3) | 3 |
+ | Model | 4 |
+-| Metode optimasi | 6 (+1 opsional `qmc`) |
++| Metode optimasi | 6 di Optuna (`default`, `grid`, `random`, `tpe`, `cmaes`, `ga`) + 3 di luar Optuna (`hyperopt_tpe`, `skopt_gp`, `pso`) |
+ | **Total run (full factorial)** | 9 × 3 × 4 × 6 = **648 run** |
+ 
+ Ditambah variasi teknik tambahan (early stopping, pruning, seleksi fitur, loss L1), jumlahnya bisa berlipat. Karena itu percobaan disarankan bertahap (lihat README bagian "Urutan percobaan").
+diff --git a/README.md b/README.md
+index 87ade7d..67174fa 100644
+--- a/README.md
++++ b/README.md
+@@ -85,7 +85,7 @@ python run.py
+ | `--horizons` | horizon dalam menit | `--horizons 5 15 30 60` |
+ | `--train-fracs` | porsi akhir data pengembangan untuk melatih (bawaan 1.0) | `--train-fracs 1.0 0.875 0.75` |
+ | `--models` | `XGBoost LightGBM CatBoost AdaBoost` | `--models XGBoost CatBoost` |
+-| `--optimizers` | `default grid random tpe cmaes ga` (`qmc` hanya untuk hasil lama) | `--optimizers tpe ga` |
++| `--optimizers` | `default grid random tpe cmaes ga hyperopt_tpe skopt_gp pso` (`qmc` hanya untuk hasil lama) | `--optimizers tpe ga` |
+ | `--trials` | jumlah trial tuning | `--trials 50` |
+ | `--folds` | jumlah fold CV | `--folds 5` |
+ | `--pruner` | `median`, `hyperband`, `none` | `--pruner median` |
+@@ -128,6 +128,16 @@ python ringkas.py --tahap 3                                       # -> panjang l
+ - Tahap 3 dan model terbaik dipilih dari **blok uji pendahuluan** (20% terakhir data pendahuluan), karena blok ini sama untuk ketiga panjang data latih, sedangkan fold validasinya berbeda. Blok ini berada sebelum blok uji eksperimen final.
+ - `ringkas.py --uji-final` tidak perlu dijalankan untuk penelitian pendahuluan.
+ 
++### Metode di luar Optuna (tambahan 1-12-2026)
++
++`hyperopt_tpe` (TPE dari Hyperopt), `skopt_gp` (*Bayesian Optimization* GP dari scikit-optimize), dan `pso` (*Particle Swarm Optimization* dari Nevergrad, 10 partikel) memakai ruang pencarian `models.space()`, objektif, fold, jumlah *trial*, dan *seed* yang sama dengan metode Optuna, sehingga bisa langsung dibandingkan di Tahap 2. Pasang dulu: `pip install hyperopt scikit-optimize nevergrad`. Ketiganya tidak mendukung `--pruner`.
++
++```bash
++python run.py --datasets <DS> --horizons <H> --optimizers hyperopt_tpe skopt_gp pso --tag tahap2
++python ringkas.py --tahap 2 --paksa      # kunci ulang dengan 9 metode
++python ringkas.py --tahap 3 --paksa      # bila metode terpilih tetap; bila berubah, jalankan Tahap 3 dulu
++```
++
+ ## 4a. Urutan percobaan (aturan v4, desain lama)
+ 
+ 
+diff --git a/btcpred/optim.py b/btcpred/optim.py
+index edfb8b0..0e1b50d 100644
+--- a/btcpred/optim.py
++++ b/btcpred/optim.py
+@@ -1,4 +1,6 @@
+-"""Optimasi hyperparameter: default, grid, random, tpe, cmaes, ga, qmc.
++"""Optimasi hyperparameter: default, grid, random, tpe, cmaes, ga, qmc (Optuna),
++serta hyperopt_tpe (Hyperopt), skopt_gp (scikit-optimize), dan pso (Nevergrad)
++di luar Optuna.
+ Semua metode memakai fungsi objektif yang sama: rata-rata MAE harga (rupiah)
+ pada walk-forward CV (TimeSeriesSplit + purging berbasis waktu) di data
+ pengembangan saja."""
+@@ -99,6 +101,112 @@ def cv_score(name, params, X, y, harga_now, harga_next, folds, loss, seed, early
+                 best_n=int(np.mean(best_n)) if best_n else None)
+ 
+ 
++# ---------------------------------------------------------------------------
++# Metode di luar Optuna (1-12-2026): Hyperopt (TPE), scikit-optimize (GP), Nevergrad (PSO).
++# Ruang pencarian diambil dari models.space() yang sama, jadi rentang, skala log,
++# objektif, fold, jumlah trial, dan seed identik dengan metode Optuna.
++# ---------------------------------------------------------------------------
++LUAR_OPTUNA = ("hyperopt_tpe", "skopt_gp", "pso")
++
++# PSO (Nevergrad): 10 partikel; konstanta inersia dan tarikan memakai bawaan Nevergrad
++PSO_PARTIKEL = 10
++
++
++class _Perekam:
++    """Mencatat definisi ruang pencarian dari models.space() tanpa Optuna."""
++    def __init__(self):
++        self.dim = []
++
++    def suggest_int(self, n, lo, hi, log=False):
++        self.dim.append(("int", n, lo, hi, log)); return lo
++
++    def suggest_float(self, n, lo, hi, log=False):
++        self.dim.append(("float", n, lo, hi, log)); return lo
++
++    def suggest_categorical(self, n, pilihan):
++        self.dim.append(("cat", n, list(pilihan), None, False)); return pilihan[0]
++
++
++class _Tetap:
++    """Mengembalikan nilai yang sudah dipilih metode luar ke models.space()."""
++    def __init__(self, nilai):
++        self.nilai = nilai
++
++    def suggest_int(self, n, lo, hi, log=False):
++        return int(min(hi, max(lo, int(round(float(self.nilai[n]))))))
++
++    def suggest_float(self, n, lo, hi, log=False):
++        return float(min(hi, max(lo, float(self.nilai[n]))))
++
++    def suggest_categorical(self, n, pilihan):
++        return pilihan[[str(p) for p in pilihan].index(str(self.nilai[n]))]
++
++
++def _pso(dim, n_trials, seed, evaluasi):
++    """Particle Swarm Optimization dari framework Nevergrad (Meta), ConfiguredPSO dengan
++    konstanta bawaan Nevergrad. Populasi 10 partikel; anggaran = n_trials evaluasi."""
++    import nevergrad as ng
++    kw = {}
++    for jenis, n, lo, hi, log in dim:
++        if jenis == "cat":
++            kw[n] = ng.p.Choice(lo)
++        else:
++            p = ng.p.Log(lower=lo, upper=hi) if log else ng.p.Scalar(lower=lo, upper=hi)
++            kw[n] = p.set_integer_casting() if jenis == "int" else p
++    ruang = ng.p.Dict(**kw)
++    ruang.random_state = np.random.RandomState(seed)
++    opt = ng.optimizers.ConfiguredPSO(popsize=min(PSO_PARTIKEL, n_trials))(
++        parametrization=ruang, budget=n_trials, num_workers=1)
++    opt.minimize(lambda d: evaluasi(dict(d)))
++
++
++def _tune_luar(method, name, es, n_trials, seed, nilai_cv):
++    """nilai_cv(nilai: dict) -> skor CV (dict cv_score). Return (nilai_terbaik, skor)."""
++    rek = _Perekam()
++    M.space(name, rek, es)
++    catatan = []
++
++    def evaluasi(nilai):
++        sc = nilai_cv(nilai)
++        catatan.append((nilai, sc))
++        return sc["mae_rp"]
++
++    if method == "hyperopt_tpe":
++        from functools import partial
++        from hyperopt import fmin, tpe, hp, Trials, STATUS_OK
++        ruang = {}
++        for jenis, n, lo, hi, log in rek.dim:
++            if jenis == "cat":
++                ruang[n] = hp.choice(n, lo)
++            elif jenis == "float":
++                ruang[n] = hp.loguniform(n, np.log(lo), np.log(hi)) if log else hp.uniform(n, lo, hi)
++            else:
++                ruang[n] = (hp.qloguniform(n, np.log(lo), np.log(hi), 1) if log
++                            else hp.uniformint(n, lo, hi))
++        # 10 trial awal acak, disamakan dengan TPESampler Optuna (n_startup_trials=10)
++        fmin(lambda d: {"loss": evaluasi(d), "status": STATUS_OK}, ruang,
++             algo=partial(tpe.suggest, n_startup_jobs=min(10, n_trials)), max_evals=n_trials,
++             trials=Trials(), rstate=np.random.default_rng(seed), show_progressbar=False)
++    elif method == "skopt_gp":
++        from skopt import gp_minimize
++        from skopt.space import Real, Integer, Categorical
++        dims = []
++        for jenis, n, lo, hi, log in rek.dim:
++            prior = "log-uniform" if log else "uniform"
++            dims.append(Categorical(lo, name=n) if jenis == "cat"
++                        else Real(lo, hi, prior=prior, name=n) if jenis == "float"
++                        else Integer(lo, hi, prior=prior, name=n))
++        nama = [d[1] for d in rek.dim]
++        gp_minimize(lambda v: evaluasi(dict(zip(nama, v))), dims, n_calls=n_trials,
++                    n_initial_points=min(10, n_trials), random_state=seed)
++    elif method == "pso":
++        _pso(rek.dim, n_trials, seed, evaluasi)
++    else:
++        raise ValueError(method)
++    nilai, sc = min(catatan, key=lambda x: x[1]["mae_rp"])
++    return nilai, sc, len(catatan)
++
++
+ def tune(name, X, y, method, cfg, horizon_menit, harga_now, harga_next):
+     """Tuning pada data pengembangan saja.
+ 
+@@ -126,6 +234,16 @@ def tune(name, X, y, method, cfg, horizon_menit, harga_now, harga_next):
+         params = default_params()
+         sc = cv_score(name, params, X, y, **kw)
+         n_tr, n_pr = 1, 0
++    elif method in LUAR_OPTUNA:
++        if cfg["PRUNER"]:
++            raise ValueError(f"{method} tidak mendukung --pruner")
++
++        def nilai_cv(nilai):
++            return cv_score(name, M.space(name, _Tetap(nilai), es), X, y, **kw)
++
++        nilai, sc, n_tr = _tune_luar(method, name, es, cfg["N_TRIALS"], cfg["SEED"], nilai_cv)
++        params = M.space(name, _Tetap(nilai), es)
++        n_pr = 0
+     else:
+         hasil = {}
+ 
+diff --git a/config.py b/config.py
+index e96d763..b0c6db6 100644
+--- a/config.py
++++ b/config.py
+@@ -64,7 +64,11 @@ MODELS     = ["XGBoost", "LightGBM", "CatBoost", "AdaBoost"]
+ #   cmaes   : CMA-ES (Evolution Strategy)
+ #   ga      : Genetic Algorithm (NSGA-II)
+ #   (qmc dikeluarkan 1-12-2026; sampler-nya tetap ada di optim.py untuk mereproduksi hasil lama)
+-OPTIMIZERS = ["default", "grid", "random", "tpe", "cmaes", "ga"]
++# Di luar Optuna (1-12-2026), ruang pencarian, objektif, fold, trial, dan seed sama:
++#   hyperopt_tpe : TPE dari pustaka Hyperopt (Bergstra dkk.)
++#   skopt_gp     : Bayesian Optimization Gaussian Process dari scikit-optimize
++#   pso          : Particle Swarm Optimization dari Nevergrad (10 partikel, 30 trial)
++OPTIMIZERS = ["default", "grid", "random", "tpe", "cmaes", "ga", "hyperopt_tpe", "skopt_gp", "pso"]
+ 
+ # ---------------------------------------------------------------------------
+ # 3. PENGATURAN OPTIMASI TAMBAHAN (berlaku untuk semua run)
+diff --git a/requirements.txt b/requirements.txt
+index ff9697b..d6104f5 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -8,3 +8,6 @@ catboost>=1.2
+ optuna>=3.6
+ cmaes>=0.10
+ statsmodels>=0.14
++hyperopt>=0.2.7
++scikit-optimize>=0.10
++nevergrad>=1.0

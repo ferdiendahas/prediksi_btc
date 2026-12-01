@@ -1,4 +1,6 @@
-"""Optimasi hyperparameter: default, grid, random, tpe, cmaes, ga, qmc.
+"""Optimasi hyperparameter: default, grid, random, tpe, cmaes, ga, qmc (Optuna),
+serta hyperopt_tpe (Hyperopt), skopt_gp (scikit-optimize), dan pso (Nevergrad)
+di luar Optuna.
 Semua metode memakai fungsi objektif yang sama: rata-rata MAE harga (rupiah)
 pada walk-forward CV (TimeSeriesSplit + purging berbasis waktu) di data
 pengembangan saja."""
@@ -99,6 +101,112 @@ def cv_score(name, params, X, y, harga_now, harga_next, folds, loss, seed, early
                 best_n=int(np.mean(best_n)) if best_n else None)
 
 
+# ---------------------------------------------------------------------------
+# Metode di luar Optuna (1-12-2026): Hyperopt (TPE), scikit-optimize (GP), Nevergrad (PSO).
+# Ruang pencarian diambil dari models.space() yang sama, jadi rentang, skala log,
+# objektif, fold, jumlah trial, dan seed identik dengan metode Optuna.
+# ---------------------------------------------------------------------------
+LUAR_OPTUNA = ("hyperopt_tpe", "skopt_gp", "pso")
+
+# PSO (Nevergrad): 10 partikel; konstanta inersia dan tarikan memakai bawaan Nevergrad
+PSO_PARTIKEL = 10
+
+
+class _Perekam:
+    """Mencatat definisi ruang pencarian dari models.space() tanpa Optuna."""
+    def __init__(self):
+        self.dim = []
+
+    def suggest_int(self, n, lo, hi, log=False):
+        self.dim.append(("int", n, lo, hi, log)); return lo
+
+    def suggest_float(self, n, lo, hi, log=False):
+        self.dim.append(("float", n, lo, hi, log)); return lo
+
+    def suggest_categorical(self, n, pilihan):
+        self.dim.append(("cat", n, list(pilihan), None, False)); return pilihan[0]
+
+
+class _Tetap:
+    """Mengembalikan nilai yang sudah dipilih metode luar ke models.space()."""
+    def __init__(self, nilai):
+        self.nilai = nilai
+
+    def suggest_int(self, n, lo, hi, log=False):
+        return int(min(hi, max(lo, int(round(float(self.nilai[n]))))))
+
+    def suggest_float(self, n, lo, hi, log=False):
+        return float(min(hi, max(lo, float(self.nilai[n]))))
+
+    def suggest_categorical(self, n, pilihan):
+        return pilihan[[str(p) for p in pilihan].index(str(self.nilai[n]))]
+
+
+def _pso(dim, n_trials, seed, evaluasi):
+    """Particle Swarm Optimization dari framework Nevergrad (Meta), ConfiguredPSO dengan
+    konstanta bawaan Nevergrad. Populasi 10 partikel; anggaran = n_trials evaluasi."""
+    import nevergrad as ng
+    kw = {}
+    for jenis, n, lo, hi, log in dim:
+        if jenis == "cat":
+            kw[n] = ng.p.Choice(lo)
+        else:
+            p = ng.p.Log(lower=lo, upper=hi) if log else ng.p.Scalar(lower=lo, upper=hi)
+            kw[n] = p.set_integer_casting() if jenis == "int" else p
+    ruang = ng.p.Dict(**kw)
+    ruang.random_state = np.random.RandomState(seed)
+    opt = ng.optimizers.ConfiguredPSO(popsize=min(PSO_PARTIKEL, n_trials))(
+        parametrization=ruang, budget=n_trials, num_workers=1)
+    opt.minimize(lambda d: evaluasi(dict(d)))
+
+
+def _tune_luar(method, name, es, n_trials, seed, nilai_cv):
+    """nilai_cv(nilai: dict) -> skor CV (dict cv_score). Return (nilai_terbaik, skor)."""
+    rek = _Perekam()
+    M.space(name, rek, es)
+    catatan = []
+
+    def evaluasi(nilai):
+        sc = nilai_cv(nilai)
+        catatan.append((nilai, sc))
+        return sc["mae_rp"]
+
+    if method == "hyperopt_tpe":
+        from functools import partial
+        from hyperopt import fmin, tpe, hp, Trials, STATUS_OK
+        ruang = {}
+        for jenis, n, lo, hi, log in rek.dim:
+            if jenis == "cat":
+                ruang[n] = hp.choice(n, lo)
+            elif jenis == "float":
+                ruang[n] = hp.loguniform(n, np.log(lo), np.log(hi)) if log else hp.uniform(n, lo, hi)
+            else:
+                ruang[n] = (hp.qloguniform(n, np.log(lo), np.log(hi), 1) if log
+                            else hp.uniformint(n, lo, hi))
+        # 10 trial awal acak, disamakan dengan TPESampler Optuna (n_startup_trials=10)
+        fmin(lambda d: {"loss": evaluasi(d), "status": STATUS_OK}, ruang,
+             algo=partial(tpe.suggest, n_startup_jobs=min(10, n_trials)), max_evals=n_trials,
+             trials=Trials(), rstate=np.random.default_rng(seed), show_progressbar=False)
+    elif method == "skopt_gp":
+        from skopt import gp_minimize
+        from skopt.space import Real, Integer, Categorical
+        dims = []
+        for jenis, n, lo, hi, log in rek.dim:
+            prior = "log-uniform" if log else "uniform"
+            dims.append(Categorical(lo, name=n) if jenis == "cat"
+                        else Real(lo, hi, prior=prior, name=n) if jenis == "float"
+                        else Integer(lo, hi, prior=prior, name=n))
+        nama = [d[1] for d in rek.dim]
+        gp_minimize(lambda v: evaluasi(dict(zip(nama, v))), dims, n_calls=n_trials,
+                    n_initial_points=min(10, n_trials), random_state=seed)
+    elif method == "pso":
+        _pso(rek.dim, n_trials, seed, evaluasi)
+    else:
+        raise ValueError(method)
+    nilai, sc = min(catatan, key=lambda x: x[1]["mae_rp"])
+    return nilai, sc, len(catatan)
+
+
 def tune(name, X, y, method, cfg, horizon_menit, harga_now, harga_next):
     """Tuning pada data pengembangan saja.
 
@@ -126,6 +234,16 @@ def tune(name, X, y, method, cfg, horizon_menit, harga_now, harga_next):
         params = default_params()
         sc = cv_score(name, params, X, y, **kw)
         n_tr, n_pr = 1, 0
+    elif method in LUAR_OPTUNA:
+        if cfg["PRUNER"]:
+            raise ValueError(f"{method} tidak mendukung --pruner")
+
+        def nilai_cv(nilai):
+            return cv_score(name, M.space(name, _Tetap(nilai), es), X, y, **kw)
+
+        nilai, sc, n_tr = _tune_luar(method, name, es, cfg["N_TRIALS"], cfg["SEED"], nilai_cv)
+        params = M.space(name, _Tetap(nilai), es)
+        n_pr = 0
     else:
         hasil = {}
 
