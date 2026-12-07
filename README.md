@@ -148,7 +148,7 @@ python run.py --datasets <DS> --horizons <H> \
   --optimizers default grid random tpe cmaes ga qmc --tag tahap2
 python ringkas.py --tahap 2                                       # -> OPT, tulis keputusan_terkunci.json
 python run.py --datasets <DS> --horizons <H> --optimizers <OPT> \
-  --harga-candle close --tag pembanding_close                     # analisis pendukung harga close
+  --harga-candle close --tag pembanding_close                     # (lama) sejak 6-12-2026 close = bawaan; bila perlu pembanding, pakai --harga-candle typical
 python run.py --datasets <DS> --horizons <H> --optimizers <OPT> --train-fracs 1.0 0.75 0.5 --tag tahap3
 for t in "--early-stop" "--top-k 15" "--loss l1" "--pruner median"; do
   python run.py --datasets <DS> --horizons <H> --optimizers <OPT> $t --tag "tahap4_$(echo $t | tr -d ' -')"

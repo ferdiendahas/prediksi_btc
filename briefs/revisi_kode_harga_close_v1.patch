@@ -1,0 +1,70 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 50345c4..1d79d9e 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -43,3 +43,4 @@ Ruang pencarian, *seed* (42), jumlah *trial* (30; Grid 27), jumlah fold (5), mod
+ - Baris yang jendela fiturnya melewati celah data tetap dibuang (perilaku lama).
+ | 2026-12-01 | Pendahuluan | `config.py`, `run.py`, `ringkas.py`, `README.md` | Penelitian pendahuluan (arahan dosen 1-12-2026): periode 10 Okt – 9 Nov 2026 dari CSV di repo; `qmc` dikeluarkan dari `OPTIMIZERS` (sampler tetap ada); `TRAIN_FRACS = [1.0, 0.875, 0.75]` (data latih 80/70/60% dari seluruh data, blok uji tetap); `ringkas.py --tahap 3` memilih panjang data latih (median `MAE_vs_naive_pct` 4 model pada blok uji pendahuluan) dan model terbaik, lalu menambahkannya ke `keputusan_terkunci.json`. Tahap 4 tidak dipakai | Fokus satu model + satu metode; perbandingan pembagian data yang adil |
+ | 2026-12-01 | Pendahuluan | `btcpred/optim.py`, `config.py`, `requirements.txt`, `README.md`, `DAFTAR_PERCOBAAN.md` | Tiga metode **di luar Optuna**: `hyperopt_tpe` (Hyperopt, `tpe.suggest`, 10 trial awal acak), `skopt_gp` (scikit-optimize `gp_minimize`, 10 titik awal acak), dan `pso` (Nevergrad `ConfiguredPSO`, 10 partikel, konstanta bawaan Nevergrad; parameter log memakai `ng.p.Log`, integer memakai `set_integer_casting`). Ruang pencarian dibaca dari `models.space()` lewat perekam kecil, jadi rentang dan skala log sama; objektif, fold, trial, dan seed sama. `DAFTAR_PERCOBAAN.md` diperbarui (Tahap 3 80/70/60%, QMC dikeluarkan, 9 metode) | Pembanding metode optimasi di luar Optuna |
++| 2026-12-07 | Review naskah A1, B1 | `config.py`, `DAFTAR_PERCOBAAN.md`, `README.md` | `HARGA["candle"]` = `"close"` (sebelumnya `typical`). `LOSS` tetap `"l2"`; komentar alasannya ditambahkan. Dokumentasi bawaan harga disesuaikan | Keputusan Ferdi 6-12-2026: typical menimbulkan autokorelasi semu dari perataan. L1 tidak dipakai karena XGBoost + `reg:absoluteerror` pernah berprediksi konstan (LAPORAN_TAHAP4 8.2) |
+diff --git a/DAFTAR_PERCOBAAN.md b/DAFTAR_PERCOBAAN.md
+index 0a2382d..8e1d79a 100644
+--- a/DAFTAR_PERCOBAAN.md
++++ b/DAFTAR_PERCOBAAN.md
+@@ -21,20 +21,22 @@ Semua pilihan di bawah diatur di `config.py` atau lewat argumen `run.py`.
+ 
+ | Data | Pilihan | Keterangan |
+ |---|---|---|
+-| candle | `typical` (bawaan) | (high + low + close) / 3 |
+-| candle | `close` | Harga penutupan |
++| candle | `typical` | (high + low + close) / 3 |
++| candle | `close` (bawaan sejak 6-12-2026) | Harga penutupan |
+ | candle | `ohlc4` | (open + high + low + close) / 4 |
+ | ticker | `mid` (bawaan) | (bid + ask) / 2 |
+ | ticker | `last` | Harga transaksi terakhir |
+ 
+-> Kenapa bawaannya bukan `close`/`last`: harga transaksi terakhir meloncat-loncat antara harga bid dan ask (*bid-ask bounce*). Pola loncatan ini bisa "ditebak" model, tetapi bukan pergerakan harga yang sebenarnya dan tidak bisa dimanfaatkan trader karena terpotong spread. Autokorelasi lag-1 return pada data 10 Okt – 12 Nov 2026, dengan aturan bar bervolume nol sudah dipasang:
++> **Sejak 6-12-2026 bawaan candle = `close`** (keputusan Ferdi, review naskah A1): harga *typical* merupakan rata-rata tiga harga, sehingga perubahannya berautokorelasi semu (Working 1960; +0,13 pada 5 menit). Efek *bid-ask bounce* pada `close` di bawah ini tetap berlaku dan ditulis sebagai keterbatasan.
++>
++> Catatan lama (alasan dulu memilih `typical`): harga transaksi terakhir meloncat-loncat antara harga bid dan ask (*bid-ask bounce*). Pola loncatan ini bisa "ditebak" model, tetapi bukan pergerakan harga yang sebenarnya dan tidak bisa dimanfaatkan trader karena terpotong spread. Autokorelasi lag-1 return pada data 10 Okt – 12 Nov 2026, dengan aturan bar bervolume nol sudah dipasang:
+ >
+ > | | `close` | `typical` |
+ > |---|---|---|
+ > | 1 menit | −0,35 | −0,25 |
+ > | 5 menit | −0,25 | +0,13 |
+ >
+-> `close` dan `last` tetap bisa dipakai sebagai uji sensitivitas. Pembanding harga `close` dijalankan sebagai analisis pendukung sesudah Tahap 2:
++> Catatan lama: pembanding harga `close` dulu dijalankan sebagai analisis pendukung sesudah Tahap 2:
+ >
+ > ```bash
+ > python run.py --datasets <DS> --horizons <H> --optimizers <OPT> \
+diff --git a/README.md b/README.md
+index 67174fa..4a3e535 100644
+--- a/README.md
++++ b/README.md
+@@ -148,7 +148,7 @@ python run.py --datasets <DS> --horizons <H> \
+   --optimizers default grid random tpe cmaes ga qmc --tag tahap2
+ python ringkas.py --tahap 2                                       # -> OPT, tulis keputusan_terkunci.json
+ python run.py --datasets <DS> --horizons <H> --optimizers <OPT> \
+-  --harga-candle close --tag pembanding_close                     # analisis pendukung harga close
++  --harga-candle close --tag pembanding_close                     # (lama) sejak 6-12-2026 close = bawaan; bila perlu pembanding, pakai --harga-candle typical
+ python run.py --datasets <DS> --horizons <H> --optimizers <OPT> --train-fracs 1.0 0.75 0.5 --tag tahap3
+ for t in "--early-stop" "--top-k 15" "--loss l1" "--pruner median"; do
+   python run.py --datasets <DS> --horizons <H> --optimizers <OPT> $t --tag "tahap4_$(echo $t | tr -d ' -')"
+diff --git a/config.py b/config.py
+index b0c6db6..2e6cda1 100644
+--- a/config.py
++++ b/config.py
+@@ -33,7 +33,11 @@ END_UTC   = "2026-11-09 23:59"
+ # Definisi "harga" per jenis data
+ #   candle: "typical" = (high+low+close)/3  | "close" | "ohlc4" = (open+high+low+close)/4
+ #   ticker: "mid" = (bid+ask)/2            | "last" = last_price
+-HARGA = {"candle": "typical", "ticker": "mid"}
++# Keputusan Ferdi 6-12-2026 (review Bab I-II v1, A1): harga acuan = close, karena
++# typical menimbulkan autokorelasi semu dari perataan (Working 1960). Close punya
++# efek bid-ask bounce (autokorelasi lag-1 negatif); dicatat sebagai keterbatasan.
++# LOSS tetap "l2": XGBoost + l1 pernah menghasilkan prediksi konstan (LAPORAN_TAHAP4 8.2).
++HARGA = {"candle": "close", "ticker": "mid"}
+ 
+ # ---------------------------------------------------------------------------
+ # 2. VARIASI PERCOBAAN

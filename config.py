@@ -33,7 +33,11 @@ END_UTC   = "2026-11-09 23:59"
 # Definisi "harga" per jenis data
 #   candle: "typical" = (high+low+close)/3  | "close" | "ohlc4" = (open+high+low+close)/4
 #   ticker: "mid" = (bid+ask)/2            | "last" = last_price
-HARGA = {"candle": "typical", "ticker": "mid"}
+# Keputusan Ferdi 6-12-2026 (review Bab I-II v1, A1): harga acuan = close, karena
+# typical menimbulkan autokorelasi semu dari perataan (Working 1960). Close punya
+# efek bid-ask bounce (autokorelasi lag-1 negatif); dicatat sebagai keterbatasan.
+# LOSS tetap "l2": XGBoost + l1 pernah menghasilkan prediksi konstan (LAPORAN_TAHAP4 8.2).
+HARGA = {"candle": "close", "ticker": "mid"}
 
 # ---------------------------------------------------------------------------
 # 2. VARIASI PERCOBAAN

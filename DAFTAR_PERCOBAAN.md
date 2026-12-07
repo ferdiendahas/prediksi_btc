@@ -21,20 +21,22 @@ Semua pilihan di bawah diatur di `config.py` atau lewat argumen `run.py`.
 
 | Data | Pilihan | Keterangan |
 |---|---|---|
-| candle | `typical` (bawaan) | (high + low + close) / 3 |
-| candle | `close` | Harga penutupan |
+| candle | `typical` | (high + low + close) / 3 |
+| candle | `close` (bawaan sejak 6-12-2026) | Harga penutupan |
 | candle | `ohlc4` | (open + high + low + close) / 4 |
 | ticker | `mid` (bawaan) | (bid + ask) / 2 |
 | ticker | `last` | Harga transaksi terakhir |
 
-> Kenapa bawaannya bukan `close`/`last`: harga transaksi terakhir meloncat-loncat antara harga bid dan ask (*bid-ask bounce*). Pola loncatan ini bisa "ditebak" model, tetapi bukan pergerakan harga yang sebenarnya dan tidak bisa dimanfaatkan trader karena terpotong spread. Autokorelasi lag-1 return pada data 10 Okt – 12 Nov 2026, dengan aturan bar bervolume nol sudah dipasang:
+> **Sejak 6-12-2026 bawaan candle = `close`** (keputusan Ferdi, review naskah A1): harga *typical* merupakan rata-rata tiga harga, sehingga perubahannya berautokorelasi semu (Working 1960; +0,13 pada 5 menit). Efek *bid-ask bounce* pada `close` di bawah ini tetap berlaku dan ditulis sebagai keterbatasan.
+>
+> Catatan lama (alasan dulu memilih `typical`): harga transaksi terakhir meloncat-loncat antara harga bid dan ask (*bid-ask bounce*). Pola loncatan ini bisa "ditebak" model, tetapi bukan pergerakan harga yang sebenarnya dan tidak bisa dimanfaatkan trader karena terpotong spread. Autokorelasi lag-1 return pada data 10 Okt – 12 Nov 2026, dengan aturan bar bervolume nol sudah dipasang:
 >
 > | | `close` | `typical` |
 > |---|---|---|
 > | 1 menit | −0,35 | −0,25 |
 > | 5 menit | −0,25 | +0,13 |
 >
-> `close` dan `last` tetap bisa dipakai sebagai uji sensitivitas. Pembanding harga `close` dijalankan sebagai analisis pendukung sesudah Tahap 2:
+> Catatan lama: pembanding harga `close` dulu dijalankan sebagai analisis pendukung sesudah Tahap 2:
 >
 > ```bash
 > python run.py --datasets <DS> --horizons <H> --optimizers <OPT> \
