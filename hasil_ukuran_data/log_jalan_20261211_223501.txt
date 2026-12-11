@@ -1,0 +1,721 @@
+[2026-12-11 22:35:01] === eksperimen_ukuran_data.py | mode jalan | 2026-12-11T22:35:01+07:00
+[2026-12-11 22:35:01] Perintah: eksperimen_ukuran_data.py --csv data/btcidr_candle_1menit_20261211_0552.csv --pasangan candle_1m:60 candle_5m:5 candle_5m:15 candle_5m:30 candle_5m:60
+[2026-12-11 22:35:01] Metadata: hasil_ukuran_data/metadata_20261211_223501.json
+[2026-12-11 22:35:01]   git commit 2c56c45 | python 3.14.8 | Apple M5 (10 core)
+[2026-12-11 22:35:01]   data btcidr_candle_1menit_20261211_0552.csv | sha256 68f3ca758a4d42a0... | 90,683 baris, dipakai 90,000
+[2026-12-11 22:35:01] Data baris 1 = 2026-10-09 06:28:00 s.d. baris 90,000 = 2026-12-10 18:27:00
+[2026-12-11 22:35:01] Ukuran: 5K, 10K, 15K, 20K, 25K, 30K, 35K, 40K, 45K, 50K, 55K, 60K, 65K, 70K, 75K, 80K, 85K, 90K | split: 80:20, 70:30, 60:40 | 5 pasangan | skema: utama, uji_tetap
+[2026-12-11 22:35:01] Rencana 540 sel x 4 model; sudah selesai 0, sisa 540.
+[2026-12-11 22:35:01] 
+[2026-12-11 22:35:01] ##### candle_1m h60 (harga close, 42 fitur, blok bootstrap 60 bar)
+[2026-12-11 22:35:03]   [1/540] candle_1m h60 80:20    5K utama     latih  3,700 uji    940 | XGBo +28.753 Ligh +51.960 CatB  +6.984 AdaB +17.636 | CatBoost (94%) | sisa ±55 mnt
+[2026-12-11 22:35:05]   [2/540] candle_1m h60 80:20    5K uji_tetap latih  3,700 uji 17,940 | XGBo +26.014 Ligh +30.434 CatB +20.606 AdaB +22.610 | CatBoost (79%) | sisa ±56 mnt
+[2026-12-11 22:35:08]   [3/540] candle_1m h60 80:20   10K utama     latih  7,700 uji  1,940 | XGBo  +7.150 Ligh  +4.253 CatB  +6.402 AdaB  -0.003 | AdaBoost (73%) | sisa ±46 mnt
+[2026-12-11 22:35:10]   [4/540] candle_1m h60 80:20   10K uji_tetap latih  7,700 uji 17,940 | XGBo +32.037 Ligh +23.306 CatB +20.209 AdaB +12.848 | AdaBoost (100%) | sisa ±43 mnt
+[2026-12-11 22:35:14]   [5/540] candle_1m h60 80:20   15K utama     latih 11,700 uji  2,940 | XGBo +49.166 Ligh +55.078 CatB +56.614 AdaB +25.340 | AdaBoost (100%) | sisa ±39 mnt
+[2026-12-11 22:35:18]   [6/540] candle_1m h60 80:20   15K uji_tetap latih 11,700 uji 17,940 | XGBo +30.743 Ligh +21.733 CatB +20.054 AdaB +20.740 | CatBoost (44%) | sisa ±37 mnt
+[2026-12-11 22:35:22]   [7/540] candle_1m h60 80:20   20K utama     latih 15,700 uji  3,940 | XGBo +30.089 Ligh +25.764 CatB +29.340 AdaB +13.115 | AdaBoost (100%) | sisa ±35 mnt
+[2026-12-11 22:35:26]   [8/540] candle_1m h60 80:20   20K uji_tetap latih 15,700 uji 17,940 | XGBo +18.148 Ligh +16.889 CatB +15.143 AdaB +21.833 | CatBoost (76%) | sisa ±34 mnt
+[2026-12-11 22:35:32]   [9/540] candle_1m h60 80:20   25K utama     latih 19,700 uji  4,940 | XGBo +28.135 Ligh +17.997 CatB +23.817 AdaB  +8.378 | AdaBoost (99%) | sisa ±33 mnt
+[2026-12-11 22:35:37]   [10/540] candle_1m h60 80:20   25K uji_tetap latih 19,700 uji 17,940 | XGBo +22.011 Ligh +18.759 CatB +15.246 AdaB +19.649 | CatBoost (92%) | sisa ±32 mnt
+[2026-12-11 22:35:43]   [11/540] candle_1m h60 80:20   30K utama     latih 23,700 uji  5,940 | XGBo +11.195 Ligh  +5.523 CatB  +5.912 AdaB  +1.377 | AdaBoost (90%) | sisa ±31 mnt
+[2026-12-11 22:35:49]   [12/540] candle_1m h60 80:20   30K uji_tetap latih 23,700 uji 17,940 | XGBo +23.160 Ligh +19.378 CatB +14.793 AdaB +12.565 | AdaBoost (80%) | sisa ±30 mnt
+[2026-12-11 22:35:55]   [13/540] candle_1m h60 80:20   35K utama     latih 27,700 uji  6,940 | XGBo +20.473 Ligh +14.953 CatB +12.395 AdaB  +4.054 | AdaBoost (100%) | sisa ±29 mnt
+[2026-12-11 22:36:02]   [14/540] candle_1m h60 80:20   35K uji_tetap latih 27,700 uji 17,940 | XGBo +20.828 Ligh +17.397 CatB +12.790 AdaB +12.535 | AdaBoost (52%) | sisa ±28 mnt
+[2026-12-11 22:36:09]   [15/540] candle_1m h60 80:20   40K utama     latih 31,700 uji  7,940 | XGBo +22.528 Ligh +12.037 CatB +13.658 AdaB +12.130 | LightGBM (42%) | sisa ±28 mnt
+[2026-12-11 22:36:16]   [16/540] candle_1m h60 80:20   40K uji_tetap latih 31,700 uji 17,940 | XGBo +17.677 Ligh +12.929 CatB +12.735 AdaB +14.324 | CatBoost (41%) | sisa ±27 mnt
+[2026-12-11 22:36:24]   [17/540] candle_1m h60 80:20   45K utama     latih 35,700 uji  8,940 | XGBo +20.552 Ligh  +9.719 CatB +17.928 AdaB +16.133 | LightGBM (98%) | sisa ±26 mnt
+[2026-12-11 22:36:31]   [18/540] candle_1m h60 80:20   45K uji_tetap latih 35,700 uji 17,940 | XGBo +20.775 Ligh +13.355 CatB +12.145 AdaB  +8.096 | AdaBoost (94%) | sisa ±26 mnt
+[2026-12-11 22:36:40]   [19/540] candle_1m h60 80:20   50K utama     latih 39,700 uji  9,940 | XGBo +20.987 Ligh +11.604 CatB +19.663 AdaB  +3.068 | AdaBoost (100%) | sisa ±25 mnt
+[2026-12-11 22:36:48]   [20/540] candle_1m h60 80:20   50K uji_tetap latih 39,700 uji 17,940 | XGBo +20.737 Ligh +11.406 CatB +12.283 AdaB  +9.680 | AdaBoost (72%) | sisa ±24 mnt
+[2026-12-11 22:36:57]   [21/540] candle_1m h60 80:20   55K utama     latih 43,700 uji 10,940 | XGBo +16.655 Ligh  +6.393 CatB +12.453 AdaB  +2.566 | AdaBoost (98%) | sisa ±24 mnt
+[2026-12-11 22:37:07]   [22/540] candle_1m h60 80:20   55K uji_tetap latih 43,700 uji 17,940 | XGBo +14.291 Ligh  +9.838 CatB +12.250 AdaB  +8.075 | AdaBoost (73%) | sisa ±24 mnt
+[2026-12-11 22:37:16]   [23/540] candle_1m h60 80:20   60K utama     latih 47,700 uji 11,940 | XGBo +12.824 Ligh  +6.590 CatB +10.126 AdaB  +4.790 | AdaBoost (79%) | sisa ±23 mnt
+[2026-12-11 22:37:26]   [24/540] candle_1m h60 80:20   60K uji_tetap latih 47,700 uji 17,940 | XGBo +20.465 Ligh +16.874 CatB +11.182 AdaB  +7.179 | AdaBoost (96%) | sisa ±23 mnt
+[2026-12-11 22:37:36]   [25/540] candle_1m h60 80:20   65K utama     latih 51,700 uji 12,940 | XGBo  +6.004 Ligh  +2.619 CatB  +6.469 AdaB  +2.445 | AdaBoost (55%) | sisa ±22 mnt
+[2026-12-11 22:37:46]   [26/540] candle_1m h60 80:20   65K uji_tetap latih 51,700 uji 17,940 | XGBo +13.977 Ligh +13.856 CatB +11.509 AdaB  +8.676 | AdaBoost (86%) | sisa ±22 mnt
+[2026-12-11 22:37:56]   [27/540] candle_1m h60 80:20   70K utama     latih 55,700 uji 13,940 | XGBo  +9.015 Ligh  +5.037 CatB  +7.069 AdaB  +5.596 | LightGBM (56%) | sisa ±21 mnt
+[2026-12-11 22:38:07]   [28/540] candle_1m h60 80:20   70K uji_tetap latih 55,700 uji 17,940 | XGBo +21.835 Ligh +12.602 CatB +14.299 AdaB  +7.529 | AdaBoost (92%) | sisa ±21 mnt
+[2026-12-11 22:38:18]   [29/540] candle_1m h60 80:20   75K utama     latih 59,700 uji 14,940 | XGBo +10.693 Ligh  +6.189 CatB  +8.591 AdaB  +7.589 | LightGBM (80%) | sisa ±20 mnt
+[2026-12-11 22:38:30]   [30/540] candle_1m h60 80:20   75K uji_tetap latih 59,700 uji 17,940 | XGBo +17.762 Ligh  +9.363 CatB +13.386 AdaB  +8.248 | AdaBoost (68%) | sisa ±20 mnt
+[2026-12-11 22:38:42]   [31/540] candle_1m h60 80:20   80K utama     latih 63,700 uji 15,940 | XGBo +15.930 Ligh  +5.255 CatB +10.268 AdaB +22.731 | LightGBM (100%) | sisa ±20 mnt
+[2026-12-11 22:38:54]   [32/540] candle_1m h60 80:20   80K uji_tetap latih 63,700 uji 17,940 | XGBo +17.121 Ligh  +8.876 CatB +12.085 AdaB +11.019 | LightGBM (80%) | sisa ±19 mnt
+[2026-12-11 22:39:07]   [33/540] candle_1m h60 80:20   85K utama     latih 67,700 uji 16,940 | XGBo +12.306 Ligh  +9.138 CatB +10.728 AdaB +14.759 | LightGBM (77%) | sisa ±19 mnt
+[2026-12-11 22:39:20]   [34/540] candle_1m h60 80:20   85K uji_tetap latih 67,700 uji 17,940 | XGBo +20.813 Ligh +10.436 CatB +14.879 AdaB  +5.926 | AdaBoost (93%) | sisa ±18 mnt
+[2026-12-11 22:39:34]   [35/540] candle_1m h60 80:20   90K utama     latih 71,700 uji 17,940 | XGBo +18.924 Ligh +14.002 CatB +12.404 AdaB  +7.917 | AdaBoost (96%) | sisa ±18 mnt
+[2026-12-11 22:39:47]   [36/540] candle_1m h60 80:20   90K uji_tetap latih 71,700 uji 17,940 | XGBo +18.924 Ligh +14.002 CatB +12.404 AdaB  +7.917 | AdaBoost (96%) | sisa ±18 mnt
+[2026-12-11 22:39:49]   [37/540] candle_1m h60 70:30    5K utama     latih  3,230 uji  1,410 | XGBo +16.699 Ligh +44.301 CatB  +7.305 AdaB +12.874 | CatBoost (88%) | sisa ±18 mnt
+[2026-12-11 22:39:51]   [38/540] candle_1m h60 70:30    5K uji_tetap latih  3,230 uji 26,911 | XGBo +34.682 Ligh +42.633 CatB +27.007 AdaB +25.315 | AdaBoost (80%) | sisa ±18 mnt
+[2026-12-11 22:39:54]   [39/540] candle_1m h60 70:30   10K utama     latih  6,730 uji  2,910 | XGBo  +9.790 Ligh  +5.299 CatB  +4.571 AdaB  +2.080 | AdaBoost (63%) | sisa ±18 mnt
+[2026-12-11 22:39:57]   [40/540] candle_1m h60 70:30   10K uji_tetap latih  6,730 uji 26,911 | XGBo +28.457 Ligh +25.892 CatB +17.084 AdaB +10.523 | AdaBoost (100%) | sisa ±18 mnt
+[2026-12-11 22:40:00]   [41/540] candle_1m h60 70:30   15K utama     latih 10,230 uji  4,410 | XGBo +53.377 Ligh +50.970 CatB +53.797 AdaB +29.572 | AdaBoost (99%) | sisa ±18 mnt
+[2026-12-11 22:40:03]   [42/540] candle_1m h60 70:30   15K uji_tetap latih 10,230 uji 26,911 | XGBo +30.888 Ligh +26.198 CatB +19.506 AdaB +12.921 | AdaBoost (100%) | sisa ±18 mnt
+[2026-12-11 22:40:07]   [43/540] candle_1m h60 70:30   20K utama     latih 13,730 uji  5,910 | XGBo +34.561 Ligh +24.980 CatB +31.584 AdaB +16.213 | AdaBoost (99%) | sisa ±18 mnt
+[2026-12-11 22:40:12]   [44/540] candle_1m h60 70:30   20K uji_tetap latih 13,730 uji 26,911 | XGBo +26.695 Ligh +23.864 CatB +18.834 AdaB +10.389 | AdaBoost (100%) | sisa ±18 mnt
+[2026-12-11 22:40:16]   [45/540] candle_1m h60 70:30   25K utama     latih 17,230 uji  7,410 | XGBo +31.737 Ligh +24.643 CatB +29.470 AdaB +10.912 | AdaBoost (100%) | sisa ±18 mnt
+[2026-12-11 22:40:21]   [46/540] candle_1m h60 70:30   25K uji_tetap latih 17,230 uji 26,911 | XGBo +21.750 Ligh +15.043 CatB +14.913 AdaB  +9.811 | AdaBoost (97%) | sisa ±18 mnt
+[2026-12-11 22:40:26]   [47/540] candle_1m h60 70:30   30K utama     latih 20,730 uji  8,910 | XGBo +17.773 Ligh +13.753 CatB +14.120 AdaB  +2.727 | AdaBoost (100%) | sisa ±18 mnt
+[2026-12-11 22:40:31]   [48/540] candle_1m h60 70:30   30K uji_tetap latih 20,730 uji 26,911 | XGBo +15.882 Ligh +11.768 CatB +11.377 AdaB +12.896 | CatBoost (46%) | sisa ±18 mnt
+[2026-12-11 22:40:37]   [49/540] candle_1m h60 70:30   35K utama     latih 24,230 uji 10,410 | XGBo +19.788 Ligh +20.043 CatB +10.359 AdaB  +5.819 | AdaBoost (97%) | sisa ±18 mnt
+[2026-12-11 22:40:42]   [50/540] candle_1m h60 70:30   35K uji_tetap latih 24,230 uji 26,911 | XGBo +21.737 Ligh +14.847 CatB +11.948 AdaB +13.979 | CatBoost (76%) | sisa ±18 mnt
+[2026-12-11 22:40:49]   [51/540] candle_1m h60 70:30   40K utama     latih 27,730 uji 11,910 | XGBo +28.847 Ligh +20.244 CatB +14.313 AdaB  +3.262 | AdaBoost (100%) | sisa ±18 mnt
+[2026-12-11 22:40:55]   [52/540] candle_1m h60 70:30   40K uji_tetap latih 27,730 uji 26,911 | XGBo +19.780 Ligh +14.666 CatB +11.199 AdaB +13.591 | CatBoost (80%) | sisa ±18 mnt
+[2026-12-11 22:41:02]   [53/540] candle_1m h60 70:30   45K utama     latih 31,229 uji 13,411 | XGBo +24.498 Ligh +12.952 CatB +16.692 AdaB +19.332 | LightGBM (94%) | sisa ±18 mnt
+[2026-12-11 22:41:08]   [54/540] candle_1m h60 70:30   45K uji_tetap latih 31,229 uji 26,911 | XGBo +15.950 Ligh  +8.947 CatB +10.521 AdaB +20.160 | LightGBM (91%) | sisa ±17 mnt
+[2026-12-11 22:41:15]   [55/540] candle_1m h60 70:30   50K utama     latih 34,730 uji 14,910 | XGBo +23.331 Ligh +11.163 CatB +16.750 AdaB  +6.058 | AdaBoost (99%) | sisa ±17 mnt
+[2026-12-11 22:41:23]   [56/540] candle_1m h60 70:30   50K uji_tetap latih 34,730 uji 26,911 | XGBo +11.323 Ligh  +9.550 CatB  +8.651 AdaB +15.118 | CatBoost (65%) | sisa ±17 mnt
+[2026-12-11 22:41:30]   [57/540] candle_1m h60 70:30   55K utama     latih 38,230 uji 16,410 | XGBo +21.185 Ligh +10.593 CatB +16.585 AdaB  +1.807 | AdaBoost (100%) | sisa ±17 mnt
+[2026-12-11 22:41:38]   [58/540] candle_1m h60 70:30   55K uji_tetap latih 38,230 uji 26,911 | XGBo +14.901 Ligh  +7.747 CatB  +8.621 AdaB +14.126 | LightGBM (74%) | sisa ±17 mnt
+[2026-12-11 22:41:46]   [59/540] candle_1m h60 70:30   60K utama     latih 41,730 uji 17,910 | XGBo +14.534 Ligh  +7.372 CatB +13.957 AdaB  +2.822 | AdaBoost (100%) | sisa ±17 mnt
+[2026-12-11 22:41:55]   [60/540] candle_1m h60 70:30   60K uji_tetap latih 41,730 uji 26,911 | XGBo +14.391 Ligh  +7.619 CatB  +8.586 AdaB +14.075 | LightGBM (75%) | sisa ±16 mnt
+[2026-12-11 22:42:04]   [61/540] candle_1m h60 70:30   65K utama     latih 45,230 uji 19,410 | XGBo +11.116 Ligh  +6.232 CatB  +8.037 AdaB  +1.809 | AdaBoost (100%) | sisa ±16 mnt
+[2026-12-11 22:42:13]   [62/540] candle_1m h60 70:30   65K uji_tetap latih 45,230 uji 26,911 | XGBo +15.483 Ligh  +7.461 CatB  +8.771 AdaB +14.268 | LightGBM (85%) | sisa ±16 mnt
+[2026-12-11 22:42:22]   [63/540] candle_1m h60 70:30   70K utama     latih 48,730 uji 20,910 | XGBo  +9.136 Ligh  +4.862 CatB  +7.492 AdaB  +2.461 | AdaBoost (94%) | sisa ±16 mnt
+[2026-12-11 22:42:31]   [64/540] candle_1m h60 70:30   70K uji_tetap latih 48,730 uji 26,911 | XGBo +15.661 Ligh  +9.811 CatB  +8.467 AdaB +16.078 | CatBoost (76%) | sisa ±16 mnt
+[2026-12-11 22:42:41]   [65/540] candle_1m h60 70:30   75K utama     latih 52,230 uji 22,410 | XGBo  +9.246 Ligh  +4.134 CatB  +8.465 AdaB  +4.011 | AdaBoost (54%) | sisa ±15 mnt
+[2026-12-11 22:42:51]   [66/540] candle_1m h60 70:30   75K uji_tetap latih 52,230 uji 26,911 | XGBo +12.596 Ligh +10.222 CatB  +7.858 AdaB +14.074 | CatBoost (90%) | sisa ±15 mnt
+[2026-12-11 22:43:01]   [67/540] candle_1m h60 70:30   80K utama     latih 55,730 uji 23,910 | XGBo +10.932 Ligh  +6.562 CatB  +9.320 AdaB  +6.443 | AdaBoost (50%) | sisa ±15 mnt
+[2026-12-11 22:43:12]   [68/540] candle_1m h60 70:30   80K uji_tetap latih 55,730 uji 26,911 | XGBo +14.559 Ligh  +9.869 CatB  +8.998 AdaB +15.867 | CatBoost (73%) | sisa ±15 mnt
+[2026-12-11 22:43:23]   [69/540] candle_1m h60 70:30   85K utama     latih 59,229 uji 25,411 | XGBo +10.603 Ligh  +5.640 CatB  +7.917 AdaB  +4.425 | AdaBoost (82%) | sisa ±14 mnt
+[2026-12-11 22:43:34]   [70/540] candle_1m h60 70:30   85K uji_tetap latih 59,229 uji 26,911 | XGBo +17.661 Ligh  +9.101 CatB  +8.337 AdaB  +9.531 | CatBoost (53%) | sisa ±14 mnt
+[2026-12-11 22:43:45]   [71/540] candle_1m h60 70:30   90K utama     latih 62,729 uji 26,911 | XGBo +12.921 Ligh  +6.194 CatB  +9.151 AdaB +13.179 | LightGBM (100%) | sisa ±14 mnt
+[2026-12-11 22:43:56]   [72/540] candle_1m h60 70:30   90K uji_tetap latih 62,729 uji 26,911 | XGBo +12.921 Ligh  +6.194 CatB  +9.151 AdaB +13.179 | LightGBM (100%) | sisa ±14 mnt
+[2026-12-11 22:43:58]   [73/540] candle_1m h60 60:40    5K utama     latih  2,760 uji  1,880 | XGBo +32.531 Ligh +33.038 CatB +14.736 AdaB +20.973 | CatBoost (92%) | sisa ±14 mnt
+[2026-12-11 22:44:00]   [74/540] candle_1m h60 60:40    5K uji_tetap latih  2,760 uji 35,880 | XGBo +33.186 Ligh +32.004 CatB +25.507 AdaB +22.690 | AdaBoost (93%) | sisa ±14 mnt
+[2026-12-11 22:44:02]   [75/540] candle_1m h60 60:40   10K utama     latih  5,760 uji  3,880 | XGBo +16.129 Ligh +18.910 CatB +11.583 AdaB +10.416 | AdaBoost (55%) | sisa ±14 mnt
+[2026-12-11 22:44:05]   [76/540] candle_1m h60 60:40   10K uji_tetap latih  5,760 uji 35,880 | XGBo +21.271 Ligh +19.684 CatB +14.040 AdaB +12.871 | AdaBoost (77%) | sisa ±14 mnt
+[2026-12-11 22:44:08]   [77/540] candle_1m h60 60:40   15K utama     latih  8,760 uji  5,880 | XGBo +38.316 Ligh +35.389 CatB +34.591 AdaB +24.456 | AdaBoost (98%) | sisa ±14 mnt
+[2026-12-11 22:44:11]   [78/540] candle_1m h60 60:40   15K uji_tetap latih  8,760 uji 35,880 | XGBo +20.269 Ligh +20.587 CatB +14.495 AdaB +10.155 | AdaBoost (100%) | sisa ±14 mnt
+[2026-12-11 22:44:14]   [79/540] candle_1m h60 60:40   20K utama     latih 11,760 uji  7,880 | XGBo +40.747 Ligh +30.590 CatB +34.755 AdaB +17.788 | AdaBoost (100%) | sisa ±14 mnt
+[2026-12-11 22:44:18]   [80/540] candle_1m h60 60:40   20K uji_tetap latih 11,760 uji 35,880 | XGBo +16.842 Ligh +11.589 CatB +11.516 AdaB +10.287 | AdaBoost (72%) | sisa ±14 mnt
+[2026-12-11 22:44:22]   [81/540] candle_1m h60 60:40   25K utama     latih 14,760 uji  9,880 | XGBo +27.362 Ligh +23.827 CatB +27.948 AdaB  +7.614 | AdaBoost (100%) | sisa ±14 mnt
+[2026-12-11 22:44:26]   [82/540] candle_1m h60 60:40   25K uji_tetap latih 14,760 uji 35,880 | XGBo +16.133 Ligh +12.112 CatB  +9.128 AdaB  +8.096 | AdaBoost (76%) | sisa ±14 mnt
+[2026-12-11 22:44:31]   [83/540] candle_1m h60 60:40   30K utama     latih 17,760 uji 11,880 | XGBo +22.729 Ligh +18.861 CatB +21.985 AdaB  +7.759 | AdaBoost (100%) | sisa ±13 mnt
+[2026-12-11 22:44:35]   [84/540] candle_1m h60 60:40   30K uji_tetap latih 17,760 uji 35,880 | XGBo +11.990 Ligh +10.433 CatB  +8.266 AdaB +14.938 | CatBoost (98%) | sisa ±13 mnt
+[2026-12-11 22:44:40]   [85/540] candle_1m h60 60:40   35K utama     latih 20,760 uji 13,880 | XGBo +21.924 Ligh +26.450 CatB +15.064 AdaB  +4.072 | AdaBoost (100%) | sisa ±13 mnt
+[2026-12-11 22:44:45]   [86/540] candle_1m h60 60:40   35K uji_tetap latih 20,760 uji 35,880 | XGBo +11.034 Ligh  +9.674 CatB  +6.918 AdaB +14.318 | CatBoost (100%) | sisa ±13 mnt
+[2026-12-11 22:44:51]   [87/540] candle_1m h60 60:40   40K utama     latih 23,760 uji 15,880 | XGBo +18.161 Ligh +17.422 CatB +11.733 AdaB  +5.636 | AdaBoost (100%) | sisa ±13 mnt
+[2026-12-11 22:44:56]   [88/540] candle_1m h60 60:40   40K uji_tetap latih 23,760 uji 35,880 | XGBo +12.162 Ligh  +7.147 CatB  +6.841 AdaB +10.542 | CatBoost (64%) | sisa ±13 mnt
+[2026-12-11 22:45:02]   [89/540] candle_1m h60 60:40   45K utama     latih 26,760 uji 17,880 | XGBo +27.630 Ligh +25.609 CatB +15.608 AdaB  +8.561 | AdaBoost (100%) | sisa ±13 mnt
+[2026-12-11 22:45:08]   [90/540] candle_1m h60 60:40   45K uji_tetap latih 26,760 uji 35,880 | XGBo +10.759 Ligh  +7.751 CatB  +7.665 AdaB  +5.337 | AdaBoost (95%) | sisa ±13 mnt
+[2026-12-11 22:45:15]   [91/540] candle_1m h60 60:40   50K utama     latih 29,760 uji 19,880 | XGBo +24.555 Ligh +12.334 CatB +17.627 AdaB  +9.116 | AdaBoost (95%) | sisa ±13 mnt
+[2026-12-11 22:45:21]   [92/540] candle_1m h60 60:40   50K uji_tetap latih 29,760 uji 35,880 | XGBo  +8.746 Ligh  +8.672 CatB  +7.203 AdaB  +8.314 | CatBoost (78%) | sisa ±13 mnt
+[2026-12-11 22:45:28]   [93/540] candle_1m h60 60:40   55K utama     latih 32,760 uji 21,880 | XGBo +20.971 Ligh +12.551 CatB +15.879 AdaB  +4.464 | AdaBoost (100%) | sisa ±13 mnt
+[2026-12-11 22:45:35]   [94/540] candle_1m h60 60:40   55K uji_tetap latih 32,760 uji 35,880 | XGBo  +8.471 Ligh  +6.628 CatB  +6.613 AdaB  +5.529 | AdaBoost (73%) | sisa ±13 mnt
+[2026-12-11 22:45:42]   [95/540] candle_1m h60 60:40   60K utama     latih 35,760 uji 23,880 | XGBo +18.128 Ligh  +8.037 CatB +13.866 AdaB  +3.598 | AdaBoost (100%) | sisa ±12 mnt
+[2026-12-11 22:45:50]   [96/540] candle_1m h60 60:40   60K uji_tetap latih 35,760 uji 35,880 | XGBo  +8.616 Ligh  +6.747 CatB  +5.892 AdaB  +7.728 | CatBoost (79%) | sisa ±12 mnt
+[2026-12-11 22:45:59]   [97/540] candle_1m h60 60:40   65K utama     latih 38,760 uji 25,880 | XGBo +16.013 Ligh  +8.891 CatB +12.477 AdaB  +2.277 | AdaBoost (100%) | sisa ±12 mnt
+[2026-12-11 22:46:07]   [98/540] candle_1m h60 60:40   65K uji_tetap latih 38,760 uji 35,880 | XGBo +10.701 Ligh  +6.605 CatB  +5.804 AdaB  +5.713 | AdaBoost (49%) | sisa ±12 mnt
+[2026-12-11 22:46:16]   [99/540] candle_1m h60 60:40   70K utama     latih 41,760 uji 27,880 | XGBo +12.998 Ligh  +7.523 CatB +11.629 AdaB  +1.599 | AdaBoost (100%) | sisa ±12 mnt
+[2026-12-11 22:46:25]   [100/540] candle_1m h60 60:40   70K uji_tetap latih 41,760 uji 35,880 | XGBo +12.266 Ligh  +8.018 CatB  +7.071 AdaB  +7.140 | CatBoost (50%) | sisa ±12 mnt
+[2026-12-11 22:46:34]   [101/540] candle_1m h60 60:40   75K utama     latih 44,760 uji 29,880 | XGBo +11.469 Ligh  +6.253 CatB  +8.550 AdaB  +3.952 | AdaBoost (96%) | sisa ±11 mnt
+[2026-12-11 22:46:43]   [102/540] candle_1m h60 60:40   75K uji_tetap latih 44,760 uji 35,880 | XGBo +11.491 Ligh  +7.667 CatB  +6.206 AdaB  +6.710 | CatBoost (66%) | sisa ±11 mnt
+[2026-12-11 22:46:52]   [103/540] candle_1m h60 60:40   80K utama     latih 47,760 uji 31,880 | XGBo  +9.890 Ligh  +5.669 CatB  +8.052 AdaB  +2.829 | AdaBoost (99%) | sisa ±11 mnt
+[2026-12-11 22:47:02]   [104/540] candle_1m h60 60:40   80K uji_tetap latih 47,760 uji 35,880 | XGBo +10.855 Ligh  +7.138 CatB  +7.237 AdaB  +7.416 | LightGBM (36%) | sisa ±11 mnt
+[2026-12-11 22:47:12]   [105/540] candle_1m h60 60:40   85K utama     latih 50,760 uji 33,880 | XGBo  +6.225 Ligh  +2.615 CatB  +4.998 AdaB  +2.253 | AdaBoost (62%) | sisa ±11 mnt
+[2026-12-11 22:47:22]   [106/540] candle_1m h60 60:40   85K uji_tetap latih 50,760 uji 35,880 | XGBo +10.423 Ligh  +6.616 CatB  +8.181 AdaB  +7.198 | LightGBM (70%) | sisa ±11 mnt
+[2026-12-11 22:47:32]   [107/540] candle_1m h60 60:40   90K utama     latih 53,760 uji 35,880 | XGBo +10.844 Ligh  +6.760 CatB  +7.271 AdaB  +6.035 | AdaBoost (64%) | sisa ±10 mnt
+[2026-12-11 22:47:42]   [108/540] candle_1m h60 60:40   90K uji_tetap latih 53,760 uji 35,880 | XGBo +10.844 Ligh  +6.760 CatB  +7.271 AdaB  +6.035 | AdaBoost (64%) | sisa ±10 mnt
+[2026-12-11 22:47:42] 
+[2026-12-11 22:47:42] ##### candle_5m h5 (harga close, 42 fitur, blok bootstrap 12 bar)
+[2026-12-11 22:47:44]   [109/540] candle_5m h5 80:20    5K utama     latih    760 uji    191 | XGBo +18.565 Ligh +25.571 CatB +13.431 AdaB +23.274 | CatBoost (90%) | sisa ±10 mnt
+[2026-12-11 22:47:45]   [110/540] candle_5m h5 80:20    5K uji_tetap latih    760 uji  3,591 | XGBo +19.202 Ligh +11.792 CatB  +8.808 AdaB  +5.136 | AdaBoost (100%) | sisa ±10 mnt
+[2026-12-11 22:47:47]   [111/540] candle_5m h5 80:20   10K utama     latih  1,560 uji    391 | XGBo +10.052 Ligh +10.527 CatB +10.625 AdaB +14.194 | XGBoost (47%) | sisa ±10 mnt
+[2026-12-11 22:47:48]   [112/540] candle_5m h5 80:20   10K uji_tetap latih  1,560 uji  3,591 | XGBo +14.349 Ligh +11.536 CatB  +7.478 AdaB  +5.965 | AdaBoost (97%) | sisa ±10 mnt
+[2026-12-11 22:47:50]   [113/540] candle_5m h5 80:20   15K utama     latih  2,360 uji    591 | XGBo +19.130 Ligh +19.788 CatB +15.790 AdaB +24.291 | CatBoost (92%) | sisa ±10 mnt
+[2026-12-11 22:47:52]   [114/540] candle_5m h5 80:20   15K uji_tetap latih  2,360 uji  3,591 | XGBo +14.169 Ligh +10.697 CatB  +5.473 AdaB +13.870 | CatBoost (100%) | sisa ±10 mnt
+[2026-12-11 22:47:53]   [115/540] candle_5m h5 80:20   20K utama     latih  3,160 uji    791 | XGBo +15.465 Ligh +13.788 CatB +11.845 AdaB +18.653 | CatBoost (87%) | sisa ±10 mnt
+[2026-12-11 22:47:55]   [116/540] candle_5m h5 80:20   20K uji_tetap latih  3,160 uji  3,591 | XGBo +13.020 Ligh  +8.137 CatB  +6.180 AdaB  +7.118 | CatBoost (82%) | sisa ±10 mnt
+[2026-12-11 22:47:57]   [117/540] candle_5m h5 80:20   25K utama     latih  3,960 uji    991 | XGBo +12.070 Ligh  +8.431 CatB  +8.362 AdaB  +9.994 | CatBoost (41%) | sisa ±10 mnt
+[2026-12-11 22:47:59]   [118/540] candle_5m h5 80:20   25K uji_tetap latih  3,960 uji  3,591 | XGBo +12.625 Ligh  +7.114 CatB  +5.855 AdaB +13.258 | CatBoost (96%) | sisa ±10 mnt
+[2026-12-11 22:48:01]   [119/540] candle_5m h5 80:20   30K utama     latih  4,760 uji  1,191 | XGBo  +7.698 Ligh  +5.752 CatB  +4.445 AdaB +12.238 | CatBoost (98%) | sisa ±10 mnt
+[2026-12-11 22:48:04]   [120/540] candle_5m h5 80:20   30K uji_tetap latih  4,760 uji  3,591 | XGBo +13.638 Ligh  +6.044 CatB  +4.782 AdaB +12.176 | CatBoost (97%) | sisa ±10 mnt
+[2026-12-11 22:48:06]   [121/540] candle_5m h5 80:20   35K utama     latih  5,560 uji  1,391 | XGBo +11.951 Ligh  +4.514 CatB  +3.535 AdaB  +6.480 | CatBoost (90%) | sisa ±10 mnt
+[2026-12-11 22:48:08]   [122/540] candle_5m h5 80:20   35K uji_tetap latih  5,560 uji  3,591 | XGBo +13.370 Ligh  +5.596 CatB  +4.150 AdaB  +7.661 | CatBoost (99%) | sisa ±10 mnt
+[2026-12-11 22:48:10]   [123/540] candle_5m h5 80:20   40K utama     latih  6,360 uji  1,591 | XGBo +15.386 Ligh  +9.519 CatB +10.092 AdaB  +4.983 | AdaBoost (99%) | sisa ±10 mnt
+[2026-12-11 22:48:13]   [124/540] candle_5m h5 80:20   40K uji_tetap latih  6,360 uji  3,591 | XGBo +10.261 Ligh  +5.460 CatB  +4.242 AdaB +15.623 | CatBoost (95%) | sisa ±10 mnt
+[2026-12-11 22:48:15]   [125/540] candle_5m h5 80:20   45K utama     latih  7,160 uji  1,791 | XGBo +16.876 Ligh  +8.504 CatB  +9.509 AdaB  +5.254 | AdaBoost (98%) | sisa ±10 mnt
+[2026-12-11 22:48:18]   [126/540] candle_5m h5 80:20   45K uji_tetap latih  7,160 uji  3,591 | XGBo +10.653 Ligh  +4.434 CatB  +3.548 AdaB +13.384 | CatBoost (91%) | sisa ±10 mnt
+[2026-12-11 22:48:21]   [127/540] candle_5m h5 80:20   50K utama     latih  7,960 uji  1,991 | XGBo +15.079 Ligh  +6.346 CatB  +8.189 AdaB  +2.669 | AdaBoost (100%) | sisa ±10 mnt
+[2026-12-11 22:48:23]   [128/540] candle_5m h5 80:20   50K uji_tetap latih  7,960 uji  3,591 | XGBo +10.735 Ligh  +5.349 CatB  +3.642 AdaB  +9.722 | CatBoost (100%) | sisa ±10 mnt
+[2026-12-11 22:48:26]   [129/540] candle_5m h5 80:20   55K utama     latih  8,760 uji  2,191 | XGBo +14.142 Ligh +10.504 CatB  +7.900 AdaB  +5.907 | AdaBoost (96%) | sisa ±10 mnt
+[2026-12-11 22:48:29]   [130/540] candle_5m h5 80:20   55K uji_tetap latih  8,760 uji  3,591 | XGBo +10.799 Ligh  +3.567 CatB  +3.767 AdaB +11.504 | LightGBM (61%) | sisa ±10 mnt
+[2026-12-11 22:48:32]   [131/540] candle_5m h5 80:20   60K utama     latih  9,560 uji  2,391 | XGBo +13.188 Ligh  +8.933 CatB  +8.507 AdaB  +6.855 | AdaBoost (92%) | sisa ±10 mnt
+[2026-12-11 22:48:35]   [132/540] candle_5m h5 80:20   60K uji_tetap latih  9,560 uji  3,591 | XGBo +11.829 Ligh  +3.582 CatB  +3.449 AdaB +18.345 | CatBoost (57%) | sisa ±10 mnt
+[2026-12-11 22:48:38]   [133/540] candle_5m h5 80:20   65K utama     latih 10,360 uji  2,591 | XGBo +12.035 Ligh  +7.534 CatB  +6.792 AdaB  +7.823 | CatBoost (76%) | sisa ±10 mnt
+[2026-12-11 22:48:41]   [134/540] candle_5m h5 80:20   65K uji_tetap latih 10,360 uji  3,591 | XGBo +11.014 Ligh  +3.810 CatB  +3.569 AdaB +14.340 | CatBoost (64%) | sisa ±10 mnt
+[2026-12-11 22:48:44]   [135/540] candle_5m h5 80:20   70K utama     latih 11,160 uji  2,791 | XGBo +10.462 Ligh  +5.935 CatB  +4.854 AdaB  +5.024 | CatBoost (55%) | sisa ±10 mnt
+[2026-12-11 22:48:47]   [136/540] candle_5m h5 80:20   70K uji_tetap latih 11,160 uji  3,591 | XGBo  +9.918 Ligh  +4.602 CatB  +3.638 AdaB +12.167 | CatBoost (94%) | sisa ±10 mnt
+[2026-12-11 22:48:50]   [137/540] candle_5m h5 80:20   75K utama     latih 11,960 uji  2,991 | XGBo  +9.558 Ligh  +6.249 CatB  +4.546 AdaB  +7.263 | CatBoost (98%) | sisa ±10 mnt
+[2026-12-11 22:48:53]   [138/540] candle_5m h5 80:20   75K uji_tetap latih 11,960 uji  3,591 | XGBo  +9.901 Ligh  +3.665 CatB  +3.622 AdaB +13.883 | CatBoost (53%) | sisa ±10 mnt
+[2026-12-11 22:48:57]   [139/540] candle_5m h5 80:20   80K utama     latih 12,760 uji  3,191 | XGBo +11.098 Ligh  +4.710 CatB  +3.738 AdaB +10.729 | CatBoost (90%) | sisa ±10 mnt
+[2026-12-11 22:49:00]   [140/540] candle_5m h5 80:20   80K uji_tetap latih 12,760 uji  3,591 | XGBo  +8.557 Ligh  +3.389 CatB  +3.206 AdaB +11.902 | CatBoost (63%) | sisa ±10 mnt
+[2026-12-11 22:49:03]   [141/540] candle_5m h5 80:20   85K utama     latih 13,560 uji  3,391 | XGBo  +8.562 Ligh  +3.586 CatB  +2.776 AdaB  +9.562 | CatBoost (88%) | sisa ±10 mnt
+[2026-12-11 22:49:07]   [142/540] candle_5m h5 80:20   85K uji_tetap latih 13,560 uji  3,591 | XGBo +10.518 Ligh  +3.950 CatB  +3.021 AdaB  +7.734 | CatBoost (94%) | sisa ±10 mnt
+[2026-12-11 22:49:10]   [143/540] candle_5m h5 80:20   90K utama     latih 14,360 uji  3,591 | XGBo +10.364 Ligh  +3.738 CatB  +2.597 AdaB +18.448 | CatBoost (96%) | sisa ±10 mnt
+[2026-12-11 22:49:14]   [144/540] candle_5m h5 80:20   90K uji_tetap latih 14,360 uji  3,591 | XGBo +10.364 Ligh  +3.738 CatB  +2.597 AdaB +18.448 | CatBoost (96%) | sisa ±10 mnt
+[2026-12-11 22:49:15]   [145/540] candle_5m h5 70:30    5K utama     latih    665 uji    286 | XGBo +14.493 Ligh +22.530 CatB  +9.606 AdaB +15.748 | CatBoost (88%) | sisa ±10 mnt
+[2026-12-11 22:49:17]   [146/540] candle_5m h5 70:30    5K uji_tetap latih    665 uji  5,386 | XGBo +20.621 Ligh +17.659 CatB  +9.567 AdaB +12.565 | CatBoost (98%) | sisa ±10 mnt
+[2026-12-11 22:49:18]   [147/540] candle_5m h5 70:30   10K utama     latih  1,365 uji    586 | XGBo +15.689 Ligh +19.338 CatB  +9.264 AdaB +10.190 | CatBoost (70%) | sisa ±10 mnt
+[2026-12-11 22:49:20]   [148/540] candle_5m h5 70:30   10K uji_tetap latih  1,365 uji  5,386 | XGBo +14.447 Ligh +14.068 CatB  +7.036 AdaB  +9.542 | CatBoost (99%) | sisa ±10 mnt
+[2026-12-11 22:49:21]   [149/540] candle_5m h5 70:30   15K utama     latih  2,065 uji    886 | XGBo +11.688 Ligh +14.900 CatB  +8.106 AdaB +21.002 | CatBoost (99%) | sisa ±10 mnt
+[2026-12-11 22:49:23]   [150/540] candle_5m h5 70:30   15K uji_tetap latih  2,065 uji  5,386 | XGBo +15.335 Ligh +12.109 CatB  +7.365 AdaB +12.961 | CatBoost (100%) | sisa ±10 mnt
+[2026-12-11 22:49:25]   [151/540] candle_5m h5 70:30   20K utama     latih  2,765 uji  1,186 | XGBo +19.269 Ligh +17.257 CatB +14.061 AdaB +16.530 | CatBoost (86%) | sisa ±10 mnt
+[2026-12-11 22:49:27]   [152/540] candle_5m h5 70:30   20K uji_tetap latih  2,765 uji  5,386 | XGBo +14.489 Ligh  +9.710 CatB  +6.442 AdaB  +7.950 | CatBoost (94%) | sisa ±10 mnt
+[2026-12-11 22:49:28]   [153/540] candle_5m h5 70:30   25K utama     latih  3,465 uji  1,486 | XGBo +12.824 Ligh +12.945 CatB  +9.793 AdaB +10.017 | CatBoost (53%) | sisa ±10 mnt
+[2026-12-11 22:49:30]   [154/540] candle_5m h5 70:30   25K uji_tetap latih  3,465 uji  5,386 | XGBo +14.985 Ligh  +7.891 CatB  +5.854 AdaB  +9.058 | CatBoost (100%) | sisa ±10 mnt
+[2026-12-11 22:49:32]   [155/540] candle_5m h5 70:30   30K utama     latih  4,165 uji  1,786 | XGBo  +8.672 Ligh  +7.759 CatB  +6.540 AdaB +12.968 | CatBoost (92%) | sisa ±10 mnt
+[2026-12-11 22:49:34]   [156/540] candle_5m h5 70:30   30K uji_tetap latih  4,165 uji  5,386 | XGBo +10.853 Ligh  +7.525 CatB  +5.057 AdaB  +5.213 | CatBoost (57%) | sisa ±10 mnt
+[2026-12-11 22:49:37]   [157/540] candle_5m h5 70:30   35K utama     latih  4,865 uji  2,086 | XGBo  +8.434 Ligh  +4.349 CatB  +4.784 AdaB  +6.586 | LightGBM (72%) | sisa ±10 mnt
+[2026-12-11 22:49:39]   [158/540] candle_5m h5 70:30   35K uji_tetap latih  4,865 uji  5,386 | XGBo +11.136 Ligh  +6.773 CatB  +4.878 AdaB  +8.232 | CatBoost (100%) | sisa ±10 mnt
+[2026-12-11 22:49:41]   [159/540] candle_5m h5 70:30   40K utama     latih  5,565 uji  2,386 | XGBo +12.270 Ligh  +5.912 CatB  +5.165 AdaB  +6.787 | CatBoost (83%) | sisa ±10 mnt
+[2026-12-11 22:49:43]   [160/540] candle_5m h5 70:30   40K uji_tetap latih  5,565 uji  5,386 | XGBo +11.332 Ligh  +6.097 CatB  +4.628 AdaB  +5.695 | CatBoost (81%) | sisa ±10 mnt
+[2026-12-11 22:49:46]   [161/540] candle_5m h5 70:30   45K utama     latih  6,265 uji  2,686 | XGBo +14.804 Ligh +13.112 CatB +10.228 AdaB  +6.220 | AdaBoost (100%) | sisa ±10 mnt
+[2026-12-11 22:49:48]   [162/540] candle_5m h5 70:30   45K uji_tetap latih  6,265 uji  5,386 | XGBo  +9.346 Ligh  +5.421 CatB  +3.867 AdaB  +3.448 | AdaBoost (75%) | sisa ±10 mnt
+[2026-12-11 22:49:50]   [163/540] candle_5m h5 70:30   50K utama     latih  6,965 uji  2,986 | XGBo +13.892 Ligh  +8.407 CatB  +9.108 AdaB  +8.476 | LightGBM (47%) | sisa ±10 mnt
+[2026-12-11 22:49:53]   [164/540] candle_5m h5 70:30   50K uji_tetap latih  6,965 uji  5,386 | XGBo +12.059 Ligh  +3.683 CatB  +3.601 AdaB  +8.664 | CatBoost (55%) | sisa ±10 mnt
+[2026-12-11 22:49:56]   [165/540] candle_5m h5 70:30   55K utama     latih  7,665 uji  3,286 | XGBo +16.978 Ligh +12.858 CatB +10.930 AdaB  +6.276 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 22:49:58]   [166/540] candle_5m h5 70:30   55K uji_tetap latih  7,665 uji  5,386 | XGBo  +9.884 Ligh  +4.636 CatB  +3.499 AdaB  +7.614 | CatBoost (99%) | sisa ±9 mnt
+[2026-12-11 22:50:01]   [167/540] candle_5m h5 70:30   60K utama     latih  8,365 uji  3,586 | XGBo +12.156 Ligh  +8.208 CatB  +7.333 AdaB  +5.370 | AdaBoost (99%) | sisa ±9 mnt
+[2026-12-11 22:50:03]   [168/540] candle_5m h5 70:30   60K uji_tetap latih  8,365 uji  5,386 | XGBo  +8.781 Ligh  +4.577 CatB  +3.807 AdaB  +6.383 | CatBoost (89%) | sisa ±9 mnt
+[2026-12-11 22:50:06]   [169/540] candle_5m h5 70:30   65K utama     latih  9,065 uji  3,886 | XGBo +13.721 Ligh  +9.654 CatB  +7.623 AdaB  +9.094 | CatBoost (96%) | sisa ±9 mnt
+[2026-12-11 22:50:09]   [170/540] candle_5m h5 70:30   65K uji_tetap latih  9,065 uji  5,386 | XGBo  +9.013 Ligh  +4.908 CatB  +3.177 AdaB +14.327 | CatBoost (100%) | sisa ±9 mnt
+[2026-12-11 22:50:12]   [171/540] candle_5m h5 70:30   70K utama     latih  9,765 uji  4,186 | XGBo +12.355 Ligh  +7.613 CatB  +6.753 AdaB  +5.423 | AdaBoost (94%) | sisa ±9 mnt
+[2026-12-11 22:50:15]   [172/540] candle_5m h5 70:30   70K uji_tetap latih  9,765 uji  5,386 | XGBo  +9.448 Ligh  +4.478 CatB  +3.152 AdaB  +5.145 | CatBoost (99%) | sisa ±9 mnt
+[2026-12-11 22:50:18]   [173/540] candle_5m h5 70:30   75K utama     latih 10,465 uji  4,486 | XGBo +11.498 Ligh  +7.140 CatB  +5.401 AdaB  +6.307 | CatBoost (89%) | sisa ±9 mnt
+[2026-12-11 22:50:21]   [174/540] candle_5m h5 70:30   75K uji_tetap latih 10,465 uji  5,386 | XGBo  +8.418 Ligh  +4.801 CatB  +2.626 AdaB +13.867 | CatBoost (100%) | sisa ±9 mnt
+[2026-12-11 22:50:24]   [175/540] candle_5m h5 70:30   80K utama     latih 11,165 uji  4,786 | XGBo +10.700 Ligh  +5.073 CatB  +4.954 AdaB  +6.277 | CatBoost (57%) | sisa ±9 mnt
+[2026-12-11 22:50:27]   [176/540] candle_5m h5 70:30   80K uji_tetap latih 11,165 uji  5,386 | XGBo  +9.918 Ligh  +2.913 CatB  +2.680 AdaB +12.601 | CatBoost (66%) | sisa ±9 mnt
+[2026-12-11 22:50:30]   [177/540] candle_5m h5 70:30   85K utama     latih 11,865 uji  5,086 | XGBo  +7.858 Ligh  +4.722 CatB  +4.032 AdaB  +4.944 | CatBoost (83%) | sisa ±9 mnt
+[2026-12-11 22:50:33]   [178/540] candle_5m h5 70:30   85K uji_tetap latih 11,865 uji  5,386 | XGBo  +8.553 Ligh  +4.147 CatB  +3.164 AdaB  +7.603 | CatBoost (97%) | sisa ±9 mnt
+[2026-12-11 22:50:37]   [179/540] candle_5m h5 70:30   90K utama     latih 12,565 uji  5,386 | XGBo  +9.920 Ligh  +3.794 CatB  +3.113 AdaB +11.266 | CatBoost (86%) | sisa ±9 mnt
+[2026-12-11 22:50:40]   [180/540] candle_5m h5 70:30   90K uji_tetap latih 12,565 uji  5,386 | XGBo  +9.920 Ligh  +3.794 CatB  +3.113 AdaB +11.266 | CatBoost (86%) | sisa ±9 mnt
+[2026-12-11 22:50:41]   [181/540] candle_5m h5 60:40    5K utama     latih    570 uji    381 | XGBo +19.632 Ligh +23.271 CatB +13.051 AdaB +18.635 | CatBoost (93%) | sisa ±9 mnt
+[2026-12-11 22:50:43]   [182/540] candle_5m h5 60:40    5K uji_tetap latih    570 uji  7,181 | XGBo +17.305 Ligh +17.514 CatB  +8.782 AdaB +22.467 | CatBoost (100%) | sisa ±9 mnt
+[2026-12-11 22:50:44]   [183/540] candle_5m h5 60:40   10K utama     latih  1,170 uji    781 | XGBo +14.096 Ligh +17.321 CatB  +8.356 AdaB +15.773 | CatBoost (100%) | sisa ±9 mnt
+[2026-12-11 22:50:46]   [184/540] candle_5m h5 60:40   10K uji_tetap latih  1,170 uji  7,181 | XGBo +15.752 Ligh +14.782 CatB  +7.133 AdaB  +5.673 | AdaBoost (99%) | sisa ±9 mnt
+[2026-12-11 22:50:47]   [185/540] candle_5m h5 60:40   15K utama     latih  1,770 uji  1,181 | XGBo +14.436 Ligh +14.493 CatB  +9.134 AdaB +18.311 | CatBoost (100%) | sisa ±9 mnt
+[2026-12-11 22:50:49]   [186/540] candle_5m h5 60:40   15K uji_tetap latih  1,770 uji  7,181 | XGBo +12.363 Ligh +12.374 CatB  +6.322 AdaB  +5.347 | AdaBoost (95%) | sisa ±9 mnt
+[2026-12-11 22:50:51]   [187/540] candle_5m h5 60:40   20K utama     latih  2,370 uji  1,581 | XGBo +18.268 Ligh +17.911 CatB +13.941 AdaB +20.915 | CatBoost (100%) | sisa ±9 mnt
+[2026-12-11 22:50:53]   [188/540] candle_5m h5 60:40   20K uji_tetap latih  2,370 uji  7,181 | XGBo +11.841 Ligh +11.298 CatB  +5.745 AdaB  +9.953 | CatBoost (100%) | sisa ±9 mnt
+[2026-12-11 22:50:55]   [189/540] candle_5m h5 60:40   25K utama     latih  2,970 uji  1,981 | XGBo +12.706 Ligh +12.775 CatB +11.262 AdaB +18.774 | CatBoost (84%) | sisa ±9 mnt
+[2026-12-11 22:50:57]   [190/540] candle_5m h5 60:40   25K uji_tetap latih  2,970 uji  7,181 | XGBo +12.628 Ligh +10.511 CatB  +5.621 AdaB  +2.586 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 22:50:59]   [191/540] candle_5m h5 60:40   30K utama     latih  3,570 uji  2,381 | XGBo +10.848 Ligh  +9.460 CatB  +7.575 AdaB +10.580 | CatBoost (99%) | sisa ±9 mnt
+[2026-12-11 22:51:01]   [192/540] candle_5m h5 60:40   30K uji_tetap latih  3,570 uji  7,181 | XGBo +11.806 Ligh  +9.803 CatB  +5.771 AdaB  +7.742 | CatBoost (100%) | sisa ±9 mnt
+[2026-12-11 22:51:04]   [193/540] candle_5m h5 60:40   35K utama     latih  4,170 uji  2,781 | XGBo  +8.860 Ligh  +6.630 CatB  +5.562 AdaB  +9.914 | CatBoost (95%) | sisa ±9 mnt
+[2026-12-11 22:51:06]   [194/540] candle_5m h5 60:40   35K uji_tetap latih  4,170 uji  7,181 | XGBo +11.867 Ligh  +9.749 CatB  +5.356 AdaB  +7.523 | CatBoost (100%) | sisa ±9 mnt
+[2026-12-11 22:51:08]   [195/540] candle_5m h5 60:40   40K utama     latih  4,770 uji  3,181 | XGBo +10.963 Ligh  +6.599 CatB  +6.723 AdaB  +8.191 | LightGBM (56%) | sisa ±9 mnt
+[2026-12-11 22:51:15]   [196/540] candle_5m h5 60:40   40K uji_tetap latih  4,770 uji  7,181 | XGBo +10.372 Ligh  +6.408 CatB  +4.666 AdaB +12.798 | CatBoost (100%) | sisa ±9 mnt
+[2026-12-11 23:06:15]   [197/540] candle_5m h5 60:40   45K utama     latih  5,370 uji  3,581 | XGBo +16.425 Ligh  +8.319 CatB  +9.853 AdaB +10.229 | LightGBM (90%) | sisa ±17 mnt
+[2026-12-11 23:06:18]   [198/540] candle_5m h5 60:40   45K uji_tetap latih  5,370 uji  7,181 | XGBo  +9.908 Ligh  +6.663 CatB  +4.839 AdaB  +2.154 | AdaBoost (100%) | sisa ±17 mnt
+[2026-12-11 23:06:20]   [199/540] candle_5m h5 60:40   50K utama     latih  5,970 uji  3,981 | XGBo +15.460 Ligh  +9.501 CatB  +8.102 AdaB +13.968 | CatBoost (86%) | sisa ±17 mnt
+[2026-12-11 23:06:22]   [200/540] candle_5m h5 60:40   50K uji_tetap latih  5,970 uji  7,181 | XGBo  +9.374 Ligh  +6.978 CatB  +4.628 AdaB  +6.172 | CatBoost (100%) | sisa ±17 mnt
+[2026-12-11 23:06:24]   [201/540] candle_5m h5 60:40   55K utama     latih  6,570 uji  4,381 | XGBo +12.790 Ligh +10.699 CatB  +8.693 AdaB  +6.995 | AdaBoost (97%) | sisa ±17 mnt
+[2026-12-11 23:06:27]   [202/540] candle_5m h5 60:40   55K uji_tetap latih  6,570 uji  7,181 | XGBo +10.243 Ligh  +6.294 CatB  +4.453 AdaB  +5.648 | CatBoost (98%) | sisa ±17 mnt
+[2026-12-11 23:06:29]   [203/540] candle_5m h5 60:40   60K utama     latih  7,170 uji  4,781 | XGBo +15.201 Ligh +10.235 CatB  +8.978 AdaB  +8.797 | AdaBoost (58%) | sisa ±17 mnt
+[2026-12-11 23:06:31]   [204/540] candle_5m h5 60:40   60K uji_tetap latih  7,170 uji  7,181 | XGBo +11.023 Ligh  +6.130 CatB  +4.295 AdaB  +3.700 | AdaBoost (86%) | sisa ±17 mnt
+[2026-12-11 23:06:33]   [205/540] candle_5m h5 60:40   65K utama     latih  7,770 uji  5,181 | XGBo +18.097 Ligh +11.220 CatB  +9.064 AdaB  +4.996 | AdaBoost (100%) | sisa ±17 mnt
+[2026-12-11 23:06:36]   [206/540] candle_5m h5 60:40   65K uji_tetap latih  7,770 uji  7,181 | XGBo  +8.951 Ligh  +5.815 CatB  +4.368 AdaB  +4.672 | CatBoost (73%) | sisa ±17 mnt
+[2026-12-11 23:06:38]   [207/540] candle_5m h5 60:40   70K utama     latih  8,370 uji  5,581 | XGBo +11.661 Ligh  +8.269 CatB  +6.305 AdaB  +3.473 | AdaBoost (100%) | sisa ±17 mnt
+[2026-12-11 23:06:41]   [208/540] candle_5m h5 60:40   70K uji_tetap latih  8,370 uji  7,181 | XGBo  +8.889 Ligh  +5.747 CatB  +3.964 AdaB  +6.931 | CatBoost (100%) | sisa ±17 mnt
+[2026-12-11 23:06:43]   [209/540] candle_5m h5 60:40   75K utama     latih  8,970 uji  5,981 | XGBo +10.422 Ligh  +8.634 CatB  +6.014 AdaB  +7.256 | CatBoost (98%) | sisa ±17 mnt
+[2026-12-11 23:06:46]   [210/540] candle_5m h5 60:40   75K uji_tetap latih  8,970 uji  7,181 | XGBo  +8.730 Ligh  +5.751 CatB  +3.904 AdaB  +2.672 | AdaBoost (98%) | sisa ±17 mnt
+[2026-12-11 23:06:49]   [211/540] candle_5m h5 60:40   80K utama     latih  9,570 uji  6,381 | XGBo +11.288 Ligh  +7.532 CatB  +6.220 AdaB  +5.308 | AdaBoost (92%) | sisa ±16 mnt
+[2026-12-11 23:06:51]   [212/540] candle_5m h5 60:40   80K uji_tetap latih  9,570 uji  7,181 | XGBo  +9.863 Ligh  +5.825 CatB  +3.855 AdaB  +3.752 | AdaBoost (56%) | sisa ±16 mnt
+[2026-12-11 23:06:55]   [213/540] candle_5m h5 60:40   85K utama     latih 10,170 uji  6,781 | XGBo +10.046 Ligh  +6.157 CatB  +4.091 AdaB  +7.845 | CatBoost (100%) | sisa ±16 mnt
+[2026-12-11 23:06:57]   [214/540] candle_5m h5 60:40   85K uji_tetap latih 10,170 uji  7,181 | XGBo  +9.109 Ligh  +5.339 CatB  +4.325 AdaB  +3.802 | AdaBoost (79%) | sisa ±16 mnt
+[2026-12-11 23:07:00]   [215/540] candle_5m h5 60:40   90K utama     latih 10,770 uji  7,181 | XGBo  +8.082 Ligh  +4.521 CatB  +3.921 AdaB  +3.531 | AdaBoost (74%) | sisa ±16 mnt
+[2026-12-11 23:07:03]   [216/540] candle_5m h5 60:40   90K uji_tetap latih 10,770 uji  7,181 | XGBo  +8.082 Ligh  +4.521 CatB  +3.921 AdaB  +3.531 | AdaBoost (74%) | sisa ±16 mnt
+[2026-12-11 23:07:03] 
+[2026-12-11 23:07:03] ##### candle_5m h15 (harga close, 42 fitur, blok bootstrap 12 bar)
+[2026-12-11 23:07:04]   [217/540] candle_5m h15 80:20    5K utama     latih    757 uji    190 | XGBo  +7.436 Ligh +14.439 CatB  +5.934 AdaB  +8.908 | CatBoost (60%) | sisa ±16 mnt
+[2026-12-11 23:07:06]   [218/540] candle_5m h15 80:20    5K uji_tetap latih    757 uji  3,590 | XGBo +38.309 Ligh +19.531 CatB +25.134 AdaB +12.862 | AdaBoost (100%) | sisa ±16 mnt
+[2026-12-11 23:07:07]   [219/540] candle_5m h15 80:20   10K utama     latih  1,557 uji    390 | XGBo +10.776 Ligh  +9.485 CatB  +8.454 AdaB  +8.884 | CatBoost (37%) | sisa ±16 mnt
+[2026-12-11 23:07:09]   [220/540] candle_5m h15 80:20   10K uji_tetap latih  1,557 uji  3,590 | XGBo +23.398 Ligh +14.269 CatB +11.505 AdaB  +6.129 | AdaBoost (100%) | sisa ±16 mnt
+[2026-12-11 23:07:10]   [221/540] candle_5m h15 80:20   15K utama     latih  2,357 uji    590 | XGBo +30.562 Ligh +25.123 CatB +18.686 AdaB +10.442 | AdaBoost (98%) | sisa ±16 mnt
+[2026-12-11 23:07:12]   [222/540] candle_5m h15 80:20   15K uji_tetap latih  2,357 uji  3,590 | XGBo +16.564 Ligh +12.341 CatB  +8.056 AdaB  +8.103 | CatBoost (50%) | sisa ±16 mnt
+[2026-12-11 23:07:14]   [223/540] candle_5m h15 80:20   20K utama     latih  3,157 uji    790 | XGBo +20.052 Ligh +18.948 CatB +15.284 AdaB  +6.398 | AdaBoost (100%) | sisa ±16 mnt
+[2026-12-11 23:07:24]   [224/540] candle_5m h15 80:20   20K uji_tetap latih  3,157 uji  3,590 | XGBo +21.140 Ligh +13.103 CatB  +8.840 AdaB  +5.815 | AdaBoost (100%) | sisa ±16 mnt
+[2026-12-11 23:22:30]   [225/540] candle_5m h15 80:20   25K utama     latih  3,957 uji    990 | XGBo +10.566 Ligh  +8.420 CatB  +6.168 AdaB +12.409 | CatBoost (96%) | sisa ±23 mnt
+[2026-12-11 23:22:32]   [226/540] candle_5m h15 80:20   25K uji_tetap latih  3,957 uji  3,590 | XGBo +20.853 Ligh  +9.807 CatB  +8.482 AdaB  +8.241 | AdaBoost (56%) | sisa ±23 mnt
+[2026-12-11 23:22:34]   [227/540] candle_5m h15 80:20   30K utama     latih  4,757 uji  1,190 | XGBo +18.079 Ligh  +8.281 CatB  +7.962 AdaB  +9.464 | CatBoost (49%) | sisa ±23 mnt
+[2026-12-11 23:22:36]   [228/540] candle_5m h15 80:20   30K uji_tetap latih  4,757 uji  3,590 | XGBo +15.654 Ligh  +8.839 CatB  +6.350 AdaB  +8.964 | CatBoost (98%) | sisa ±23 mnt
+[2026-12-11 23:22:38]   [229/540] candle_5m h15 80:20   35K utama     latih  5,557 uji  1,390 | XGBo +17.579 Ligh  +8.759 CatB  +9.272 AdaB  +6.788 | AdaBoost (88%) | sisa ±23 mnt
+[2026-12-11 23:22:40]   [230/540] candle_5m h15 80:20   35K uji_tetap latih  5,557 uji  3,590 | XGBo +15.613 Ligh  +8.790 CatB  +5.765 AdaB  +8.302 | CatBoost (98%) | sisa ±23 mnt
+[2026-12-11 23:22:42]   [231/540] candle_5m h15 80:20   40K utama     latih  6,357 uji  1,590 | XGBo +13.288 Ligh  +7.568 CatB  +9.109 AdaB  +3.851 | AdaBoost (98%) | sisa ±23 mnt
+[2026-12-11 23:22:45]   [232/540] candle_5m h15 80:20   40K uji_tetap latih  6,357 uji  3,590 | XGBo +15.395 Ligh  +5.903 CatB  +4.694 AdaB +10.122 | CatBoost (90%) | sisa ±23 mnt
+[2026-12-11 23:22:47]   [233/540] candle_5m h15 80:20   45K utama     latih  7,157 uji  1,790 | XGBo +19.074 Ligh  +9.453 CatB +12.250 AdaB  +2.634 | AdaBoost (100%) | sisa ±23 mnt
+[2026-12-11 23:22:49]   [234/540] candle_5m h15 80:20   45K uji_tetap latih  7,157 uji  3,590 | XGBo +10.820 Ligh  +4.936 CatB  +3.231 AdaB  +8.354 | CatBoost (97%) | sisa ±23 mnt
+[2026-12-11 23:22:52]   [235/540] candle_5m h15 80:20   50K utama     latih  7,957 uji  1,990 | XGBo +18.225 Ligh  +7.826 CatB  +9.291 AdaB  +5.949 | AdaBoost (89%) | sisa ±23 mnt
+[2026-12-11 23:22:55]   [236/540] candle_5m h15 80:20   50K uji_tetap latih  7,957 uji  3,590 | XGBo +13.256 Ligh  +5.847 CatB  +3.624 AdaB +11.657 | CatBoost (98%) | sisa ±23 mnt
+[2026-12-11 23:22:57]   [237/540] candle_5m h15 80:20   55K utama     latih  8,757 uji  2,190 | XGBo  +9.626 Ligh  +6.285 CatB  +5.401 AdaB  +5.245 | AdaBoost (51%) | sisa ±22 mnt
+[2026-12-11 23:23:00]   [238/540] candle_5m h15 80:20   55K uji_tetap latih  8,757 uji  3,590 | XGBo +12.037 Ligh  +4.082 CatB  +2.368 AdaB  +7.358 | CatBoost (100%) | sisa ±22 mnt
+[2026-12-11 23:23:03]   [239/540] candle_5m h15 80:20   60K utama     latih  9,557 uji  2,390 | XGBo +10.565 Ligh  +7.612 CatB  +5.332 AdaB  +5.299 | AdaBoost (52%) | sisa ±22 mnt
+[2026-12-11 23:23:05]   [240/540] candle_5m h15 80:20   60K uji_tetap latih  9,557 uji  3,590 | XGBo +13.044 Ligh  +3.543 CatB  +3.974 AdaB  +6.926 | LightGBM (72%) | sisa ±22 mnt
+[2026-12-11 23:23:08]   [241/540] candle_5m h15 80:20   65K utama     latih 10,357 uji  2,590 | XGBo +10.859 Ligh  +3.048 CatB  +3.658 AdaB  +6.363 | LightGBM (82%) | sisa ±22 mnt
+[2026-12-11 23:23:11]   [242/540] candle_5m h15 80:20   65K uji_tetap latih 10,357 uji  3,590 | XGBo +10.794 Ligh  +3.536 CatB  +3.067 AdaB  +7.856 | CatBoost (76%) | sisa ±22 mnt
+[2026-12-11 23:23:14]   [243/540] candle_5m h15 80:20   70K utama     latih 11,157 uji  2,790 | XGBo +10.852 Ligh  +4.698 CatB  +4.444 AdaB  +3.833 | AdaBoost (64%) | sisa ±22 mnt
+[2026-12-11 23:25:11]   [244/540] candle_5m h15 80:20   70K uji_tetap latih 11,157 uji  3,590 | XGBo +10.328 Ligh  +4.699 CatB  +2.358 AdaB  +5.431 | CatBoost (100%) | sisa ±22 mnt
+[2026-12-11 23:25:14]   [245/540] candle_5m h15 80:20   75K utama     latih 11,957 uji  2,990 | XGBo +12.137 Ligh  +5.087 CatB  +3.996 AdaB  +2.899 | AdaBoost (81%) | sisa ±22 mnt
+[2026-12-11 23:25:18]   [246/540] candle_5m h15 80:20   75K uji_tetap latih 11,957 uji  3,590 | XGBo  +9.433 Ligh  +2.818 CatB  +3.124 AdaB  +5.577 | LightGBM (66%) | sisa ±22 mnt
+[2026-12-11 23:25:21]   [247/540] candle_5m h15 80:20   80K utama     latih 12,757 uji  3,190 | XGBo  +9.464 Ligh  +3.989 CatB  +3.749 AdaB  +3.624 | AdaBoost (50%) | sisa ±22 mnt
+[2026-12-11 23:25:24]   [248/540] candle_5m h15 80:20   80K uji_tetap latih 12,757 uji  3,590 | XGBo +10.611 Ligh  +3.329 CatB  +2.864 AdaB  +5.116 | CatBoost (71%) | sisa ±22 mnt
+[2026-12-11 23:25:28]   [249/540] candle_5m h15 80:20   85K utama     latih 13,557 uji  3,390 | XGBo  +7.201 Ligh  +1.970 CatB  +1.110 AdaB  +5.772 | CatBoost (92%) | sisa ±21 mnt
+[2026-12-11 23:25:32]   [250/540] candle_5m h15 80:20   85K uji_tetap latih 13,557 uji  3,590 | XGBo  +9.114 Ligh  +3.530 CatB  +3.152 AdaB  +4.856 | CatBoost (68%) | sisa ±21 mnt
+[2026-12-11 23:25:35]   [251/540] candle_5m h15 80:20   90K utama     latih 14,357 uji  3,590 | XGBo  +9.385 Ligh  +3.864 CatB  +2.705 AdaB  +8.158 | CatBoost (93%) | sisa ±21 mnt
+[2026-12-11 23:25:39]   [252/540] candle_5m h15 80:20   90K uji_tetap latih 14,357 uji  3,590 | XGBo  +9.385 Ligh  +3.864 CatB  +2.705 AdaB  +8.158 | CatBoost (93%) | sisa ±21 mnt
+[2026-12-11 23:25:40]   [253/540] candle_5m h15 70:30    5K utama     latih    662 uji    285 | XGBo +13.127 Ligh +18.516 CatB  +5.327 AdaB  +7.865 | CatBoost (80%) | sisa ±21 mnt
+[2026-12-11 23:25:42]   [254/540] candle_5m h15 70:30    5K uji_tetap latih    662 uji  5,385 | XGBo +23.197 Ligh +21.829 CatB +10.213 AdaB +15.910 | CatBoost (100%) | sisa ±21 mnt
+[2026-12-11 23:25:44]   [255/540] candle_5m h15 70:30   10K utama     latih  1,362 uji    585 | XGBo +32.739 Ligh +21.977 CatB +11.855 AdaB +10.176 | AdaBoost (78%) | sisa ±21 mnt
+[2026-12-11 23:25:45]   [256/540] candle_5m h15 70:30   10K uji_tetap latih  1,362 uji  5,385 | XGBo +23.696 Ligh +21.276 CatB  +8.652 AdaB  +9.036 | CatBoost (63%) | sisa ±21 mnt
+[2026-12-11 23:25:47]   [257/540] candle_5m h15 70:30   15K utama     latih  2,062 uji    885 | XGBo +19.835 Ligh +20.532 CatB +16.659 AdaB +15.267 | AdaBoost (64%) | sisa ±21 mnt
+[2026-12-11 23:25:49]   [258/540] candle_5m h15 70:30   15K uji_tetap latih  2,062 uji  5,385 | XGBo +21.175 Ligh +13.664 CatB  +8.569 AdaB  +7.711 | AdaBoost (81%) | sisa ±21 mnt
+[2026-12-11 23:25:51]   [259/540] candle_5m h15 70:30   20K utama     latih  2,762 uji  1,185 | XGBo +23.474 Ligh +16.159 CatB +12.770 AdaB  +9.742 | AdaBoost (90%) | sisa ±21 mnt
+[2026-12-11 23:25:52]   [260/540] candle_5m h15 70:30   20K uji_tetap latih  2,762 uji  5,385 | XGBo +21.772 Ligh +12.980 CatB  +8.062 AdaB  +5.212 | AdaBoost (100%) | sisa ±21 mnt
+[2026-12-11 23:25:54]   [261/540] candle_5m h15 70:30   25K utama     latih  3,462 uji  1,485 | XGBo +12.620 Ligh +12.844 CatB  +8.929 AdaB  +6.464 | AdaBoost (93%) | sisa ±21 mnt
+[2026-12-11 23:25:57]   [262/540] candle_5m h15 70:30   25K uji_tetap latih  3,462 uji  5,385 | XGBo +21.174 Ligh +11.147 CatB  +7.142 AdaB  +5.443 | AdaBoost (97%) | sisa ±21 mnt
+[2026-12-11 23:25:59]   [263/540] candle_5m h15 70:30   30K utama     latih  4,162 uji  1,785 | XGBo +12.978 Ligh  +9.145 CatB  +7.615 AdaB  +5.995 | AdaBoost (89%) | sisa ±21 mnt
+[2026-12-11 23:26:02]   [264/540] candle_5m h15 70:30   30K uji_tetap latih  4,162 uji  5,385 | XGBo +17.915 Ligh  +8.537 CatB  +5.810 AdaB +10.382 | CatBoost (100%) | sisa ±20 mnt
+[2026-12-11 23:26:05]   [265/540] candle_5m h15 70:30   35K utama     latih  4,862 uji  2,085 | XGBo +19.689 Ligh  +8.543 CatB +11.349 AdaB  +8.950 | LightGBM (63%) | sisa ±20 mnt
+[2026-12-11 23:26:07]   [266/540] candle_5m h15 70:30   35K uji_tetap latih  4,862 uji  5,385 | XGBo +18.662 Ligh  +8.060 CatB  +5.935 AdaB +15.145 | CatBoost (100%) | sisa ±20 mnt
+[2026-12-11 23:26:09]   [267/540] candle_5m h15 70:30   40K utama     latih  5,562 uji  2,385 | XGBo +14.419 Ligh  +7.880 CatB  +8.454 AdaB  +4.915 | AdaBoost (99%) | sisa ±20 mnt
+[2026-12-11 23:26:12]   [268/540] candle_5m h15 70:30   40K uji_tetap latih  5,562 uji  5,385 | XGBo +16.398 Ligh  +8.394 CatB  +5.463 AdaB +11.634 | CatBoost (100%) | sisa ±20 mnt
+[2026-12-11 23:26:14]   [269/540] candle_5m h15 70:30   45K utama     latih  6,262 uji  2,685 | XGBo +18.843 Ligh +10.787 CatB +10.642 AdaB  +3.011 | AdaBoost (100%) | sisa ±20 mnt
+[2026-12-11 23:26:17]   [270/540] candle_5m h15 70:30   45K uji_tetap latih  6,262 uji  5,385 | XGBo +16.570 Ligh  +6.919 CatB  +4.549 AdaB  +7.529 | CatBoost (100%) | sisa ±20 mnt
+[2026-12-11 23:26:19]   [271/540] candle_5m h15 70:30   50K utama     latih  6,962 uji  2,985 | XGBo +14.170 Ligh  +7.833 CatB  +9.475 AdaB  +2.488 | AdaBoost (100%) | sisa ±20 mnt
+[2026-12-11 23:26:22]   [272/540] candle_5m h15 70:30   50K uji_tetap latih  6,962 uji  5,385 | XGBo +13.370 Ligh  +4.548 CatB  +4.201 AdaB  +6.116 | CatBoost (66%) | sisa ±20 mnt
+[2026-12-11 23:26:25]   [273/540] candle_5m h15 70:30   55K utama     latih  7,661 uji  3,286 | XGBo +15.410 Ligh  +9.587 CatB  +9.471 AdaB +11.110 | CatBoost (52%) | sisa ±20 mnt
+[2026-12-11 23:26:27]   [274/540] candle_5m h15 70:30   55K uji_tetap latih  7,661 uji  5,385 | XGBo +12.262 Ligh  +4.375 CatB  +4.120 AdaB  +6.155 | CatBoost (60%) | sisa ±20 mnt
+[2026-12-11 23:26:30]   [275/540] candle_5m h15 70:30   60K utama     latih  8,362 uji  3,585 | XGBo +11.768 Ligh  +5.692 CatB  +5.544 AdaB  +5.713 | CatBoost (39%) | sisa ±20 mnt
+[2026-12-11 23:26:33]   [276/540] candle_5m h15 70:30   60K uji_tetap latih  8,362 uji  5,385 | XGBo +11.273 Ligh  +4.705 CatB  +3.787 AdaB  +5.819 | CatBoost (90%) | sisa ±19 mnt
+[2026-12-11 23:26:35]   [277/540] candle_5m h15 70:30   65K utama     latih  9,062 uji  3,885 | XGBo +10.043 Ligh  +5.549 CatB  +5.756 AdaB  +6.589 | LightGBM (56%) | sisa ±19 mnt
+[2026-12-11 23:26:38]   [278/540] candle_5m h15 70:30   65K uji_tetap latih  9,062 uji  5,385 | XGBo +13.557 Ligh  +4.157 CatB  +3.785 AdaB  +2.166 | AdaBoost (95%) | sisa ±19 mnt
+[2026-12-11 23:26:42]   [279/540] candle_5m h15 70:30   70K utama     latih  9,762 uji  4,185 | XGBo  +9.721 Ligh  +5.690 CatB  +4.480 AdaB  +4.128 | AdaBoost (67%) | sisa ±19 mnt
+[2026-12-11 23:26:45]   [280/540] candle_5m h15 70:30   70K uji_tetap latih  9,762 uji  5,385 | XGBo +14.409 Ligh  +3.400 CatB  +3.472 AdaB  +4.255 | LightGBM (50%) | sisa ±19 mnt
+[2026-12-11 23:26:48]   [281/540] candle_5m h15 70:30   75K utama     latih 10,462 uji  4,485 | XGBo  +9.967 Ligh  +4.891 CatB  +4.030 AdaB  +6.531 | CatBoost (93%) | sisa ±19 mnt
+[2026-12-11 23:26:51]   [282/540] candle_5m h15 70:30   75K uji_tetap latih 10,462 uji  5,385 | XGBo +11.663 Ligh  +3.732 CatB  +3.879 AdaB  +4.118 | LightGBM (42%) | sisa ±19 mnt
+[2026-12-11 23:26:55]   [283/540] candle_5m h15 70:30   80K utama     latih 11,162 uji  4,785 | XGBo +10.289 Ligh  +3.756 CatB  +4.815 AdaB  +2.539 | AdaBoost (92%) | sisa ±19 mnt
+[2026-12-11 23:26:58]   [284/540] candle_5m h15 70:30   80K uji_tetap latih 11,162 uji  5,385 | XGBo +11.713 Ligh  +3.998 CatB  +3.716 AdaB  +3.544 | AdaBoost (55%) | sisa ±18 mnt
+[2026-12-11 23:27:02]   [285/540] candle_5m h15 70:30   85K utama     latih 11,862 uji  5,085 | XGBo +10.425 Ligh  +3.522 CatB  +3.817 AdaB  +2.342 | AdaBoost (94%) | sisa ±18 mnt
+[2026-12-11 23:27:05]   [286/540] candle_5m h15 70:30   85K uji_tetap latih 11,862 uji  5,385 | XGBo +10.700 Ligh  +5.211 CatB  +3.975 AdaB  +1.735 | AdaBoost (100%) | sisa ±18 mnt
+[2026-12-11 23:27:09]   [287/540] candle_5m h15 70:30   90K utama     latih 12,562 uji  5,385 | XGBo +10.275 Ligh  +3.806 CatB  +3.238 AdaB  +3.357 | CatBoost (44%) | sisa ±18 mnt
+[2026-12-11 23:27:12]   [288/540] candle_5m h15 70:30   90K uji_tetap latih 12,562 uji  5,385 | XGBo +10.275 Ligh  +3.806 CatB  +3.238 AdaB  +3.357 | CatBoost (44%) | sisa ±18 mnt
+[2026-12-11 23:27:14]   [289/540] candle_5m h15 60:40    5K utama     latih    567 uji    380 | XGBo +19.412 Ligh +25.536 CatB +13.473 AdaB +13.762 | CatBoost (54%) | sisa ±18 mnt
+[2026-12-11 23:27:15]   [290/540] candle_5m h15 60:40    5K uji_tetap latih    567 uji  7,180 | XGBo +29.383 Ligh +24.497 CatB +12.918 AdaB +15.374 | CatBoost (99%) | sisa ±18 mnt
+[2026-12-11 23:27:17]   [291/540] candle_5m h15 60:40   10K utama     latih  1,167 uji    780 | XGBo +32.748 Ligh +28.296 CatB +13.354 AdaB +13.785 | CatBoost (56%) | sisa ±18 mnt
+[2026-12-11 23:27:18]   [292/540] candle_5m h15 60:40   10K uji_tetap latih  1,167 uji  7,180 | XGBo +14.695 Ligh +14.380 CatB  +8.557 AdaB +10.517 | CatBoost (100%) | sisa ±18 mnt
+[2026-12-11 23:27:20]   [293/540] candle_5m h15 60:40   15K utama     latih  1,767 uji  1,180 | XGBo +21.588 Ligh +19.424 CatB +13.434 AdaB +13.616 | CatBoost (54%) | sisa ±18 mnt
+[2026-12-11 23:27:22]   [294/540] candle_5m h15 60:40   15K uji_tetap latih  1,767 uji  7,180 | XGBo +13.593 Ligh +12.227 CatB  +7.767 AdaB  +7.976 | CatBoost (64%) | sisa ±18 mnt
+[2026-12-11 23:27:24]   [295/540] candle_5m h15 60:40   20K utama     latih  2,367 uji  1,580 | XGBo +25.827 Ligh +22.819 CatB +18.069 AdaB +12.392 | AdaBoost (99%) | sisa ±18 mnt
+[2026-12-11 23:27:26]   [296/540] candle_5m h15 60:40   20K uji_tetap latih  2,367 uji  7,180 | XGBo +13.812 Ligh +12.805 CatB  +7.880 AdaB  +9.520 | CatBoost (97%) | sisa ±18 mnt
+[2026-12-11 23:27:27]   [297/540] candle_5m h15 60:40   25K utama     latih  2,967 uji  1,980 | XGBo +17.487 Ligh +15.060 CatB +12.453 AdaB  +5.984 | AdaBoost (100%) | sisa ±18 mnt
+[2026-12-11 23:27:29]   [298/540] candle_5m h15 60:40   25K uji_tetap latih  2,967 uji  7,180 | XGBo +13.065 Ligh  +9.273 CatB  +7.182 AdaB  +7.749 | CatBoost (77%) | sisa ±18 mnt
+[2026-12-11 23:27:31]   [299/540] candle_5m h15 60:40   30K utama     latih  3,567 uji  2,380 | XGBo +17.987 Ligh +11.520 CatB  +8.481 AdaB  +5.483 | AdaBoost (99%) | sisa ±18 mnt
+[2026-12-11 23:27:33]   [300/540] candle_5m h15 60:40   30K uji_tetap latih  3,567 uji  7,180 | XGBo +10.331 Ligh  +6.925 CatB  +4.909 AdaB  +5.728 | CatBoost (86%) | sisa ±18 mnt
+[2026-12-11 23:27:35]   [301/540] candle_5m h15 60:40   35K utama     latih  4,167 uji  2,780 | XGBo +18.428 Ligh +10.236 CatB  +7.550 AdaB  +6.659 | AdaBoost (85%) | sisa ±17 mnt
+[2026-12-11 23:27:37]   [302/540] candle_5m h15 60:40   35K uji_tetap latih  4,167 uji  7,180 | XGBo +10.321 Ligh  +6.166 CatB  +4.710 AdaB  +5.483 | CatBoost (87%) | sisa ±17 mnt
+[2026-12-11 23:27:39]   [303/540] candle_5m h15 60:40   40K utama     latih  4,767 uji  3,180 | XGBo +20.068 Ligh  +9.204 CatB  +8.254 AdaB  +8.069 | AdaBoost (54%) | sisa ±17 mnt
+[2026-12-11 23:27:41]   [304/540] candle_5m h15 60:40   40K uji_tetap latih  4,767 uji  7,180 | XGBo  +8.519 Ligh  +4.041 CatB  +3.621 AdaB  +3.890 | CatBoost (54%) | sisa ±17 mnt
+[2026-12-11 23:27:44]   [305/540] candle_5m h15 60:40   45K utama     latih  5,367 uji  3,580 | XGBo +20.425 Ligh +10.836 CatB +10.971 AdaB  +5.153 | AdaBoost (100%) | sisa ±17 mnt
+[2026-12-11 23:27:46]   [306/540] candle_5m h15 60:40   45K uji_tetap latih  5,367 uji  7,180 | XGBo  +9.815 Ligh  +4.432 CatB  +3.907 AdaB  +5.452 | CatBoost (87%) | sisa ±17 mnt
+[2026-12-11 23:27:48]   [307/540] candle_5m h15 60:40   50K utama     latih  5,967 uji  3,980 | XGBo +14.130 Ligh +10.755 CatB  +8.804 AdaB  +6.783 | AdaBoost (97%) | sisa ±17 mnt
+[2026-12-11 23:27:51]   [308/540] candle_5m h15 60:40   50K uji_tetap latih  5,967 uji  7,180 | XGBo  +9.976 Ligh  +3.975 CatB  +3.735 AdaB  +4.959 | CatBoost (69%) | sisa ±17 mnt
+[2026-12-11 23:27:54]   [309/540] candle_5m h15 60:40   55K utama     latih  6,567 uji  4,380 | XGBo +14.621 Ligh  +7.513 CatB  +7.911 AdaB  +2.187 | AdaBoost (100%) | sisa ±17 mnt
+[2026-12-11 23:27:56]   [310/540] candle_5m h15 60:40   55K uji_tetap latih  6,567 uji  7,180 | XGBo  +9.231 Ligh  +3.522 CatB  +3.511 AdaB  +2.460 | AdaBoost (91%) | sisa ±17 mnt
+[2026-12-11 23:27:59]   [311/540] candle_5m h15 60:40   60K utama     latih  7,167 uji  4,780 | XGBo +12.458 Ligh  +5.945 CatB  +6.772 AdaB  +4.398 | AdaBoost (98%) | sisa ±17 mnt
+[2026-12-11 23:28:02]   [312/540] candle_5m h15 60:40   60K uji_tetap latih  7,167 uji  7,180 | XGBo  +8.806 Ligh  +4.004 CatB  +3.279 AdaB  +2.823 | AdaBoost (76%) | sisa ±17 mnt
+[2026-12-11 23:28:05]   [313/540] candle_5m h15 60:40   65K utama     latih  7,767 uji  5,180 | XGBo +16.798 Ligh  +8.483 CatB  +7.346 AdaB  +6.234 | AdaBoost (92%) | sisa ±17 mnt
+[2026-12-11 23:28:08]   [314/540] candle_5m h15 60:40   65K uji_tetap latih  7,767 uji  7,180 | XGBo  +8.613 Ligh  +3.928 CatB  +3.316 AdaB  +3.992 | CatBoost (78%) | sisa ±17 mnt
+[2026-12-11 23:28:11]   [315/540] candle_5m h15 60:40   70K utama     latih  8,367 uji  5,580 | XGBo +10.429 Ligh  +5.956 CatB  +5.012 AdaB  +3.863 | AdaBoost (94%) | sisa ±16 mnt
+[2026-12-11 23:28:13]   [316/540] candle_5m h15 60:40   70K uji_tetap latih  8,367 uji  7,180 | XGBo  +8.425 Ligh  +3.300 CatB  +3.584 AdaB  +4.875 | LightGBM (69%) | sisa ±16 mnt
+[2026-12-11 23:28:16]   [317/540] candle_5m h15 60:40   75K utama     latih  8,967 uji  5,980 | XGBo  +9.887 Ligh  +4.748 CatB  +5.174 AdaB  +4.358 | AdaBoost (66%) | sisa ±16 mnt
+[2026-12-11 23:28:20]   [318/540] candle_5m h15 60:40   75K uji_tetap latih  8,967 uji  7,180 | XGBo  +8.491 Ligh  +3.539 CatB  +3.645 AdaB  +2.715 | AdaBoost (85%) | sisa ±16 mnt
+[2026-12-11 23:28:23]   [319/540] candle_5m h15 60:40   80K utama     latih  9,567 uji  6,380 | XGBo +11.914 Ligh  +5.321 CatB  +4.991 AdaB  +3.549 | AdaBoost (97%) | sisa ±16 mnt
+[2026-12-11 23:28:26]   [320/540] candle_5m h15 60:40   80K uji_tetap latih  9,567 uji  7,180 | XGBo  +9.773 Ligh  +3.041 CatB  +3.387 AdaB  +1.931 | AdaBoost (93%) | sisa ±16 mnt
+[2026-12-11 23:28:29]   [321/540] candle_5m h15 60:40   85K utama     latih 10,167 uji  6,780 | XGBo  +7.443 Ligh  +2.792 CatB  +3.155 AdaB  +6.224 | LightGBM (80%) | sisa ±16 mnt
+[2026-12-11 23:28:32]   [322/540] candle_5m h15 60:40   85K uji_tetap latih 10,167 uji  7,180 | XGBo  +9.131 Ligh  +3.414 CatB  +3.439 AdaB  +2.494 | AdaBoost (88%) | sisa ±16 mnt
+[2026-12-11 23:28:35]   [323/540] candle_5m h15 60:40   90K utama     latih 10,767 uji  7,180 | XGBo  +9.287 Ligh  +3.388 CatB  +3.358 AdaB  +1.657 | AdaBoost (100%) | sisa ±15 mnt
+[2026-12-11 23:28:38]   [324/540] candle_5m h15 60:40   90K uji_tetap latih 10,767 uji  7,180 | XGBo  +9.287 Ligh  +3.388 CatB  +3.358 AdaB  +1.657 | AdaBoost (100%) | sisa ±15 mnt
+[2026-12-11 23:28:38] 
+[2026-12-11 23:28:38] ##### candle_5m h30 (harga close, 42 fitur, blok bootstrap 12 bar)
+[2026-12-11 23:28:39]   [325/540] candle_5m h30 80:20    5K utama     latih    751 uji    190 | XGBo +15.314 Ligh  +8.213 CatB  +3.502 AdaB +12.549 | CatBoost (90%) | sisa ±15 mnt
+[2026-12-11 23:28:41]   [326/540] candle_5m h30 80:20    5K uji_tetap latih    751 uji  3,590 | XGBo +37.976 Ligh +37.040 CatB +42.653 AdaB +24.126 | AdaBoost (100%) | sisa ±15 mnt
+[2026-12-11 23:28:42]   [327/540] candle_5m h30 80:20   10K utama     latih  1,551 uji    390 | XGBo +12.435 Ligh +13.699 CatB  +8.924 AdaB  +4.431 | AdaBoost (70%) | sisa ±15 mnt
+[2026-12-11 23:28:44]   [328/540] candle_5m h30 80:20   10K uji_tetap latih  1,551 uji  3,590 | XGBo +30.331 Ligh +26.410 CatB +20.217 AdaB  +7.084 | AdaBoost (100%) | sisa ±15 mnt
+[2026-12-11 23:28:46]   [329/540] candle_5m h30 80:20   15K utama     latih  2,351 uji    590 | XGBo +42.811 Ligh +42.293 CatB +39.986 AdaB +14.451 | AdaBoost (100%) | sisa ±15 mnt
+[2026-12-11 23:28:47]   [330/540] candle_5m h30 80:20   15K uji_tetap latih  2,351 uji  3,590 | XGBo +25.961 Ligh +16.964 CatB +14.473 AdaB +11.930 | AdaBoost (94%) | sisa ±15 mnt
+[2026-12-11 23:28:49]   [331/540] candle_5m h30 80:20   20K utama     latih  3,151 uji    790 | XGBo +30.380 Ligh +32.373 CatB +21.166 AdaB +18.883 | AdaBoost (71%) | sisa ±15 mnt
+[2026-12-11 23:28:51]   [332/540] candle_5m h30 80:20   20K uji_tetap latih  3,151 uji  3,590 | XGBo +24.918 Ligh +19.691 CatB +12.602 AdaB  +7.228 | AdaBoost (100%) | sisa ±15 mnt
+[2026-12-11 23:28:53]   [333/540] candle_5m h30 80:20   25K utama     latih  3,951 uji    990 | XGBo +15.587 Ligh +11.390 CatB  +9.719 AdaB  +4.462 | AdaBoost (97%) | sisa ±15 mnt
+[2026-12-11 23:28:56]   [334/540] candle_5m h30 80:20   25K uji_tetap latih  3,951 uji  3,590 | XGBo +25.194 Ligh +12.666 CatB +12.683 AdaB +13.497 | LightGBM (44%) | sisa ±15 mnt
+[2026-12-11 23:28:58]   [335/540] candle_5m h30 80:20   30K utama     latih  4,751 uji  1,190 | XGBo  +9.787 Ligh  +7.282 CatB  +7.645 AdaB  +4.734 | AdaBoost (81%) | sisa ±15 mnt
+[2026-12-11 23:29:00]   [336/540] candle_5m h30 80:20   30K uji_tetap latih  4,751 uji  3,590 | XGBo +21.692 Ligh +10.297 CatB +11.188 AdaB +12.096 | LightGBM (68%) | sisa ±15 mnt
+[2026-12-11 23:29:03]   [337/540] candle_5m h30 80:20   35K utama     latih  5,551 uji  1,390 | XGBo +18.267 Ligh +12.422 CatB  +9.469 AdaB  +6.744 | AdaBoost (87%) | sisa ±15 mnt
+[2026-12-11 23:29:05]   [338/540] candle_5m h30 80:20   35K uji_tetap latih  5,551 uji  3,590 | XGBo +22.654 Ligh +14.537 CatB  +9.143 AdaB +12.768 | CatBoost (99%) | sisa ±15 mnt
+[2026-12-11 23:29:07]   [339/540] candle_5m h30 80:20   40K utama     latih  6,351 uji  1,590 | XGBo +16.476 Ligh  +9.423 CatB +11.156 AdaB  +1.702 | AdaBoost (100%) | sisa ±15 mnt
+[2026-12-11 23:29:10]   [340/540] candle_5m h30 80:20   40K uji_tetap latih  6,351 uji  3,590 | XGBo +17.760 Ligh +11.300 CatB  +8.666 AdaB +12.297 | CatBoost (98%) | sisa ±15 mnt
+[2026-12-11 23:29:13]   [341/540] candle_5m h30 80:20   45K utama     latih  7,151 uji  1,790 | XGBo +19.011 Ligh +12.821 CatB +13.140 AdaB  +4.648 | AdaBoost (100%) | sisa ±15 mnt
+[2026-12-11 23:29:15]   [342/540] candle_5m h30 80:20   45K uji_tetap latih  7,151 uji  3,590 | XGBo +15.571 Ligh  +6.203 CatB  +6.066 AdaB +12.707 | CatBoost (54%) | sisa ±15 mnt
+[2026-12-11 23:29:18]   [343/540] candle_5m h30 80:20   50K utama     latih  7,951 uji  1,990 | XGBo +19.602 Ligh  +8.721 CatB  +9.293 AdaB  +5.507 | AdaBoost (94%) | sisa ±14 mnt
+[2026-12-11 23:29:21]   [344/540] candle_5m h30 80:20   50K uji_tetap latih  7,951 uji  3,590 | XGBo +16.312 Ligh  +5.540 CatB  +6.866 AdaB +12.911 | LightGBM (79%) | sisa ±14 mnt
+[2026-12-11 23:29:24]   [345/540] candle_5m h30 80:20   55K utama     latih  8,751 uji  2,190 | XGBo +12.616 Ligh  +7.369 CatB  +6.061 AdaB  +2.415 | AdaBoost (98%) | sisa ±14 mnt
+[2026-12-11 23:29:26]   [346/540] candle_5m h30 80:20   55K uji_tetap latih  8,751 uji  3,590 | XGBo +13.480 Ligh  +4.212 CatB  +5.962 AdaB +11.109 | LightGBM (92%) | sisa ±14 mnt
+[2026-12-11 23:29:29]   [347/540] candle_5m h30 80:20   60K utama     latih  9,551 uji  2,390 | XGBo  +9.929 Ligh  +5.775 CatB  +6.704 AdaB  +1.261 | AdaBoost (100%) | sisa ±14 mnt
+[2026-12-11 23:29:32]   [348/540] candle_5m h30 80:20   60K uji_tetap latih  9,551 uji  3,590 | XGBo +10.822 Ligh  +3.455 CatB  +5.284 AdaB +10.975 | LightGBM (96%) | sisa ±14 mnt
+[2026-12-11 23:29:35]   [349/540] candle_5m h30 80:20   65K utama     latih 10,351 uji  2,590 | XGBo  +7.399 Ligh  +2.817 CatB  +3.971 AdaB  +1.454 | AdaBoost (89%) | sisa ±14 mnt
+[2026-12-11 23:29:39]   [350/540] candle_5m h30 80:20   65K uji_tetap latih 10,351 uji  3,590 | XGBo +10.455 Ligh  +3.751 CatB  +5.912 AdaB +11.747 | LightGBM (96%) | sisa ±14 mnt
+[2026-12-11 23:29:42]   [351/540] candle_5m h30 80:20   70K utama     latih 11,151 uji  2,790 | XGBo +10.194 Ligh  +4.597 CatB  +5.473 AdaB  +5.503 | LightGBM (56%) | sisa ±13 mnt
+[2026-12-11 23:29:45]   [352/540] candle_5m h30 80:20   70K uji_tetap latih 11,151 uji  3,590 | XGBo  +9.574 Ligh  +3.441 CatB  +4.654 AdaB  +9.870 | LightGBM (91%) | sisa ±13 mnt
+[2026-12-11 23:29:48]   [353/540] candle_5m h30 80:20   75K utama     latih 11,951 uji  2,990 | XGBo +12.072 Ligh  +5.592 CatB  +5.178 AdaB  +3.375 | AdaBoost (87%) | sisa ±13 mnt
+[2026-12-11 23:29:52]   [354/540] candle_5m h30 80:20   75K uji_tetap latih 11,951 uji  3,590 | XGBo  +7.763 Ligh  +3.191 CatB  +4.913 AdaB +11.265 | LightGBM (95%) | sisa ±13 mnt
+[2026-12-11 23:29:55]   [355/540] candle_5m h30 80:20   80K utama     latih 12,751 uji  3,190 | XGBo +10.733 Ligh  +2.696 CatB  +5.113 AdaB  +6.623 | LightGBM (97%) | sisa ±13 mnt
+[2026-12-11 23:29:59]   [356/540] candle_5m h30 80:20   80K uji_tetap latih 12,751 uji  3,590 | XGBo  +9.231 Ligh  +4.190 CatB  +4.679 AdaB  +9.034 | LightGBM (69%) | sisa ±13 mnt
+[2026-12-11 23:30:02]   [357/540] candle_5m h30 80:20   85K utama     latih 13,551 uji  3,390 | XGBo  +8.165 Ligh  +0.963 CatB  +3.218 AdaB  +9.335 | LightGBM (99%) | sisa ±13 mnt
+[2026-12-11 23:30:06]   [358/540] candle_5m h30 80:20   85K uji_tetap latih 13,551 uji  3,590 | XGBo  +9.143 Ligh  +3.497 CatB  +4.378 AdaB +10.443 | LightGBM (81%) | sisa ±12 mnt
+[2026-12-11 23:30:09]   [359/540] candle_5m h30 80:20   90K utama     latih 14,351 uji  3,590 | XGBo  +8.949 Ligh  +2.358 CatB  +5.728 AdaB +12.411 | LightGBM (100%) | sisa ±12 mnt
+[2026-12-11 23:30:13]   [360/540] candle_5m h30 80:20   90K uji_tetap latih 14,351 uji  3,590 | XGBo  +8.949 Ligh  +2.358 CatB  +5.728 AdaB +12.411 | LightGBM (100%) | sisa ±12 mnt
+[2026-12-11 23:30:14]   [361/540] candle_5m h30 70:30    5K utama     latih    656 uji    285 | XGBo +11.914 Ligh  +7.285 CatB  +3.187 AdaB  +7.676 | CatBoost (84%) | sisa ±12 mnt
+[2026-12-11 23:30:16]   [362/540] candle_5m h30 70:30    5K uji_tetap latih    656 uji  5,385 | XGBo +23.464 Ligh +31.748 CatB +14.955 AdaB +20.309 | CatBoost (100%) | sisa ±12 mnt
+[2026-12-11 23:30:17]   [363/540] candle_5m h30 70:30   10K utama     latih  1,356 uji    585 | XGBo +21.709 Ligh +16.481 CatB +11.488 AdaB +14.941 | CatBoost (86%) | sisa ±12 mnt
+[2026-12-11 23:30:19]   [364/540] candle_5m h30 70:30   10K uji_tetap latih  1,356 uji  5,385 | XGBo +21.417 Ligh +24.565 CatB +12.523 AdaB +11.000 | AdaBoost (81%) | sisa ±12 mnt
+[2026-12-11 23:30:20]   [365/540] candle_5m h30 70:30   15K utama     latih  2,056 uji    885 | XGBo +38.881 Ligh +35.919 CatB +31.453 AdaB +17.418 | AdaBoost (99%) | sisa ±12 mnt
+[2026-12-11 23:30:22]   [366/540] candle_5m h30 70:30   15K uji_tetap latih  2,056 uji  5,385 | XGBo +20.459 Ligh +15.304 CatB +11.825 AdaB  +5.149 | AdaBoost (100%) | sisa ±12 mnt
+[2026-12-11 23:30:24]   [367/540] candle_5m h30 70:30   20K utama     latih  2,756 uji  1,185 | XGBo +33.736 Ligh +26.361 CatB +22.289 AdaB +12.445 | AdaBoost (100%) | sisa ±12 mnt
+[2026-12-11 23:30:25]   [368/540] candle_5m h30 70:30   20K uji_tetap latih  2,756 uji  5,385 | XGBo +17.594 Ligh +19.966 CatB +10.951 AdaB  +6.672 | AdaBoost (100%) | sisa ±12 mnt
+[2026-12-11 23:30:27]   [369/540] candle_5m h30 70:30   25K utama     latih  3,456 uji  1,485 | XGBo +18.675 Ligh +16.536 CatB +14.987 AdaB  +4.340 | AdaBoost (100%) | sisa ±12 mnt
+[2026-12-11 23:30:29]   [370/540] candle_5m h30 70:30   25K uji_tetap latih  3,456 uji  5,385 | XGBo +27.505 Ligh +13.770 CatB +10.325 AdaB  +7.432 | AdaBoost (98%) | sisa ±12 mnt
+[2026-12-11 23:30:31]   [371/540] candle_5m h30 70:30   30K utama     latih  4,156 uji  1,785 | XGBo +12.261 Ligh  +8.652 CatB  +9.505 AdaB  +3.057 | AdaBoost (100%) | sisa ±12 mnt
+[2026-12-11 23:30:34]   [372/540] candle_5m h30 70:30   30K uji_tetap latih  4,156 uji  5,385 | XGBo +14.441 Ligh  +8.075 CatB  +7.790 AdaB  +8.136 | CatBoost (37%) | sisa ±12 mnt
+[2026-12-11 23:30:36]   [373/540] candle_5m h30 70:30   35K utama     latih  4,856 uji  2,085 | XGBo +14.804 Ligh +10.063 CatB  +8.695 AdaB  +9.242 | CatBoost (52%) | sisa ±12 mnt
+[2026-12-11 23:30:38]   [374/540] candle_5m h30 70:30   35K uji_tetap latih  4,856 uji  5,385 | XGBo +21.283 Ligh  +9.118 CatB  +9.336 AdaB +11.767 | LightGBM (56%) | sisa ±12 mnt
+[2026-12-11 23:30:41]   [375/540] candle_5m h30 70:30   40K utama     latih  5,556 uji  2,385 | XGBo +15.069 Ligh  +8.902 CatB  +8.989 AdaB  +4.266 | AdaBoost (100%) | sisa ±12 mnt
+[2026-12-11 23:30:43]   [376/540] candle_5m h30 70:30   40K uji_tetap latih  5,556 uji  5,385 | XGBo +18.551 Ligh +16.101 CatB  +7.173 AdaB +11.471 | CatBoost (100%) | sisa ±12 mnt
+[2026-12-11 23:30:46]   [377/540] candle_5m h30 70:30   45K utama     latih  6,256 uji  2,685 | XGBo +18.614 Ligh +11.606 CatB +13.295 AdaB  +3.671 | AdaBoost (100%) | sisa ±12 mnt
+[2026-12-11 23:30:48]   [378/540] candle_5m h30 70:30   45K uji_tetap latih  6,256 uji  5,385 | XGBo +17.984 Ligh +11.645 CatB  +6.429 AdaB  +8.703 | CatBoost (94%) | sisa ±11 mnt
+[2026-12-11 23:30:51]   [379/540] candle_5m h30 70:30   50K utama     latih  6,956 uji  2,985 | XGBo +15.810 Ligh  +9.209 CatB +10.151 AdaB  +2.827 | AdaBoost (100%) | sisa ±11 mnt
+[2026-12-11 23:30:54]   [380/540] candle_5m h30 70:30   50K uji_tetap latih  6,956 uji  5,385 | XGBo +15.521 Ligh  +5.337 CatB  +5.429 AdaB  +4.425 | AdaBoost (69%) | sisa ±11 mnt
+[2026-12-11 23:30:56]   [381/540] candle_5m h30 70:30   55K utama     latih  7,656 uji  3,285 | XGBo +14.669 Ligh +10.216 CatB +11.396 AdaB  +3.035 | AdaBoost (100%) | sisa ±11 mnt
+[2026-12-11 23:30:59]   [382/540] candle_5m h30 70:30   55K uji_tetap latih  7,656 uji  5,385 | XGBo +14.767 Ligh  +4.479 CatB  +5.387 AdaB  +6.478 | LightGBM (80%) | sisa ±11 mnt
+[2026-12-11 23:31:02]   [383/540] candle_5m h30 70:30   60K utama     latih  8,356 uji  3,585 | XGBo +12.357 Ligh  +7.626 CatB  +6.126 AdaB  +4.351 | AdaBoost (88%) | sisa ±11 mnt
+[2026-12-11 23:31:05]   [384/540] candle_5m h30 70:30   60K uji_tetap latih  8,356 uji  5,385 | XGBo +10.167 Ligh  +4.908 CatB  +5.234 AdaB  +6.230 | LightGBM (57%) | sisa ±11 mnt
+[2026-12-11 23:31:08]   [385/540] candle_5m h30 70:30   65K utama     latih  9,056 uji  3,885 | XGBo  +9.461 Ligh  +4.374 CatB  +4.952 AdaB  +2.000 | AdaBoost (98%) | sisa ±11 mnt
+[2026-12-11 23:31:10]   [386/540] candle_5m h30 70:30   65K uji_tetap latih  9,056 uji  5,385 | XGBo  +9.187 Ligh  +3.323 CatB  +4.817 AdaB  +3.924 | LightGBM (66%) | sisa ±11 mnt
+[2026-12-11 23:31:14]   [387/540] candle_5m h30 70:30   70K utama     latih  9,756 uji  4,185 | XGBo  +8.445 Ligh  +4.937 CatB  +5.196 AdaB  +0.779 | AdaBoost (100%) | sisa ±11 mnt
+[2026-12-11 23:31:17]   [388/540] candle_5m h30 70:30   70K uji_tetap latih  9,756 uji  5,385 | XGBo +10.400 Ligh  +2.837 CatB  +4.176 AdaB  +5.634 | LightGBM (96%) | sisa ±10 mnt
+[2026-12-11 23:31:20]   [389/540] candle_5m h30 70:30   75K utama     latih 10,456 uji  4,485 | XGBo  +8.796 Ligh  +2.220 CatB  +5.871 AdaB  +1.267 | AdaBoost (85%) | sisa ±10 mnt
+[2026-12-11 23:31:23]   [390/540] candle_5m h30 70:30   75K uji_tetap latih 10,456 uji  5,385 | XGBo +10.692 Ligh  +3.857 CatB  +5.112 AdaB  +6.718 | LightGBM (92%) | sisa ±10 mnt
+[2026-12-11 23:31:26]   [391/540] candle_5m h30 70:30   80K utama     latih 11,156 uji  4,785 | XGBo +12.150 Ligh  +4.754 CatB  +5.705 AdaB  +4.201 | AdaBoost (66%) | sisa ±10 mnt
+[2026-12-11 23:31:29]   [392/540] candle_5m h30 70:30   80K uji_tetap latih 11,156 uji  5,385 | XGBo  +9.568 Ligh  +3.044 CatB  +4.416 AdaB  +5.208 | LightGBM (90%) | sisa ±10 mnt
+[2026-12-11 23:31:33]   [393/540] candle_5m h30 70:30   85K utama     latih 11,856 uji  5,085 | XGBo +10.008 Ligh  +4.419 CatB  +4.733 AdaB  +4.137 | AdaBoost (55%) | sisa ±10 mnt
+[2026-12-11 23:31:36]   [394/540] candle_5m h30 70:30   85K uji_tetap latih 11,856 uji  5,385 | XGBo  +9.867 Ligh  +3.519 CatB  +4.462 AdaB  +3.619 | LightGBM (49%) | sisa ±10 mnt
+[2026-12-11 23:31:40]   [395/540] candle_5m h30 70:30   90K utama     latih 12,556 uji  5,385 | XGBo  +8.963 Ligh  +2.189 CatB  +3.643 AdaB  +4.615 | LightGBM (96%) | sisa ±10 mnt
+[2026-12-11 23:31:43]   [396/540] candle_5m h30 70:30   90K uji_tetap latih 12,556 uji  5,385 | XGBo  +8.963 Ligh  +2.189 CatB  +3.643 AdaB  +4.615 | LightGBM (96%) | sisa ±9 mnt
+[2026-12-11 23:31:44]   [397/540] candle_5m h30 60:40    5K utama     latih    562 uji    379 | XGBo +28.240 Ligh +32.733 CatB +10.778 AdaB +12.201 | CatBoost (72%) | sisa ±9 mnt
+[2026-12-11 23:31:45]   [398/540] candle_5m h30 60:40    5K uji_tetap latih    562 uji  7,179 | XGBo +31.342 Ligh +32.175 CatB +14.708 AdaB +13.644 | AdaBoost (79%) | sisa ±9 mnt
+[2026-12-11 23:31:47]   [399/540] candle_5m h30 60:40   10K utama     latih  1,162 uji    779 | XGBo +19.239 Ligh +22.589 CatB +15.734 AdaB +11.899 | AdaBoost (84%) | sisa ±9 mnt
+[2026-12-11 23:31:48]   [400/540] candle_5m h30 60:40   10K uji_tetap latih  1,162 uji  7,179 | XGBo +14.964 Ligh +17.147 CatB +10.655 AdaB  +5.433 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 23:31:50]   [401/540] candle_5m h30 60:40   15K utama     latih  1,762 uji  1,179 | XGBo +28.504 Ligh +27.311 CatB +20.459 AdaB  +9.871 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 23:31:52]   [402/540] candle_5m h30 60:40   15K uji_tetap latih  1,762 uji  7,179 | XGBo +23.941 Ligh +17.368 CatB +10.012 AdaB  +7.517 | AdaBoost (99%) | sisa ±9 mnt
+[2026-12-11 23:31:54]   [403/540] candle_5m h30 60:40   20K utama     latih  2,362 uji  1,579 | XGBo +34.335 Ligh +39.362 CatB +30.027 AdaB +15.197 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 23:31:56]   [404/540] candle_5m h30 60:40   20K uji_tetap latih  2,362 uji  7,179 | XGBo +17.179 Ligh +14.727 CatB +10.092 AdaB  +5.499 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 23:31:57]   [405/540] candle_5m h30 60:40   25K utama     latih  2,962 uji  1,979 | XGBo +21.244 Ligh +18.503 CatB +15.853 AdaB  +8.289 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 23:31:59]   [406/540] candle_5m h30 60:40   25K uji_tetap latih  2,962 uji  7,179 | XGBo +14.119 Ligh +11.393 CatB  +9.344 AdaB  +5.284 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 23:32:01]   [407/540] candle_5m h30 60:40   30K utama     latih  3,562 uji  2,379 | XGBo +18.188 Ligh +12.216 CatB +12.535 AdaB  +5.851 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 23:32:03]   [408/540] candle_5m h30 60:40   30K uji_tetap latih  3,562 uji  7,179 | XGBo +14.084 Ligh  +8.030 CatB  +5.793 AdaB  +6.098 | CatBoost (64%) | sisa ±9 mnt
+[2026-12-11 23:32:05]   [409/540] candle_5m h30 60:40   35K utama     latih  4,162 uji  2,779 | XGBo +28.650 Ligh  +9.982 CatB +10.056 AdaB  +5.566 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 23:32:07]   [410/540] candle_5m h30 60:40   35K uji_tetap latih  4,162 uji  7,179 | XGBo +13.220 Ligh  +9.353 CatB  +6.132 AdaB  +5.516 | AdaBoost (70%) | sisa ±9 mnt
+[2026-12-11 23:32:09]   [411/540] candle_5m h30 60:40   40K utama     latih  4,762 uji  3,179 | XGBo +14.986 Ligh  +9.200 CatB  +9.371 AdaB  +7.782 | AdaBoost (74%) | sisa ±9 mnt
+[2026-12-11 23:32:11]   [412/540] candle_5m h30 60:40   40K uji_tetap latih  4,762 uji  7,179 | XGBo +11.587 Ligh  +6.300 CatB  +5.370 AdaB  +4.128 | AdaBoost (88%) | sisa ±9 mnt
+[2026-12-11 23:32:14]   [413/540] candle_5m h30 60:40   45K utama     latih  5,362 uji  3,579 | XGBo +17.668 Ligh +12.322 CatB +12.353 AdaB  +7.173 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 23:32:16]   [414/540] candle_5m h30 60:40   45K uji_tetap latih  5,362 uji  7,179 | XGBo +13.309 Ligh  +5.580 CatB  +4.694 AdaB  +3.413 | AdaBoost (92%) | sisa ±9 mnt
+[2026-12-11 23:32:18]   [415/540] candle_5m h30 60:40   50K utama     latih  5,962 uji  3,979 | XGBo +17.969 Ligh +10.226 CatB  +9.675 AdaB  +6.268 | AdaBoost (99%) | sisa ±9 mnt
+[2026-12-11 23:32:21]   [416/540] candle_5m h30 60:40   50K uji_tetap latih  5,962 uji  7,179 | XGBo +12.281 Ligh  +5.557 CatB  +4.710 AdaB  +2.370 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 23:32:23]   [417/540] candle_5m h30 60:40   55K utama     latih  6,562 uji  4,379 | XGBo +15.256 Ligh  +9.530 CatB +10.114 AdaB  +2.253 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 23:32:26]   [418/540] candle_5m h30 60:40   55K uji_tetap latih  6,562 uji  7,179 | XGBo +13.667 Ligh  +5.963 CatB  +4.294 AdaB  +2.624 | AdaBoost (96%) | sisa ±9 mnt
+[2026-12-11 23:32:28]   [419/540] candle_5m h30 60:40   60K utama     latih  7,162 uji  4,779 | XGBo +12.883 Ligh  +6.529 CatB  +7.433 AdaB  +2.285 | AdaBoost (100%) | sisa ±9 mnt
+[2026-12-11 23:32:31]   [420/540] candle_5m h30 60:40   60K uji_tetap latih  7,162 uji  7,179 | XGBo +12.316 Ligh  +4.204 CatB  +4.444 AdaB  +4.978 | LightGBM (57%) | sisa ±8 mnt
+[2026-12-11 23:32:33]   [421/540] candle_5m h30 60:40   65K utama     latih  7,762 uji  5,179 | XGBo +14.631 Ligh  +8.765 CatB  +8.957 AdaB  +1.523 | AdaBoost (100%) | sisa ±8 mnt
+[2026-12-11 23:32:36]   [422/540] candle_5m h30 60:40   65K uji_tetap latih  7,762 uji  7,179 | XGBo +11.389 Ligh  +5.303 CatB  +3.870 AdaB  +3.616 | AdaBoost (61%) | sisa ±8 mnt
+[2026-12-11 23:32:39]   [423/540] candle_5m h30 60:40   70K utama     latih  8,362 uji  5,579 | XGBo +11.395 Ligh  +5.523 CatB  +5.115 AdaB  +4.750 | AdaBoost (60%) | sisa ±8 mnt
+[2026-12-11 23:32:41]   [424/540] candle_5m h30 60:40   70K uji_tetap latih  8,362 uji  7,179 | XGBo +11.433 Ligh  +4.833 CatB  +4.169 AdaB  +3.199 | AdaBoost (82%) | sisa ±8 mnt
+[2026-12-11 23:32:44]   [425/540] candle_5m h30 60:40   75K utama     latih  8,962 uji  5,979 | XGBo +10.430 Ligh  +4.274 CatB  +5.461 AdaB  +1.982 | AdaBoost (100%) | sisa ±8 mnt
+[2026-12-11 23:32:47]   [426/540] candle_5m h30 60:40   75K uji_tetap latih  8,962 uji  7,179 | XGBo  +9.946 Ligh  +4.466 CatB  +3.975 AdaB  +5.224 | CatBoost (75%) | sisa ±8 mnt
+[2026-12-11 23:32:50]   [427/540] candle_5m h30 60:40   80K utama     latih  9,562 uji  6,379 | XGBo +10.134 Ligh  +5.140 CatB  +5.113 AdaB  +2.481 | AdaBoost (100%) | sisa ±8 mnt
+[2026-12-11 23:32:53]   [428/540] candle_5m h30 60:40   80K uji_tetap latih  9,562 uji  7,179 | XGBo +10.165 Ligh  +4.557 CatB  +4.835 AdaB  +1.679 | AdaBoost (100%) | sisa ±8 mnt
+[2026-12-11 23:32:56]   [429/540] candle_5m h30 60:40   85K utama     latih 10,162 uji  6,779 | XGBo  +7.688 Ligh  +2.684 CatB  +4.252 AdaB  +0.834 | AdaBoost (100%) | sisa ±8 mnt
+[2026-12-11 23:32:59]   [430/540] candle_5m h30 60:40   85K uji_tetap latih 10,162 uji  7,179 | XGBo +10.665 Ligh  +3.924 CatB  +4.475 AdaB  +3.407 | AdaBoost (69%) | sisa ±7 mnt
+[2026-12-11 23:33:02]   [431/540] candle_5m h30 60:40   90K utama     latih 10,762 uji  7,179 | XGBo +10.974 Ligh  +3.747 CatB  +4.087 AdaB  +2.522 | AdaBoost (87%) | sisa ±7 mnt
+[2026-12-11 23:33:05]   [432/540] candle_5m h30 60:40   90K uji_tetap latih 10,762 uji  7,179 | XGBo +10.974 Ligh  +3.747 CatB  +4.087 AdaB  +2.522 | AdaBoost (87%) | sisa ±7 mnt
+[2026-12-11 23:33:05] 
+[2026-12-11 23:33:05] ##### candle_5m h60 (harga close, 42 fitur, blok bootstrap 12 bar)
+[2026-12-11 23:33:06]   [433/540] candle_5m h60 80:20    5K utama     latih    740 uji    189 | XGBo +16.160 Ligh +19.055 CatB +16.536 AdaB +11.427 | AdaBoost (64%) | sisa ±7 mnt
+[2026-12-11 23:33:08]   [434/540] candle_5m h60 80:20    5K uji_tetap latih    740 uji  3,589 | XGBo +25.982 Ligh +34.158 CatB +22.142 AdaB +17.887 | AdaBoost (97%) | sisa ±7 mnt
+[2026-12-11 23:33:09]   [435/540] candle_5m h60 80:20   10K utama     latih  1,540 uji    389 | XGBo +20.244 Ligh +16.291 CatB  +7.525 AdaB  +0.916 | AdaBoost (94%) | sisa ±7 mnt
+[2026-12-11 23:33:11]   [436/540] candle_5m h60 80:20   10K uji_tetap latih  1,540 uji  3,589 | XGBo +25.658 Ligh +18.274 CatB +16.484 AdaB  +6.234 | AdaBoost (100%) | sisa ±7 mnt
+[2026-12-11 23:33:13]   [437/540] candle_5m h60 80:20   15K utama     latih  2,340 uji    589 | XGBo +40.243 Ligh +52.771 CatB +50.452 AdaB +20.164 | AdaBoost (100%) | sisa ±7 mnt
+[2026-12-11 23:33:15]   [438/540] candle_5m h60 80:20   15K uji_tetap latih  2,340 uji  3,589 | XGBo +24.457 Ligh +22.361 CatB +10.044 AdaB  +8.956 | AdaBoost (70%) | sisa ±7 mnt
+[2026-12-11 23:33:17]   [439/540] candle_5m h60 80:20   20K utama     latih  3,140 uji    789 | XGBo +36.534 Ligh +28.552 CatB +23.784 AdaB +12.604 | AdaBoost (100%) | sisa ±7 mnt
+[2026-12-11 23:33:19]   [440/540] candle_5m h60 80:20   20K uji_tetap latih  3,140 uji  3,589 | XGBo +18.664 Ligh +17.733 CatB +12.528 AdaB  +6.472 | AdaBoost (100%) | sisa ±7 mnt
+[2026-12-11 23:33:21]   [441/540] candle_5m h60 80:20   25K utama     latih  3,940 uji    989 | XGBo +13.466 Ligh +11.500 CatB +13.895 AdaB +10.452 | AdaBoost (57%) | sisa ±7 mnt
+[2026-12-11 23:33:23]   [442/540] candle_5m h60 80:20   25K uji_tetap latih  3,940 uji  3,589 | XGBo +25.291 Ligh +14.895 CatB +13.766 AdaB +14.000 | CatBoost (45%) | sisa ±7 mnt
+[2026-12-11 23:33:25]   [443/540] candle_5m h60 80:20   30K utama     latih  4,740 uji  1,189 | XGBo +10.143 Ligh  +7.055 CatB  +8.067 AdaB  +2.447 | AdaBoost (94%) | sisa ±7 mnt
+[2026-12-11 23:33:27]   [444/540] candle_5m h60 80:20   30K uji_tetap latih  4,740 uji  3,589 | XGBo +29.750 Ligh  +9.946 CatB +12.817 AdaB +13.844 | LightGBM (91%) | sisa ±7 mnt
+[2026-12-11 23:33:30]   [445/540] candle_5m h60 80:20   35K utama     latih  5,540 uji  1,389 | XGBo +16.825 Ligh +14.200 CatB  +7.482 AdaB  +2.675 | AdaBoost (97%) | sisa ±7 mnt
+[2026-12-11 23:33:33]   [446/540] candle_5m h60 80:20   35K uji_tetap latih  5,540 uji  3,589 | XGBo +22.523 Ligh +13.452 CatB +11.218 AdaB +11.011 | AdaBoost (50%) | sisa ±7 mnt
+[2026-12-11 23:33:35]   [447/540] candle_5m h60 80:20   40K utama     latih  6,340 uji  1,589 | XGBo +18.897 Ligh  +8.856 CatB +12.577 AdaB  +7.788 | AdaBoost (63%) | sisa ±7 mnt
+[2026-12-11 23:33:38]   [448/540] candle_5m h60 80:20   40K uji_tetap latih  6,340 uji  3,589 | XGBo +23.086 Ligh +16.400 CatB +11.195 AdaB +14.229 | CatBoost (91%) | sisa ±7 mnt
+[2026-12-11 23:33:41]   [449/540] candle_5m h60 80:20   45K utama     latih  7,140 uji  1,789 | XGBo +17.736 Ligh +13.173 CatB +13.127 AdaB  +8.945 | AdaBoost (90%) | sisa ±7 mnt
+[2026-12-11 23:33:43]   [450/540] candle_5m h60 80:20   45K uji_tetap latih  7,140 uji  3,589 | XGBo +19.887 Ligh +12.477 CatB  +8.987 AdaB  +6.736 | AdaBoost (89%) | sisa ±7 mnt
+[2026-12-11 23:33:46]   [451/540] candle_5m h60 80:20   50K utama     latih  7,940 uji  1,989 | XGBo +20.435 Ligh +10.631 CatB +10.652 AdaB +11.937 | LightGBM (40%) | sisa ±6 mnt
+[2026-12-11 23:33:49]   [452/540] candle_5m h60 80:20   50K uji_tetap latih  7,940 uji  3,589 | XGBo +16.020 Ligh +12.672 CatB  +7.145 AdaB  +8.434 | CatBoost (77%) | sisa ±6 mnt
+[2026-12-11 23:33:52]   [453/540] candle_5m h60 80:20   55K utama     latih  8,740 uji  2,189 | XGBo  +9.811 Ligh  +3.851 CatB  +5.920 AdaB  +2.413 | AdaBoost (77%) | sisa ±6 mnt
+[2026-12-11 23:33:55]   [454/540] candle_5m h60 80:20   55K uji_tetap latih  8,740 uji  3,589 | XGBo +19.387 Ligh +12.791 CatB  +7.329 AdaB  +7.208 | AdaBoost (52%) | sisa ±6 mnt
+[2026-12-11 23:33:58]   [455/540] candle_5m h60 80:20   60K utama     latih  9,540 uji  2,389 | XGBo +10.544 Ligh  +5.956 CatB  +6.535 AdaB  +2.291 | AdaBoost (97%) | sisa ±6 mnt
+[2026-12-11 23:34:01]   [456/540] candle_5m h60 80:20   60K uji_tetap latih  9,540 uji  3,589 | XGBo +14.880 Ligh +12.584 CatB  +8.487 AdaB  +5.902 | AdaBoost (93%) | sisa ±6 mnt
+[2026-12-11 23:34:05]   [457/540] candle_5m h60 80:20   65K utama     latih 10,340 uji  2,589 | XGBo  +9.169 Ligh  +2.697 CatB  +5.926 AdaB  +1.451 | AdaBoost (79%) | sisa ±6 mnt
+[2026-12-11 23:34:08]   [458/540] candle_5m h60 80:20   65K uji_tetap latih 10,340 uji  3,589 | XGBo +11.933 Ligh  +6.632 CatB  +8.220 AdaB  +6.931 | LightGBM (54%) | sisa ±6 mnt
+[2026-12-11 23:34:12]   [459/540] candle_5m h60 80:20   70K utama     latih 11,140 uji  2,789 | XGBo +10.333 Ligh  +7.586 CatB  +8.974 AdaB  +8.096 | LightGBM (56%) | sisa ±6 mnt
+[2026-12-11 23:34:15]   [460/540] candle_5m h60 80:20   70K uji_tetap latih 11,140 uji  3,589 | XGBo +10.109 Ligh  +5.715 CatB  +6.787 AdaB  +5.600 | AdaBoost (49%) | sisa ±6 mnt
+[2026-12-11 23:34:18]   [461/540] candle_5m h60 80:20   75K utama     latih 11,940 uji  2,989 | XGBo +10.986 Ligh  +6.890 CatB  +6.763 AdaB  +6.227 | AdaBoost (55%) | sisa ±5 mnt
+[2026-12-11 23:34:22]   [462/540] candle_5m h60 80:20   75K uji_tetap latih 11,940 uji  3,589 | XGBo +15.262 Ligh  +4.924 CatB  +7.025 AdaB  +5.577 | LightGBM (62%) | sisa ±5 mnt
+[2026-12-11 23:34:26]   [463/540] candle_5m h60 80:20   80K utama     latih 12,740 uji  3,189 | XGBo  +9.187 Ligh  +6.218 CatB  +5.081 AdaB +10.100 | CatBoost (79%) | sisa ±5 mnt
+[2026-12-11 23:34:29]   [464/540] candle_5m h60 80:20   80K uji_tetap latih 12,740 uji  3,589 | XGBo +13.159 Ligh  +6.235 CatB  +6.398 AdaB  +5.635 | AdaBoost (53%) | sisa ±5 mnt
+[2026-12-11 23:34:33]   [465/540] candle_5m h60 80:20   85K utama     latih 13,540 uji  3,389 | XGBo +10.344 Ligh  +4.946 CatB  +4.630 AdaB  +8.636 | CatBoost (60%) | sisa ±5 mnt
+[2026-12-11 23:34:37]   [466/540] candle_5m h60 80:20   85K uji_tetap latih 13,540 uji  3,589 | XGBo +14.121 Ligh  +5.588 CatB  +5.747 AdaB  +4.750 | AdaBoost (58%) | sisa ±5 mnt
+[2026-12-11 23:34:40]   [467/540] candle_5m h60 80:20   90K utama     latih 14,340 uji  3,589 | XGBo +13.756 Ligh  +4.391 CatB  +6.295 AdaB  +7.530 | LightGBM (86%) | sisa ±5 mnt
+[2026-12-11 23:34:44]   [468/540] candle_5m h60 80:20   90K uji_tetap latih 14,340 uji  3,589 | XGBo +13.756 Ligh  +4.391 CatB  +6.295 AdaB  +7.530 | LightGBM (86%) | sisa ±4 mnt
+[2026-12-11 23:34:46]   [469/540] candle_5m h60 70:30    5K utama     latih    646 uji    283 | XGBo +14.505 Ligh  +4.680 CatB  +9.886 AdaB  +8.108 | LightGBM (68%) | sisa ±4 mnt
+[2026-12-11 23:34:47]   [470/540] candle_5m h60 70:30    5K uji_tetap latih    646 uji  5,383 | XGBo +41.582 Ligh +38.312 CatB +25.781 AdaB +19.161 | AdaBoost (100%) | sisa ±4 mnt
+[2026-12-11 23:34:49]   [471/540] candle_5m h60 70:30   10K utama     latih  1,346 uji    583 | XGBo  +3.365 Ligh +23.774 CatB  +9.337 AdaB +12.878 | XGBoost (89%) | sisa ±4 mnt
+[2026-12-11 23:34:51]   [472/540] candle_5m h60 70:30   10K uji_tetap latih  1,346 uji  5,383 | XGBo +31.071 Ligh +25.409 CatB +12.517 AdaB +11.044 | AdaBoost (81%) | sisa ±4 mnt
+[2026-12-11 23:34:52]   [473/540] candle_5m h60 70:30   15K utama     latih  2,046 uji    883 | XGBo +49.614 Ligh +44.639 CatB +43.957 AdaB +25.356 | AdaBoost (100%) | sisa ±4 mnt
+[2026-12-11 23:34:54]   [474/540] candle_5m h60 70:30   15K uji_tetap latih  2,046 uji  5,383 | XGBo +25.961 Ligh +20.404 CatB +15.045 AdaB +15.851 | CatBoost (66%) | sisa ±4 mnt
+[2026-12-11 23:34:56]   [475/540] candle_5m h60 70:30   20K utama     latih  2,746 uji  1,183 | XGBo +26.890 Ligh +32.806 CatB +19.561 AdaB +14.068 | AdaBoost (95%) | sisa ±4 mnt
+[2026-12-11 23:34:58]   [476/540] candle_5m h60 70:30   20K uji_tetap latih  2,746 uji  5,383 | XGBo +18.537 Ligh +18.060 CatB +13.256 AdaB +11.428 | AdaBoost (84%) | sisa ±4 mnt
+[2026-12-11 23:35:00]   [477/540] candle_5m h60 70:30   25K utama     latih  3,446 uji  1,483 | XGBo +32.499 Ligh +19.780 CatB +20.869 AdaB  +5.826 | AdaBoost (100%) | sisa ±4 mnt
+[2026-12-11 23:35:02]   [478/540] candle_5m h60 70:30   25K uji_tetap latih  3,446 uji  5,383 | XGBo +20.803 Ligh +20.150 CatB +12.235 AdaB +13.833 | CatBoost (80%) | sisa ±4 mnt
+[2026-12-11 23:35:04]   [479/540] candle_5m h60 70:30   30K utama     latih  4,146 uji  1,783 | XGBo +11.296 Ligh  +6.056 CatB  +7.759 AdaB  +4.215 | AdaBoost (74%) | sisa ±4 mnt
+[2026-12-11 23:35:06]   [480/540] candle_5m h60 70:30   30K uji_tetap latih  4,146 uji  5,383 | XGBo +22.846 Ligh  +9.150 CatB +10.988 AdaB  +9.496 | LightGBM (54%) | sisa ±4 mnt
+[2026-12-11 23:35:08]   [481/540] candle_5m h60 70:30   35K utama     latih  4,846 uji  2,083 | XGBo +22.827 Ligh +10.901 CatB  +5.719 AdaB  +4.206 | AdaBoost (72%) | sisa ±4 mnt
+[2026-12-11 23:35:11]   [482/540] candle_5m h60 70:30   35K uji_tetap latih  4,846 uji  5,383 | XGBo +21.197 Ligh +12.936 CatB +11.189 AdaB +17.143 | CatBoost (86%) | sisa ±4 mnt
+[2026-12-11 23:35:13]   [483/540] candle_5m h60 70:30   40K utama     latih  5,546 uji  2,383 | XGBo +19.044 Ligh +11.985 CatB  +9.930 AdaB  +3.505 | AdaBoost (100%) | sisa ±4 mnt
+[2026-12-11 23:35:16]   [484/540] candle_5m h60 70:30   40K uji_tetap latih  5,546 uji  5,383 | XGBo +18.081 Ligh +16.436 CatB  +8.860 AdaB +17.355 | CatBoost (100%) | sisa ±4 mnt
+[2026-12-11 23:35:18]   [485/540] candle_5m h60 70:30   45K utama     latih  6,246 uji  2,683 | XGBo +22.339 Ligh +13.413 CatB +18.267 AdaB  +6.942 | AdaBoost (99%) | sisa ±4 mnt
+[2026-12-11 23:35:20]   [486/540] candle_5m h60 70:30   45K uji_tetap latih  6,246 uji  5,383 | XGBo +19.686 Ligh +14.792 CatB  +7.337 AdaB +17.837 | CatBoost (100%) | sisa ±4 mnt
+[2026-12-11 23:35:23]   [487/540] candle_5m h60 70:30   50K utama     latih  6,946 uji  2,983 | XGBo +17.244 Ligh +10.302 CatB +12.193 AdaB  +5.158 | AdaBoost (99%) | sisa ±4 mnt
+[2026-12-11 23:35:26]   [488/540] candle_5m h60 70:30   50K uji_tetap latih  6,946 uji  5,383 | XGBo +12.901 Ligh  +9.445 CatB  +6.872 AdaB +11.513 | CatBoost (95%) | sisa ±4 mnt
+[2026-12-11 23:35:29]   [489/540] candle_5m h60 70:30   55K utama     latih  7,646 uji  3,283 | XGBo +15.242 Ligh +10.956 CatB +10.328 AdaB  +6.755 | AdaBoost (95%) | sisa ±4 mnt
+[2026-12-11 23:35:32]   [490/540] candle_5m h60 70:30   55K uji_tetap latih  7,646 uji  5,383 | XGBo +19.348 Ligh +11.212 CatB  +7.243 AdaB +15.745 | CatBoost (98%) | sisa ±3 mnt
+[2026-12-11 23:35:35]   [491/540] candle_5m h60 70:30   60K utama     latih  8,346 uji  3,583 | XGBo +11.249 Ligh  +6.972 CatB  +8.099 AdaB  +6.863 | AdaBoost (51%) | sisa ±3 mnt
+[2026-12-11 23:35:38]   [492/540] candle_5m h60 70:30   60K uji_tetap latih  8,346 uji  5,383 | XGBo +16.565 Ligh +10.013 CatB  +6.885 AdaB +16.987 | CatBoost (95%) | sisa ±3 mnt
+[2026-12-11 23:35:41]   [493/540] candle_5m h60 70:30   65K utama     latih  9,046 uji  3,883 | XGBo  +8.066 Ligh  +4.238 CatB  +5.392 AdaB  +1.415 | AdaBoost (98%) | sisa ±3 mnt
+[2026-12-11 23:35:44]   [494/540] candle_5m h60 70:30   65K uji_tetap latih  9,046 uji  5,383 | XGBo +13.774 Ligh  +8.158 CatB  +7.019 AdaB +17.922 | CatBoost (83%) | sisa ±3 mnt
+[2026-12-11 23:35:48]   [495/540] candle_5m h60 70:30   70K utama     latih  9,746 uji  4,183 | XGBo  +9.542 Ligh  +3.744 CatB  +5.677 AdaB  +1.858 | AdaBoost (93%) | sisa ±3 mnt
+[2026-12-11 23:35:51]   [496/540] candle_5m h60 70:30   70K uji_tetap latih  9,746 uji  5,383 | XGBo +14.484 Ligh  +7.908 CatB  +5.397 AdaB +15.431 | CatBoost (94%) | sisa ±3 mnt
+[2026-12-11 23:35:54]   [497/540] candle_5m h60 70:30   75K utama     latih 10,446 uji  4,483 | XGBo  +9.545 Ligh  +5.001 CatB  +6.871 AdaB  +1.984 | AdaBoost (99%) | sisa ±3 mnt
+[2026-12-11 23:35:57]   [498/540] candle_5m h60 70:30   75K uji_tetap latih 10,446 uji  5,383 | XGBo +13.910 Ligh  +5.333 CatB  +6.222 AdaB +14.486 | LightGBM (84%) | sisa ±3 mnt
+[2026-12-11 23:36:00]   [499/540] candle_5m h60 70:30   80K utama     latih 11,146 uji  4,783 | XGBo +12.688 Ligh  +9.910 CatB  +9.943 AdaB  +6.711 | AdaBoost (99%) | sisa ±3 mnt
+[2026-12-11 23:36:04]   [500/540] candle_5m h60 70:30   80K uji_tetap latih 11,146 uji  5,383 | XGBo +11.673 Ligh  +6.413 CatB  +5.857 AdaB +13.461 | CatBoost (70%) | sisa ±2 mnt
+[2026-12-11 23:36:07]   [501/540] candle_5m h60 70:30   85K utama     latih 11,846 uji  5,083 | XGBo  +9.006 Ligh  +8.424 CatB  +6.172 AdaB  +7.689 | CatBoost (88%) | sisa ±2 mnt
+[2026-12-11 23:36:10]   [502/540] candle_5m h60 70:30   85K uji_tetap latih 11,846 uji  5,383 | XGBo +10.089 Ligh  +4.484 CatB  +5.485 AdaB +13.122 | LightGBM (88%) | sisa ±2 mnt
+[2026-12-11 23:36:14]   [503/540] candle_5m h60 70:30   90K utama     latih 12,546 uji  5,383 | XGBo +12.363 Ligh  +3.914 CatB  +5.536 AdaB  +8.838 | LightGBM (96%) | sisa ±2 mnt
+[2026-12-11 23:36:17]   [504/540] candle_5m h60 70:30   90K uji_tetap latih 12,546 uji  5,383 | XGBo +12.363 Ligh  +3.914 CatB  +5.536 AdaB  +8.838 | LightGBM (96%) | sisa ±2 mnt
+[2026-12-11 23:36:18]   [505/540] candle_5m h60 60:40    5K utama     latih    552 uji    377 | XGBo +31.403 Ligh +28.415 CatB +15.672 AdaB +35.590 | CatBoost (99%) | sisa ±2 mnt
+[2026-12-11 23:36:20]   [506/540] candle_5m h60 60:40    5K uji_tetap latih    552 uji  7,177 | XGBo +35.386 Ligh +42.749 CatB +25.163 AdaB +29.385 | CatBoost (99%) | sisa ±2 mnt
+[2026-12-11 23:36:21]   [507/540] candle_5m h60 60:40   10K utama     latih  1,152 uji    777 | XGBo +28.130 Ligh +20.534 CatB +11.306 AdaB +14.064 | CatBoost (80%) | sisa ±2 mnt
+[2026-12-11 23:36:23]   [508/540] candle_5m h60 60:40   10K uji_tetap latih  1,152 uji  7,177 | XGBo +30.971 Ligh +27.293 CatB +17.106 AdaB +14.804 | AdaBoost (91%) | sisa ±2 mnt
+[2026-12-11 23:36:24]   [509/540] candle_5m h60 60:40   15K utama     latih  1,752 uji  1,177 | XGBo +26.144 Ligh +26.560 CatB +25.949 AdaB  +8.273 | AdaBoost (100%) | sisa ±2 mnt
+[2026-12-11 23:36:26]   [510/540] candle_5m h60 60:40   15K uji_tetap latih  1,752 uji  7,177 | XGBo +21.890 Ligh +26.283 CatB +15.826 AdaB +12.922 | AdaBoost (97%) | sisa ±2 mnt
+[2026-12-11 23:36:28]   [511/540] candle_5m h60 60:40   20K utama     latih  2,352 uji  1,577 | XGBo +35.036 Ligh +36.743 CatB +28.889 AdaB +14.078 | AdaBoost (100%) | sisa ±2 mnt
+[2026-12-11 23:36:29]   [512/540] candle_5m h60 60:40   20K uji_tetap latih  2,352 uji  7,177 | XGBo +20.841 Ligh +21.340 CatB +13.105 AdaB +13.874 | CatBoost (70%) | sisa ±2 mnt
+[2026-12-11 23:36:31]   [513/540] candle_5m h60 60:40   25K utama     latih  2,952 uji  1,977 | XGBo +26.276 Ligh +21.953 CatB +18.122 AdaB +17.426 | AdaBoost (59%) | sisa ±2 mnt
+[2026-12-11 23:36:33]   [514/540] candle_5m h60 60:40   25K uji_tetap latih  2,952 uji  7,177 | XGBo +17.525 Ligh +18.580 CatB +10.861 AdaB +18.132 | CatBoost (100%) | sisa ±2 mnt
+[2026-12-11 23:36:35]   [515/540] candle_5m h60 60:40   30K utama     latih  3,552 uji  2,377 | XGBo +17.823 Ligh +17.169 CatB +14.530 AdaB  +4.309 | AdaBoost (100%) | sisa ±2 mnt
+[2026-12-11 23:36:37]   [516/540] candle_5m h60 60:40   30K uji_tetap latih  3,552 uji  7,177 | XGBo +13.883 Ligh +13.591 CatB  +8.745 AdaB +14.194 | CatBoost (100%) | sisa ±2 mnt
+[2026-12-11 23:36:39]   [517/540] candle_5m h60 60:40   35K utama     latih  4,152 uji  2,777 | XGBo +18.061 Ligh  +8.405 CatB  +9.467 AdaB  +8.467 | LightGBM (41%) | sisa ±2 mnt
+[2026-12-11 23:36:42]   [518/540] candle_5m h60 60:40   35K uji_tetap latih  4,152 uji  7,177 | XGBo +20.771 Ligh +13.108 CatB  +7.588 AdaB +14.325 | CatBoost (100%) | sisa ±2 mnt
+[2026-12-11 23:36:44]   [519/540] candle_5m h60 60:40   40K utama     latih  4,752 uji  3,177 | XGBo +21.287 Ligh +10.117 CatB  +7.500 AdaB  +4.252 | AdaBoost (96%) | sisa ±2 mnt
+[2026-12-11 23:36:47]   [520/540] candle_5m h60 60:40   40K uji_tetap latih  4,752 uji  7,177 | XGBo +12.431 Ligh +10.638 CatB  +8.099 AdaB +14.537 | CatBoost (100%) | sisa ±2 mnt
+[2026-12-11 23:36:49]   [521/540] candle_5m h60 60:40   45K utama     latih  5,352 uji  3,577 | XGBo +25.394 Ligh +16.168 CatB +16.446 AdaB  +5.216 | AdaBoost (100%) | sisa ±2 mnt
+[2026-12-11 23:36:52]   [522/540] candle_5m h60 60:40   45K uji_tetap latih  5,352 uji  7,177 | XGBo +12.353 Ligh +10.009 CatB  +7.380 AdaB +12.347 | CatBoost (100%) | sisa ±1 mnt
+[2026-12-11 23:36:55]   [523/540] candle_5m h60 60:40   50K utama     latih  5,952 uji  3,977 | XGBo +18.469 Ligh  +9.216 CatB +11.764 AdaB  +4.727 | AdaBoost (100%) | sisa ±1 mnt
+[2026-12-11 23:36:57]   [524/540] candle_5m h60 60:40   50K uji_tetap latih  5,952 uji  7,177 | XGBo +11.377 Ligh  +9.168 CatB  +7.567 AdaB +14.765 | CatBoost (99%) | sisa ±1 mnt
+[2026-12-11 23:37:00]   [525/540] candle_5m h60 60:40   55K utama     latih  6,552 uji  4,377 | XGBo +14.569 Ligh  +8.061 CatB +11.268 AdaB  +3.449 | AdaBoost (100%) | sisa ±1 mnt
+[2026-12-11 23:37:02]   [526/540] candle_5m h60 60:40   55K uji_tetap latih  6,552 uji  7,177 | XGBo +13.550 Ligh  +9.489 CatB  +7.549 AdaB +11.735 | CatBoost (100%) | sisa ±1 mnt
+[2026-12-11 23:37:05]   [527/540] candle_5m h60 60:40   60K utama     latih  7,152 uji  4,777 | XGBo +13.316 Ligh  +6.180 CatB  +7.576 AdaB  +3.972 | AdaBoost (96%) | sisa ±1 mnt
+[2026-12-11 23:37:07]   [528/540] candle_5m h60 60:40   60K uji_tetap latih  7,152 uji  7,177 | XGBo +11.532 Ligh  +9.833 CatB  +7.043 AdaB +11.615 | CatBoost (100%) | sisa ±1 mnt
+[2026-12-11 23:37:10]   [529/540] candle_5m h60 60:40   65K utama     latih  7,752 uji  5,177 | XGBo +15.094 Ligh  +8.426 CatB  +9.003 AdaB  +3.664 | AdaBoost (100%) | sisa ±1 mnt
+[2026-12-11 23:37:13]   [530/540] candle_5m h60 60:40   65K uji_tetap latih  7,752 uji  7,177 | XGBo +11.590 Ligh +10.844 CatB  +8.035 AdaB +12.803 | CatBoost (100%) | sisa ±1 mnt
+[2026-12-11 23:37:16]   [531/540] candle_5m h60 60:40   70K utama     latih  8,352 uji  5,577 | XGBo +10.192 Ligh  +6.044 CatB  +7.423 AdaB  +3.118 | AdaBoost (99%) | sisa ±1 mnt
+[2026-12-11 23:37:19]   [532/540] candle_5m h60 60:40   70K uji_tetap latih  8,352 uji  7,177 | XGBo +14.033 Ligh +10.378 CatB  +9.012 AdaB +11.455 | CatBoost (96%) | sisa ±1 mnt
+[2026-12-11 23:37:21]   [533/540] candle_5m h60 60:40   75K utama     latih  8,952 uji  5,977 | XGBo  +9.067 Ligh  +4.264 CatB  +5.499 AdaB  +2.382 | AdaBoost (96%) | sisa ±1 mnt
+[2026-12-11 23:37:24]   [534/540] candle_5m h60 60:40   75K uji_tetap latih  8,952 uji  7,177 | XGBo +11.671 Ligh  +9.944 CatB  +8.746 AdaB +11.913 | CatBoost (96%) | sisa ±1 mnt
+[2026-12-11 23:37:27]   [535/540] candle_5m h60 60:40   80K utama     latih  9,552 uji  6,377 | XGBo  +9.583 Ligh  +4.308 CatB  +6.478 AdaB  +1.458 | AdaBoost (100%) | sisa ±1 mnt
+[2026-12-11 23:37:31]   [536/540] candle_5m h60 60:40   80K uji_tetap latih  9,552 uji  7,177 | XGBo +14.276 Ligh  +9.647 CatB  +7.324 AdaB +10.068 | CatBoost (98%) | sisa ±0 mnt
+[2026-12-11 23:37:34]   [537/540] candle_5m h60 60:40   85K utama     latih 10,152 uji  6,777 | XGBo  +7.109 Ligh  +3.375 CatB  +3.923 AdaB  +2.150 | AdaBoost (90%) | sisa ±0 mnt
+[2026-12-11 23:37:38]   [538/540] candle_5m h60 60:40   85K uji_tetap latih 10,152 uji  7,177 | XGBo +15.978 Ligh  +9.760 CatB  +7.952 AdaB  +7.782 | AdaBoost (56%) | sisa ±0 mnt
+[2026-12-11 23:37:41]   [539/540] candle_5m h60 60:40   90K utama     latih 10,752 uji  7,177 | XGBo +11.052 Ligh  +8.915 CatB  +8.563 AdaB  +8.894 | CatBoost (49%) | sisa ±0 mnt
+[2026-12-11 23:37:45]   [540/540] candle_5m h60 60:40   90K uji_tetap latih 10,752 uji  7,177 | XGBo +11.052 Ligh  +8.915 CatB  +8.563 AdaB  +8.894 | CatBoost (49%) | sisa ±0 mnt
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] Selesai dalam 62.7 menit.
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] ==========================================================================================
+[2026-12-11 23:37:45] SKEMA UTAMA: tiap ukuran diuji di bagian akhirnya sendiri
+[2026-12-11 23:37:45] ==========================================================================================
+[2026-12-11 23:37:45] Pemenang per ukuran (huruf: X=XGBoost, L=LightGBM, C=CatBoost, A=AdaBoost; huruf kecil = tidak meyakinkan, bootstrap < 80%):
+[2026-12-11 23:37:45] pasangan          split     5K   10K   15K   20K   25K   30K   35K   40K   45K   50K   55K   60K   65K   70K   75K   80K   85K   90K   ganti   W
+[2026-12-11 23:37:45] candle_1m h1      60:40      x     A     x     X     X     L     L     L     L     A     L     L     L     L     L     L     L     L       5  0.41
+[2026-12-11 23:37:45] candle_1m h1      70:30      l     a     X     l     x     L     L     L     l     L     L     L     L     A     L     L     L     L       7  0.50
+[2026-12-11 23:37:45] candle_1m h1      80:20      l     x     X     L     L     L     L     L     L     L     L     L     L     L     L     L     L     L       2  0.69
+[2026-12-11 23:37:45] candle_1m h5      60:40      A     c     a     L     A     L     c     L     L     L     L     L     L     L     L     L     L     L       7  0.44
+[2026-12-11 23:37:45] candle_1m h5      70:30      A     a     L     A     A     L     L     L     L     L     L     L     L     L     L     L     L     A       4  0.53
+[2026-12-11 23:37:45] candle_1m h5      80:20      A     l     L     l     l     L     c     L     L     L     L     L     A     L     L     L     L     l       5  0.58
+[2026-12-11 23:37:45] candle_1m h15     60:40      A     a     L     A     A     A     a     L     L     A     A     A     A     l     L     A     A     l       7  0.79
+[2026-12-11 23:37:45] candle_1m h15     70:30      a     l     a     A     A     a     L     L     L     A     A     L     L     l     A     l     A     L       9  0.81
+[2026-12-11 23:37:45] candle_1m h15     80:20      a     l     A     a     a     a     L     A     A     a     A     l     A     l     A     L     L     L       9  0.72
+[2026-12-11 23:37:45] candle_1m h30     60:40      A     a     A     A     A     A     A     L     L     A     A     A     A     A     L     a     A     a       4  0.79
+[2026-12-11 23:37:45] candle_1m h30     70:30      c     l     a     A     A     A     A     L     A     A     A     A     L     L     A     A     A     l       7  0.65
+[2026-12-11 23:37:45] candle_1m h30     80:20      a     a     A     A     A     a     L     A     A     a     l     l     a     A     A     L     L     A       6  0.73
+[2026-12-11 23:37:45] candle_1m h60     60:40      C     a     A     A     A     A     A     A     A     A     A     A     A     A     A     A     a     a       1  0.75
+[2026-12-11 23:37:45] candle_1m h60     70:30      C     a     A     A     A     A     A     A     L     A     A     A     A     A     a     a     A     L       4  0.62
+[2026-12-11 23:37:45] candle_1m h60     80:20      C     a     A     A     A     A     A     l     L     A     A     a     a     l     l     L     l     A       5  0.51
+[2026-12-11 23:37:45] candle_5m h5      60:40      C     C     C     C     C     C     C     l     L     C     A     a     A     A     C     A     C     a       7  0.43
+[2026-12-11 23:37:45] candle_5m h5      70:30      C     c     C     C     c     C     l     C     A     l     A     A     C     A     C     c     C     C       8  0.48
+[2026-12-11 23:37:45] candle_5m h5      80:20      C     x     C     C     c     C     C     A     A     A     A     A     c     c     C     C     C     C       4  0.35
+[2026-12-11 23:37:45] candle_5m h15     60:40      c     c     c     A     A     A     A     a     A     A     A     A     A     A     a     A     L     A       3  0.77
+[2026-12-11 23:37:45] candle_5m h15     70:30      C     a     a     A     A     A     l     A     A     A     c     c     l     a     C     A     A     c       9  0.56
+[2026-12-11 23:37:45] candle_5m h15     80:20      c     c     A     A     C     c     A     A     A     A     a     a     L     a     A     a     C     C       6  0.53
+[2026-12-11 23:37:45] candle_5m h30     60:40      c     A     A     A     A     A     A     a     A     A     A     A     A     a     A     A     A     A       1  0.78
+[2026-12-11 23:37:45] candle_5m h30     70:30      C     C     A     A     A     A     c     A     A     A     A     A     A     A     A     a     a     L       4  0.73
+[2026-12-11 23:37:45] candle_5m h30     80:20      C     a     A     a     A     A     A     A     A     A     A     A     A     l     A     L     L     L       4  0.49
+[2026-12-11 23:37:45] candle_5m h60     60:40      C     c     A     A     a     A     l     A     A     A     A     A     A     A     A     A     A     c       4  0.63
+[2026-12-11 23:37:45] candle_5m h60     70:30      l     X     A     A     A     a     a     A     A     A     A     a     A     A     A     A     C     L       4  0.60
+[2026-12-11 23:37:45] candle_5m h60     80:20      a     A     A     A     a     A     A     a     A     l     a     A     a     l     a     c     c     L       6  0.46
+[2026-12-11 23:37:45] (ganti = berapa kali pemenang berganti dari ukuran kecil ke besar; W = Kendall's W, 1 = urutan 4 model selalu sama, 0 = acak)
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] Jumlah menang per model: XGBoost 10, LightGBM 145, CatBoost 66, AdaBoost 265 (dari 486 sel)
+[2026-12-11 23:37:45] Rata-rata peringkat: AdaBoost 1.94, LightGBM 2.05, CatBoost 2.38, XGBoost 3.63
+[2026-12-11 23:37:45] Pemenang mengalahkan Naive di 3 dari 486 sel.
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] Pemenang menurut horizon (menit):
+[2026-12-11 23:37:45] pemenang       XGBoost  LightGBM  CatBoost  AdaBoost
+[2026-12-11 23:37:45] horizon_menit                                       
+[2026-12-11 23:37:45] 1                    8        42         0         4
+[2026-12-11 23:37:45] 5                    1        45        37        25
+[2026-12-11 23:37:45] 15                   0        26        14        68
+[2026-12-11 23:37:45] 30                   0        18         6        84
+[2026-12-11 23:37:45] 60                   1        14         9        84
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] Pemenang menurut dataset:
+[2026-12-11 23:37:45] pemenang   XGBoost  LightGBM  CatBoost  AdaBoost
+[2026-12-11 23:37:45] dataset                                         
+[2026-12-11 23:37:45] candle_1m        8       126         7       129
+[2026-12-11 23:37:45] candle_5m        2        19        59       136
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] Pemenang menurut split:
+[2026-12-11 23:37:45] pemenang  XGBoost  LightGBM  CatBoost  AdaBoost
+[2026-12-11 23:37:45] 60:40           4        38        20       100
+[2026-12-11 23:37:45] 70:30           3        50        23        86
+[2026-12-11 23:37:45] 80:20           3        57        23        79
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] Pemenang menurut rentang ukuran data:
+[2026-12-11 23:37:45] pemenang        XGBoost  LightGBM  CatBoost  AdaBoost
+[2026-12-11 23:37:45] rentang_ukuran                                       
+[2026-12-11 23:37:45] 5K-30K               10        22        36        94
+[2026-12-11 23:37:45] 35K-60K               0        57         9        96
+[2026-12-11 23:37:45] >60K                  0        66        21        75
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] ==========================================================================================
+[2026-12-11 23:37:45] KONTROL UJI TETAP: jumlah latih sama, blok uji sama untuk semua ukuran
+[2026-12-11 23:37:45] ==========================================================================================
+[2026-12-11 23:37:45] Pemenang per ukuran (huruf: X=XGBoost, L=LightGBM, C=CatBoost, A=AdaBoost; huruf kecil = tidak meyakinkan, bootstrap < 80%):
+[2026-12-11 23:37:45] pasangan          split     5K   10K   15K   20K   25K   30K   35K   40K   45K   50K   55K   60K   65K   70K   75K   80K   85K   90K   ganti   W
+[2026-12-11 23:37:45] candle_1m h1      60:40      C     C     l     C     C     l     l     L     L     L     L     L     L     L     L     L     L     L       3  0.82
+[2026-12-11 23:37:45] candle_1m h1      70:30      A     C     L     L     L     L     L     L     L     L     L     L     L     L     L     L     L     L       2  0.78
+[2026-12-11 23:37:45] candle_1m h1      80:20      A     A     c     L     L     L     L     L     L     L     L     L     L     L     L     L     L     L       2  0.70
+[2026-12-11 23:37:45] candle_1m h5      60:40      A     A     A     L     L     L     l     L     L     L     L     L     L     L     L     L     L     L       1  0.64
+[2026-12-11 23:37:45] candle_1m h5      70:30      A     A     c     A     c     L     L     L     L     A     A     l     A     L     A     a     A     A       9  0.58
+[2026-12-11 23:37:45] candle_1m h5      80:20      A     A     A     A     L     L     L     A     L     L     a     A     a     A     A     A     A     l       5  0.74
+[2026-12-11 23:37:45] candle_1m h15     60:40      C     c     A     A     l     a     L     L     L     L     L     L     L     A     L     l     l     l       6  0.68
+[2026-12-11 23:37:45] candle_1m h15     70:30      A     A     A     A     A     L     L     L     L     L     L     L     L     L     L     L     L     L       1  0.51
+[2026-12-11 23:37:45] candle_1m h15     80:20      A     A     l     A     A     a     l     l     L     L     l     l     L     L     L     L     L     L       3  0.65
+[2026-12-11 23:37:45] candle_1m h30     60:40      C     x     A     A     A     A     A     A     A     l     A     L     L     A     a     L     A     a       8  0.60
+[2026-12-11 23:37:45] candle_1m h30     70:30      C     C     A     A     A     L     L     L     L     L     L     L     L     A     L     l     L     l       4  0.50
+[2026-12-11 23:37:45] candle_1m h30     80:20      A     A     L     L     a     L     L     L     L     L     l     a     l     a     L     L     a     A       8  0.73
+[2026-12-11 23:37:45] candle_1m h60     60:40      A     a     A     a     a     C     C     c     A     c     a     c     a     c     c     l     l     a       9  0.55
+[2026-12-11 23:37:45] candle_1m h60     70:30      a     A     A     A     A     c     c     C     L     c     l     l     L     c     C     c     c     L       6  0.45
+[2026-12-11 23:37:45] candle_1m h60     80:20      c     A     c     c     C     a     a     c     A     a     a     A     A     A     a     l     A     A       7  0.60
+[2026-12-11 23:37:45] candle_5m h5      60:40      C     A     A     C     A     C     C     C     A     C     C     A     c     C     A     a     a     a       9  0.67
+[2026-12-11 23:37:45] candle_5m h5      70:30      C     C     C     C     C     c     C     C     a     c     C     C     C     C     C     c     C     C       2  0.77
+[2026-12-11 23:37:45] candle_5m h5      80:20      A     A     C     C     C     C     C     C     C     C     l     c     c     C     c     c     C     C       3  0.69
+[2026-12-11 23:37:45] candle_5m h15     60:40      C     C     c     C     c     C     C     c     C     c     A     a     c     l     A     A     A     A       4  0.70
+[2026-12-11 23:37:45] candle_5m h15     70:30      C     c     A     A     A     C     C     C     C     c     c     C     A     l     l     a     A     c       6  0.70
+[2026-12-11 23:37:45] candle_5m h15     80:20      A     A     c     A     a     C     C     C     C     C     C     l     c     C     l     c     c     C       7  0.72
+[2026-12-11 23:37:45] candle_5m h30     60:40      a     A     A     A     A     c     a     A     A     A     A     l     a     A     c     A     a     A       6  0.74
+[2026-12-11 23:37:45] candle_5m h30     70:30      C     A     A     A     A     c     l     C     C     a     L     l     l     L     L     L     l     L       6  0.48
+[2026-12-11 23:37:45] candle_5m h30     80:20      A     A     A     A     l     l     C     C     c     l     L     L     L     L     L     l     L     L       3  0.49
+[2026-12-11 23:37:45] candle_5m h60     60:40      C     A     A     c     C     C     C     C     C     C     C     C     C     C     C     C     a     c       4  0.54
+[2026-12-11 23:37:45] candle_5m h60     70:30      A     A     c     A     c     l     C     C     C     C     C     C     C     C     L     c     L     L       8  0.56
+[2026-12-11 23:37:45] candle_5m h60     80:20      A     A     a     A     c     L     a     C     A     c     a     A     l     a     l     a     a     L      12  0.65
+[2026-12-11 23:37:45] (ganti = berapa kali pemenang berganti dari ukuran kecil ke besar; W = Kendall's W, 1 = urutan 4 model selalu sama, 0 = acak)
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] Jumlah menang per model: XGBoost 1, LightGBM 180, CatBoost 145, AdaBoost 160 (dari 486 sel)
+[2026-12-11 23:37:45] Rata-rata peringkat: CatBoost 1.93, LightGBM 1.97, AdaBoost 2.36, XGBoost 3.74
+[2026-12-11 23:37:45] Pemenang mengalahkan Naive di 0 dari 486 sel.
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] Pemenang menurut horizon (menit):
+[2026-12-11 23:37:45] pemenang       XGBoost  LightGBM  CatBoost  AdaBoost
+[2026-12-11 23:37:45] horizon_menit                                       
+[2026-12-11 23:37:45] 1                    0        45         6         3
+[2026-12-11 23:37:45] 5                    0        28        43        37
+[2026-12-11 23:37:45] 15                   0        43        35        30
+[2026-12-11 23:37:45] 30                   1        48        12        47
+[2026-12-11 23:37:45] 60                   0        16        49        43
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] Pemenang menurut dataset:
+[2026-12-11 23:37:45] pemenang   XGBoost  LightGBM  CatBoost  AdaBoost
+[2026-12-11 23:37:45] dataset                                         
+[2026-12-11 23:37:45] candle_1m        1       145        33        91
+[2026-12-11 23:37:45] candle_5m        0        35       112        69
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] Pemenang menurut split:
+[2026-12-11 23:37:45] pemenang  XGBoost  LightGBM  CatBoost  AdaBoost
+[2026-12-11 23:37:45] 60:40           1        49        51        61
+[2026-12-11 23:37:45] 70:30           0        67        55        40
+[2026-12-11 23:37:45] 80:20           0        64        39        59
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] Pemenang menurut rentang ukuran data:
+[2026-12-11 23:37:45] pemenang        XGBoost  LightGBM  CatBoost  AdaBoost
+[2026-12-11 23:37:45] rentang_ukuran                                       
+[2026-12-11 23:37:45] 5K-30K                1        26        53        82
+[2026-12-11 23:37:45] 35K-60K               0        74        56        32
+[2026-12-11 23:37:45] >60K                  0        80        36        46
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45] ==========================================================================================
+[2026-12-11 23:37:45] ANALISIS PENYEBAB
+[2026-12-11 23:37:45] ==========================================================================================
+[2026-12-11 23:37:45] Skema utama: rata-rata pemenang berganti 5.3 kali per konfigurasi; rata-rata Kendall's W 0.60.
+[2026-12-11 23:37:45] Kontrol uji tetap: rata-rata berganti 5.3 kali; rata-rata W 0.64. Pemenang kedua skema sama di 50% sel.
+[2026-12-11 23:37:45] 1. PERIODE UJI (kondisi pasar): pemenang hampir sama seringnya berganti di kontrol. Periode uji bukan penyebab utama.
+[2026-12-11 23:37:45] 2. JUMLAH DATA LATIH: di kontrol (periode uji sama), pemenang masih berganti rata-rata 5.3 kali, jadi jumlah data latih ikut mengubah model terbaik.
+[2026-12-11 23:37:45] 3. NOISE: 25% sel punya pemenang tidak meyakinkan (bootstrap < 80%); selisih pemenang ke peringkat 2 median 2.411 poin persen. Pergantian di sel-sel ini bisa hanya kebetulan.
+[2026-12-11 23:37:45] 4. SEBARAN PREDIKSI: di 69% sel, pemenang adalah model dengan prediksi paling kalem (std return prediksi terkecil). Korelasi Spearman sebaran prediksi vs MAE vs Naive = +0.22. 
+[2026-12-11 23:37:45] 5. KONDISI DATA UJI: rata-rata kondisi saat tiap model menang (skema utama):
+[2026-12-11 23:37:45]           tren_uji_pct  vol_uji_pct  rasio_vol_uji_latih  pct_harga_tetap_uji  autokorelasi_lag1_uji
+[2026-12-11 23:37:45] pemenang                                                                                            
+[2026-12-11 23:37:45] XGBoost         -0.009        0.095                1.012               28.947                 -0.221
+[2026-12-11 23:37:45] LightGBM       -11.188        0.280                1.592               12.712                 -0.261
+[2026-12-11 23:37:45] CatBoost        -6.814        0.262                1.584                8.085                 -0.168
+[2026-12-11 23:37:45] AdaBoost        -9.002        0.351                1.426                3.840                 -0.194
+[2026-12-11 23:37:45] 
+[2026-12-11 23:37:45]    Korelasi Spearman kondisi vs MAE vs Naive tiap model, semua sel skema utama (negatif = model makin unggul saat kondisi naik):
+[2026-12-11 23:37:45]                        XGBoost  LightGBM  CatBoost  AdaBoost
+[2026-12-11 23:37:45] tren_uji_pct              0.47      0.66      0.56      0.44
+[2026-12-11 23:37:45] vol_uji_pct              -0.21     -0.35     -0.31     -0.58
+[2026-12-11 23:37:45] rasio_vol_uji_latih      -0.57     -0.63     -0.66     -0.43
+[2026-12-11 23:37:45] pct_harga_tetap_uji       0.02      0.11      0.08      0.49
+[2026-12-11 23:37:45] autokorelasi_lag1_uji    -0.15     -0.01     -0.16     -0.14
+[2026-12-11 23:37:45] n_latih                  -0.29     -0.59     -0.22     -0.14
+[2026-12-11 23:37:47] 
+[2026-12-11 23:37:47] Grafik: hasil_ukuran_data/peta_pemenang.png dan kurva_*.png
+[2026-12-11 23:37:47] Log tersimpan: hasil_ukuran_data/log_jalan_20261211_223501.txt

@@ -1,0 +1,158 @@
+
+==========================================================================================
+SKEMA UTAMA: tiap ukuran diuji di bagian akhirnya sendiri
+==========================================================================================
+Pemenang per ukuran (huruf: X=XGBoost, L=LightGBM, C=CatBoost, A=AdaBoost; huruf kecil = tidak meyakinkan, bootstrap < 80%):
+pasangan          split     5K   10K   15K   20K   25K   30K   35K   40K   45K   50K   55K   60K   65K   70K   75K   80K   85K   90K   ganti   W
+candle_1m h1      60:40      x     A     x     X     X     L     L     L     L     A     L     L     L     L     L     L     L     L       5  0.41
+candle_1m h1      70:30      l     a     X     l     x     L     L     L     l     L     L     L     L     A     L     L     L     L       7  0.50
+candle_1m h1      80:20      l     x     X     L     L     L     L     L     L     L     L     L     L     L     L     L     L     L       2  0.69
+candle_1m h5      60:40      A     c     a     L     A     L     c     L     L     L     L     L     L     L     L     L     L     L       7  0.44
+candle_1m h5      70:30      A     a     L     A     A     L     L     L     L     L     L     L     L     L     L     L     L     A       4  0.53
+candle_1m h5      80:20      A     l     L     l     l     L     c     L     L     L     L     L     A     L     L     L     L     l       5  0.58
+candle_1m h15     60:40      A     a     L     A     A     A     a     L     L     A     A     A     A     l     L     A     A     l       7  0.79
+candle_1m h15     70:30      a     l     a     A     A     a     L     L     L     A     A     L     L     l     A     l     A     L       9  0.81
+candle_1m h15     80:20      a     l     A     a     a     a     L     A     A     a     A     l     A     l     A     L     L     L       9  0.72
+candle_1m h30     60:40      A     a     A     A     A     A     A     L     L     A     A     A     A     A     L     a     A     a       4  0.79
+candle_1m h30     70:30      c     l     a     A     A     A     A     L     A     A     A     A     L     L     A     A     A     l       7  0.65
+candle_1m h30     80:20      a     a     A     A     A     a     L     A     A     a     l     l     a     A     A     L     L     A       6  0.73
+candle_1m h60     60:40      C     a     A     A     A     A     A     A     A     A     A     A     A     A     A     A     a     a       1  0.75
+candle_1m h60     70:30      C     a     A     A     A     A     A     A     L     A     A     A     A     A     a     a     A     L       4  0.62
+candle_1m h60     80:20      C     a     A     A     A     A     A     l     L     A     A     a     a     l     l     L     l     A       5  0.51
+candle_5m h5      60:40      C     C     C     C     C     C     C     l     L     C     A     a     A     A     C     A     C     a       7  0.43
+candle_5m h5      70:30      C     c     C     C     c     C     l     C     A     l     A     A     C     A     C     c     C     C       8  0.48
+candle_5m h5      80:20      C     x     C     C     c     C     C     A     A     A     A     A     c     c     C     C     C     C       4  0.35
+candle_5m h15     60:40      c     c     c     A     A     A     A     a     A     A     A     A     A     A     a     A     L     A       3  0.77
+candle_5m h15     70:30      C     a     a     A     A     A     l     A     A     A     c     c     l     a     C     A     A     c       9  0.56
+candle_5m h15     80:20      c     c     A     A     C     c     A     A     A     A     a     a     L     a     A     a     C     C       6  0.53
+candle_5m h30     60:40      c     A     A     A     A     A     A     a     A     A     A     A     A     a     A     A     A     A       1  0.78
+candle_5m h30     70:30      C     C     A     A     A     A     c     A     A     A     A     A     A     A     A     a     a     L       4  0.73
+candle_5m h30     80:20      C     a     A     a     A     A     A     A     A     A     A     A     A     l     A     L     L     L       4  0.49
+candle_5m h60     60:40      C     c     A     A     a     A     l     A     A     A     A     A     A     A     A     A     A     c       4  0.63
+candle_5m h60     70:30      l     X     A     A     A     a     a     A     A     A     A     a     A     A     A     A     C     L       4  0.60
+candle_5m h60     80:20      a     A     A     A     a     A     A     a     A     l     a     A     a     l     a     c     c     L       6  0.46
+(ganti = berapa kali pemenang berganti dari ukuran kecil ke besar; W = Kendall's W, 1 = urutan 4 model selalu sama, 0 = acak)
+
+Jumlah menang per model: XGBoost 10, LightGBM 145, CatBoost 66, AdaBoost 265 (dari 486 sel)
+Rata-rata peringkat: AdaBoost 1.94, LightGBM 2.05, CatBoost 2.38, XGBoost 3.63
+Pemenang mengalahkan Naive di 3 dari 486 sel.
+
+Pemenang menurut horizon (menit):
+pemenang       XGBoost  LightGBM  CatBoost  AdaBoost
+horizon_menit                                       
+1                    8        42         0         4
+5                    1        45        37        25
+15                   0        26        14        68
+30                   0        18         6        84
+60                   1        14         9        84
+
+Pemenang menurut dataset:
+pemenang   XGBoost  LightGBM  CatBoost  AdaBoost
+dataset                                         
+candle_1m        8       126         7       129
+candle_5m        2        19        59       136
+
+Pemenang menurut split:
+pemenang  XGBoost  LightGBM  CatBoost  AdaBoost
+60:40           4        38        20       100
+70:30           3        50        23        86
+80:20           3        57        23        79
+
+Pemenang menurut rentang ukuran data:
+pemenang        XGBoost  LightGBM  CatBoost  AdaBoost
+rentang_ukuran                                       
+5K-30K               10        22        36        94
+35K-60K               0        57         9        96
+>60K                  0        66        21        75
+
+==========================================================================================
+KONTROL UJI TETAP: jumlah latih sama, blok uji sama untuk semua ukuran
+==========================================================================================
+Pemenang per ukuran (huruf: X=XGBoost, L=LightGBM, C=CatBoost, A=AdaBoost; huruf kecil = tidak meyakinkan, bootstrap < 80%):
+pasangan          split     5K   10K   15K   20K   25K   30K   35K   40K   45K   50K   55K   60K   65K   70K   75K   80K   85K   90K   ganti   W
+candle_1m h1      60:40      C     C     l     C     C     l     l     L     L     L     L     L     L     L     L     L     L     L       3  0.82
+candle_1m h1      70:30      A     C     L     L     L     L     L     L     L     L     L     L     L     L     L     L     L     L       2  0.78
+candle_1m h1      80:20      A     A     c     L     L     L     L     L     L     L     L     L     L     L     L     L     L     L       2  0.70
+candle_1m h5      60:40      A     A     A     L     L     L     l     L     L     L     L     L     L     L     L     L     L     L       1  0.64
+candle_1m h5      70:30      A     A     c     A     c     L     L     L     L     A     A     l     A     L     A     a     A     A       9  0.58
+candle_1m h5      80:20      A     A     A     A     L     L     L     A     L     L     a     A     a     A     A     A     A     l       5  0.74
+candle_1m h15     60:40      C     c     A     A     l     a     L     L     L     L     L     L     L     A     L     l     l     l       6  0.68
+candle_1m h15     70:30      A     A     A     A     A     L     L     L     L     L     L     L     L     L     L     L     L     L       1  0.51
+candle_1m h15     80:20      A     A     l     A     A     a     l     l     L     L     l     l     L     L     L     L     L     L       3  0.65
+candle_1m h30     60:40      C     x     A     A     A     A     A     A     A     l     A     L     L     A     a     L     A     a       8  0.60
+candle_1m h30     70:30      C     C     A     A     A     L     L     L     L     L     L     L     L     A     L     l     L     l       4  0.50
+candle_1m h30     80:20      A     A     L     L     a     L     L     L     L     L     l     a     l     a     L     L     a     A       8  0.73
+candle_1m h60     60:40      A     a     A     a     a     C     C     c     A     c     a     c     a     c     c     l     l     a       9  0.55
+candle_1m h60     70:30      a     A     A     A     A     c     c     C     L     c     l     l     L     c     C     c     c     L       6  0.45
+candle_1m h60     80:20      c     A     c     c     C     a     a     c     A     a     a     A     A     A     a     l     A     A       7  0.60
+candle_5m h5      60:40      C     A     A     C     A     C     C     C     A     C     C     A     c     C     A     a     a     a       9  0.67
+candle_5m h5      70:30      C     C     C     C     C     c     C     C     a     c     C     C     C     C     C     c     C     C       2  0.77
+candle_5m h5      80:20      A     A     C     C     C     C     C     C     C     C     l     c     c     C     c     c     C     C       3  0.69
+candle_5m h15     60:40      C     C     c     C     c     C     C     c     C     c     A     a     c     l     A     A     A     A       4  0.70
+candle_5m h15     70:30      C     c     A     A     A     C     C     C     C     c     c     C     A     l     l     a     A     c       6  0.70
+candle_5m h15     80:20      A     A     c     A     a     C     C     C     C     C     C     l     c     C     l     c     c     C       7  0.72
+candle_5m h30     60:40      a     A     A     A     A     c     a     A     A     A     A     l     a     A     c     A     a     A       6  0.74
+candle_5m h30     70:30      C     A     A     A     A     c     l     C     C     a     L     l     l     L     L     L     l     L       6  0.48
+candle_5m h30     80:20      A     A     A     A     l     l     C     C     c     l     L     L     L     L     L     l     L     L       3  0.49
+candle_5m h60     60:40      C     A     A     c     C     C     C     C     C     C     C     C     C     C     C     C     a     c       4  0.54
+candle_5m h60     70:30      A     A     c     A     c     l     C     C     C     C     C     C     C     C     L     c     L     L       8  0.56
+candle_5m h60     80:20      A     A     a     A     c     L     a     C     A     c     a     A     l     a     l     a     a     L      12  0.65
+(ganti = berapa kali pemenang berganti dari ukuran kecil ke besar; W = Kendall's W, 1 = urutan 4 model selalu sama, 0 = acak)
+
+Jumlah menang per model: XGBoost 1, LightGBM 180, CatBoost 145, AdaBoost 160 (dari 486 sel)
+Rata-rata peringkat: CatBoost 1.93, LightGBM 1.97, AdaBoost 2.36, XGBoost 3.74
+Pemenang mengalahkan Naive di 0 dari 486 sel.
+
+Pemenang menurut horizon (menit):
+pemenang       XGBoost  LightGBM  CatBoost  AdaBoost
+horizon_menit                                       
+1                    0        45         6         3
+5                    0        28        43        37
+15                   0        43        35        30
+30                   1        48        12        47
+60                   0        16        49        43
+
+Pemenang menurut dataset:
+pemenang   XGBoost  LightGBM  CatBoost  AdaBoost
+dataset                                         
+candle_1m        1       145        33        91
+candle_5m        0        35       112        69
+
+Pemenang menurut split:
+pemenang  XGBoost  LightGBM  CatBoost  AdaBoost
+60:40           1        49        51        61
+70:30           0        67        55        40
+80:20           0        64        39        59
+
+Pemenang menurut rentang ukuran data:
+pemenang        XGBoost  LightGBM  CatBoost  AdaBoost
+rentang_ukuran                                       
+5K-30K                1        26        53        82
+35K-60K               0        74        56        32
+>60K                  0        80        36        46
+
+==========================================================================================
+ANALISIS PENYEBAB
+==========================================================================================
+Skema utama: rata-rata pemenang berganti 5.3 kali per konfigurasi; rata-rata Kendall's W 0.60.
+Kontrol uji tetap: rata-rata berganti 5.3 kali; rata-rata W 0.64. Pemenang kedua skema sama di 50% sel.
+1. PERIODE UJI (kondisi pasar): pemenang hampir sama seringnya berganti di kontrol. Periode uji bukan penyebab utama.
+2. JUMLAH DATA LATIH: di kontrol (periode uji sama), pemenang masih berganti rata-rata 5.3 kali, jadi jumlah data latih ikut mengubah model terbaik.
+3. NOISE: 25% sel punya pemenang tidak meyakinkan (bootstrap < 80%); selisih pemenang ke peringkat 2 median 2.411 poin persen. Pergantian di sel-sel ini bisa hanya kebetulan.
+4. SEBARAN PREDIKSI: di 69% sel, pemenang adalah model dengan prediksi paling kalem (std return prediksi terkecil). Korelasi Spearman sebaran prediksi vs MAE vs Naive = +0.22. 
+5. KONDISI DATA UJI: rata-rata kondisi saat tiap model menang (skema utama):
+          tren_uji_pct  vol_uji_pct  rasio_vol_uji_latih  pct_harga_tetap_uji  autokorelasi_lag1_uji
+pemenang                                                                                            
+XGBoost         -0.009        0.095                1.012               28.947                 -0.221
+LightGBM       -11.188        0.280                1.592               12.712                 -0.261
+CatBoost        -6.814        0.262                1.584                8.085                 -0.168
+AdaBoost        -9.002        0.351                1.426                3.840                 -0.194
+
+   Korelasi Spearman kondisi vs MAE vs Naive tiap model, semua sel skema utama (negatif = model makin unggul saat kondisi naik):
+                       XGBoost  LightGBM  CatBoost  AdaBoost
+tren_uji_pct              0.47      0.66      0.56      0.44
+vol_uji_pct              -0.21     -0.35     -0.31     -0.58
+rasio_vol_uji_latih      -0.57     -0.63     -0.66     -0.43
+pct_harga_tetap_uji       0.02      0.11      0.08      0.49
+autokorelasi_lag1_uji    -0.15     -0.01     -0.16     -0.14
+n_latih                  -0.29     -0.59     -0.22     -0.14

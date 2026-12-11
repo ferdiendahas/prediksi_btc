@@ -1,0 +1,57 @@
+{
+  "dijalankan": "2026-12-11T22:10:10+07:00",
+  "perintah": "eksperimen_ukuran_data.py --csv data/btcidr_candle_1menit_20261211_0552.csv --pasangan candle_1m:15 candle_1m:30",
+  "argumen": {
+    "csv": "data/btcidr_candle_1menit_20261211_0552.csv",
+    "total": 90000,
+    "step": 5000,
+    "ukuran": null,
+    "pasangan": [
+      "candle_1m:15",
+      "candle_1m:30"
+    ],
+    "splits": [
+      0.8,
+      0.7,
+      0.6
+    ],
+    "tanpa_kontrol": false,
+    "out": "hasil_ukuran_data",
+    "ringkas_saja": false,
+    "cek_ulang": null
+  },
+  "git_commit": "2c56c458bb94427b13037ea1b242549e546a6424",
+  "git_status_bersih": false,
+  "sha256_script": "7f7a68753c183b459d0a060659473329b27144a45c50eb75bcc4f081b6a5a74d",
+  "python": "3.14.8",
+  "os": "macOS-26.2-arm64-arm-64bit-Mach-O",
+  "cpu": "Apple M5",
+  "jumlah_core": 10,
+  "paket": {
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "matplotlib": "3.11.2"
+  },
+  "data": {
+    "file": "data/btcidr_candle_1menit_20261211_0552.csv",
+    "sha256": "68f3ca758a4d42a02254c4652d048189aca8c9a587c126295fd54ae514703ec4",
+    "baris_file": 90683,
+    "baris_dipakai": 90000,
+    "baris_1": "2026-10-09 06:28:00",
+    "baris_terakhir_dipakai": "2026-12-10 18:27:00"
+  },
+  "seed": 42,
+  "model": [
+    "XGBoost",
+    "LightGBM",
+    "CatBoost",
+    "AdaBoost"
+  ],
+  "setelan": "bawaan (tanpa optimasi)",
+  "harga": "close"
+}
